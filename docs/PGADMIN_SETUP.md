@@ -1,4 +1,4 @@
-# Preparar as bases de dados do Impacta no pgAdmin
+# Preparar as bases de dados da Impactaao no pgAdmin
 
 Se o Query Tool mostrar `25P02`, segue primeiro o [guia para recuperar a sessão](PGADMIN_25P02.md).
 
@@ -19,7 +19,7 @@ O script não guarda passwords. No Browser, actualize `Login/Group Roles`; para 
 
 ## 2. Criar ou corrigir a base
 
-Ainda ligado a `postgres`, crie a base local `impacta_local` ou a base de produção `impacta_production`, com owner `impacta_migrator` (Databases → Create → Database). Se já existir, confirme que é dedicada ao Impacta e que o owner está correcto.
+Ainda ligado a `postgres`, crie a base local `impacta_local` ou a base de produção `impacta_production`, com owner `impacta_migrator` (Databases → Create → Database). Se já existir, confirme que é dedicada à Impactaao e que o owner está correcto.
 
 Abra o Query Tool ligado à base de destino, ainda como `postgres`, e execute `backend/database/secure-database.sql`.
 

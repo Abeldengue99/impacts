@@ -1,6 +1,6 @@
-# Resolver `25P02` ao importar o schema no pgAdmin
+# Resolver `25P02` ao instalar o schema da Impactaao no pgAdmin
 
-Na captura enviada, o Query Tool está ligado a `impacta_db` como `postgres`. O `schema.sql` do Impacta verifica a ligação e só permite executar a instalação como `impacta_migrator`. A primeira instrução rejeita a ligação errada; `25P02` aparece depois porque o pgAdmin continua a enviar instruções para uma transacção que já falhou.
+O erro `25P02` aparece quando o pgAdmin continua a enviar instruções para uma transacção depois de uma instrução anterior ter falhado. O instalador `schema.sql` da Impactaao exige uma ligação como `impacta_migrator`; se for executado como `postgres` ou outro papel, a primeira instrução falha e as seguintes podem apresentar `25P02`.
 
 ## Corrigir a sessão
 

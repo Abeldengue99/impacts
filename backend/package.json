@@ -1,7 +1,7 @@
 {
-  "name": "impacta-backend",
+  "name": "impactaao-backend",
   "version": "1.0.0",
-  "description": "IMPACTA — API Backend para Comunidade de Aprendizagem Social (Angola & Global)",
+  "description": "Impactaao — API da plataforma de aprendizagem, comunidade e oportunidades.",
   "main": "app/server.js",
   "scripts": {
     "start": "node app/server.js",
@@ -18,7 +18,7 @@
     "postgresql",
     "edtech"
   ],
-  "author": "IMPACTA Team",
+  "author": "Impactaao",
   "license": "MIT",
   "dependencies": {
     "argon2": "^0.45.2",
