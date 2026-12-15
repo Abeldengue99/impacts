@@ -18,6 +18,8 @@ REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA impacta
     FROM PUBLIC, impacta_app, impacta_auth, impacta_media;
 REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA impacta
     FROM PUBLIC, impacta_app, impacta_auth, impacta_media;
+-- O estado interno da conta fica restrito à ligação de autenticação.
+REVOKE SELECT (status) ON impacta.users FROM impacta_app;
 REVOKE ALL ON FUNCTION impacta.current_request_user_id(),
     impacta.has_privileged_role(VARCHAR),
     impacta.is_active_conversation_participant(UUID),
@@ -82,7 +84,7 @@ GRANT INSERT (country_code, name, slug, acronym, city, region, category, website
 GRANT UPDATE (is_active, is_verified) ON impacta.institutions TO impacta_app;
 
 GRANT SELECT (
-    id, handle, display_name, account_type, status, institution_id,
+    id, handle, display_name, account_type, institution_id,
     custom_institution_name, custom_institution_province, academic_major,
     academic_year, graduation_year, country_code, province, municipality, city, bio, website_url,
     preferred_language, profile_visibility, avatar_media_id, cover_media_id, is_verified,

@@ -6444,6 +6444,14 @@ COMMIT;
 
 INSERT INTO public.impacta_schema_migrations (version, checksum) VALUES ('062_public_testimonials.sql', '61b958adda0999cc83f4ba731990bbf53a8fab48cbdda79cb72db170351b508b');
 
+-- Migration: 063_revoke_app_user_status_read.sql
+-- O estado interno da conta só deve ser consultado pela ligação de autenticação.
+-- O acesso em impacta_app não é necessário para a função pública de depoimentos,
+-- que é SECURITY DEFINER, e expõe informação de controlo da conta.
+REVOKE SELECT (status) ON impacta.users FROM impacta_app;
+
+INSERT INTO public.impacta_schema_migrations (version, checksum) VALUES ('063_revoke_app_user_status_read.sql', '29b1143d49526130875889d6dbf0da3902d31f0d8d167939964d02ff7e2bb8e9');
+
 -- Ficheiro: grant-runtime.sql
 -- Executar como impacta_migrator depois de npm run migrate.
 -- Repetir depois de cada nova migração; os novos privilégios não são automáticos.
@@ -6465,6 +6473,8 @@ REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA impacta
     FROM PUBLIC, impacta_app, impacta_auth, impacta_media;
 REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA impacta
     FROM PUBLIC, impacta_app, impacta_auth, impacta_media;
+-- O estado interno da conta fica restrito à ligação de autenticação.
+REVOKE SELECT (status) ON impacta.users FROM impacta_app;
 REVOKE ALL ON FUNCTION impacta.current_request_user_id(),
     impacta.has_privileged_role(VARCHAR),
     impacta.is_active_conversation_participant(UUID),
@@ -6474,8 +6484,8 @@ REVOKE ALL ON FUNCTION impacta.current_request_user_id(),
     impacta.can_follow_user(UUID),
     impacta.can_view_community(UUID),
     impacta.can_view_post(UUID),
-    impacta.can_view_profile_social_links(UUID),
-    impacta.finalize_due_account_deletions(),
+    impacta.can_view_profile_social_links_v2(UUID),
+    impacta.finalize_due_account_deletions_v2(),
     impacta.get_media_storage_key(UUID),
     impacta.get_top_student_institutions(),
     impacta.get_poll_results(UUID)
@@ -6529,7 +6539,7 @@ GRANT INSERT (country_code, name, slug, acronym, city, region, category, website
 GRANT UPDATE (is_active, is_verified) ON impacta.institutions TO impacta_app;
 
 GRANT SELECT (
-    id, handle, display_name, account_type, status, institution_id,
+    id, handle, display_name, account_type, institution_id,
     custom_institution_name, custom_institution_province, academic_major,
     academic_year, graduation_year, country_code, province, municipality, city, bio, website_url,
     preferred_language, profile_visibility, avatar_media_id, cover_media_id, is_verified,
@@ -6557,8 +6567,8 @@ GRANT UPDATE (
     avatar_media_id, cover_media_id
 ) ON impacta.users TO impacta_app;
 
-GRANT EXECUTE ON FUNCTION impacta.can_view_profile_social_links(UUID),
-    impacta.finalize_due_account_deletions()
+GRANT EXECUTE ON FUNCTION impacta.can_view_profile_social_links_v2(UUID),
+    impacta.finalize_due_account_deletions_v2()
     TO impacta_app;
 
 GRANT INSERT (user_id, email_notifications, push_notifications, show_social_links)
