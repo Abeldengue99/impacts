@@ -1,0 +1,101 @@
+.impacta-scroll-navigation {
+  position: fixed;
+  z-index: 900;
+  right: max(3px, env(safe-area-inset-right, 0px));
+  bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, .68);
+  border-radius: 21px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 12px 34px rgba(39, 29, 100, .2), 0 2px 8px rgba(40, 31, 99, .08);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 12px, 0) scale(.94);
+  transition: opacity .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1), visibility .22s;
+}
+
+.impacta-scroll-navigation[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.impacta-scroll-navigation__button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #6957ec, #503bd0);
+  color: #fff;
+  box-shadow: 0 7px 17px rgba(86, 68, 218, .28);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease, background .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.impacta-scroll-navigation__button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.impacta-scroll-navigation__button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 22px rgba(86, 68, 218, .36);
+}
+
+.impacta-scroll-navigation__button:active:not(:disabled) {
+  transform: scale(.94);
+}
+
+.impacta-scroll-navigation__button:focus-visible {
+  outline: 3px solid #a99cff;
+  outline-offset: 3px;
+}
+
+.impacta-scroll-navigation__button:disabled {
+  background: #eeecf7;
+  color: #aaa6c0;
+  box-shadow: none;
+  cursor: default;
+  opacity: .72;
+}
+
+.impacta-scroll-navigation__divider {
+  width: 18px;
+  height: 1px;
+  background: #e8e4f7;
+}
+
+@media (max-width: 760px) {
+  .impacta-scroll-navigation.has-bottom-nav {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .impacta-scroll-navigation__button {
+    width: 36px;
+    height: 36px;
+    border-radius: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impacta-scroll-navigation,
+  .impacta-scroll-navigation__button {
+    transition: none;
+  }
+}

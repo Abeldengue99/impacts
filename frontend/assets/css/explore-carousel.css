@@ -1,0 +1,220 @@
+.impacta-explore-search-header {
+  box-sizing: border-box;
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px clamp(18px, 3vw, 30px) 26px;
+  border: 1px solid rgba(110, 91, 228, .12);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(247,244,255,.92));
+  box-shadow: 0 14px 38px rgba(59, 47, 137, .07);
+}
+.impacta-explore-search-header input[placeholder*="Pesquisar temas"] {
+  box-sizing: border-box;
+  min-height: 56px;
+  border-radius: 18px;
+}
+.impacta-explore-topics-section {
+  box-sizing: border-box;
+  margin: 26px 0 30px;
+  padding: 2px 0 0;
+}
+.impacta-explore-topics-section > h1,
+.impacta-explore-topics-section > h2,
+.impacta-explore-topics-section > h3,
+.impacta-explore-topics-section > h4 {
+  margin: 0 0 18px;
+  color: #28234f;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 800;
+}
+.impacta-explore-carousel {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.impacta-explore-track {
+  display: flex !important;
+  align-items: stretch;
+  gap: 13px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 5px 2px 10px;
+  scrollbar-width: none !important;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.impacta-explore-track::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+.impacta-explore-topic-chip {
+  display: inline-flex !important;
+  flex: 0 0 clamp(220px, 28vw, 290px);
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 58px;
+  overflow: hidden;
+  padding: 0 18px !important;
+  border: 1px solid #e3defb !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 16px rgba(51, 43, 105, .035);
+  color: #302b54 !important;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.impacta-explore-topic-chip:hover { transform: translateY(-2px); border-color: #a99cf3 !important; box-shadow: 0 10px 22px rgba(69, 52, 178, .1); }
+.impacta-explore-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e3defb;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(53, 43, 116, .07);
+  color: #5c4ade;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease;
+}
+.impacta-explore-arrow:hover:not(:disabled) { transform: scale(1.05); background: #f2efff; }
+.impacta-explore-arrow:disabled { opacity: .38; cursor: default; }
+.impacta-explore-arrow[hidden] { display: none !important; }
+.impacta-explore-dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 7px; min-height: 9px; }
+.impacta-explore-dots[hidden] { display: none !important; }
+.impacta-explore-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 8px; background: #d2ccf7; cursor: pointer; transition: width .18s ease, background .18s ease; }
+.impacta-explore-dot[aria-current="true"] { width: 20px; background: #5c49dc; }
+.impacta-explore-posts-heading { margin: 30px 0 16px !important; padding-top: 4px; color: #29244f; font-size: 1.45rem !important; font-weight: 800 !important; }
+.impacta-explore-topic-modal-overlay { position: fixed; z-index: 13000; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(28,23,61,.55); backdrop-filter: blur(5px); }
+.impacta-explore-topic-modal { width: min(680px, 100%); max-height: min(82vh,760px); overflow: auto; padding: 22px; border: 1px solid #e5e0fa; border-radius: 24px; background: #fff; box-shadow: 0 26px 72px rgba(25,19,67,.25); }
+.impacta-explore-topic-modal header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #eeeaf8; }
+.impacta-explore-topic-modal h2 { margin: 0; color: #29244f; font-size: 1.3rem; }
+.impacta-explore-topic-modal header button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #f1eeff; color: #5745d8; font-size: 24px; cursor: pointer; }
+.impacta-explore-topic-results { display: grid; gap: 10px; margin-top: 14px; }
+.impacta-explore-topic-result { padding: 14px; border: 1px solid #e9e5f8; border-radius: 14px; background: #fcfbff; cursor: pointer; }
+.impacta-explore-topic-result:hover { background: #f5f2ff; }
+.impacta-explore-topic-result strong { color: #302b53; }
+.impacta-explore-topic-result__identity { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.impacta-explore-topic-result__avatar { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; overflow: hidden; border-radius: 50%; object-fit: cover; color: #fff; background: linear-gradient(135deg, #7561ee, #5141cd); font-size: 11px; font-weight: 800; }
+.impacta-explore-topic-result__identity strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.impacta-explore-topic-result p { margin: 7px 0 0; color: #77738e; line-height: 1.45; }
+@media (max-width: 640px) {
+  .impacta-explore-search-header { width: calc(100% - 20px); padding: 18px 14px 22px; border-radius: 22px; }
+  .impacta-explore-carousel { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 6px; }
+  .impacta-explore-arrow { width: 32px; height: 32px; font-size: 21px; }
+  .impacta-explore-topic-chip { flex-basis: min(75vw, 265px); min-height: 54px; padding: 0 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .impacta-explore-track { scroll-behavior: auto; }
+  .impacta-explore-topic-chip, .impacta-explore-arrow, .impacta-explore-dot { transition: none; }
+}
+
+/* Faixa de descoberta organizada, com os controlos dentro da página. */
+.impacta-explore-topics-section {
+  margin: 18px clamp(10px, 1.4vw, 18px) 28px;
+  padding: clamp(18px, 2.2vw, 26px) clamp(14px, 2vw, 22px) 15px;
+  overflow: hidden;
+  border: 1px solid #e7e2fa;
+  border-radius: 26px;
+  background: radial-gradient(circle at 90% 0%, rgba(220, 213, 255, .58), transparent 34%), linear-gradient(145deg, #fff, #fbfaff 72%, #f7f4ff);
+  box-shadow: 0 12px 32px rgba(50, 39, 126, .055);
+}
+
+.impacta-explore-topics-section > h1,
+.impacta-explore-topics-section > h2,
+.impacta-explore-topics-section > h3,
+.impacta-explore-topics-section > h4 {
+  margin-bottom: 4px;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  letter-spacing: -.025em;
+}
+
+.impacta-explore-topics-intro {
+  margin: 0 0 17px;
+  color: #858198;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.impacta-explore-carousel {
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.impacta-explore-track {
+  gap: 14px;
+  padding: 5px 4px 12px;
+  scroll-padding-inline: 4px;
+  overscroll-behavior-inline: contain;
+}
+
+.impacta-explore-topic-chip {
+  flex-basis: clamp(260px, 34vw, 320px);
+  min-height: 72px;
+  gap: 9px;
+  padding: 0 16px !important;
+  border-color: #e8e4f8 !important;
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, #fff, #fdfcff) !important;
+  box-shadow: 0 7px 18px rgba(49, 39, 123, .055);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.impacta-explore-topic-chip::after {
+  content: "›";
+  margin-left: auto;
+  color: #9589e4;
+  font-size: 24px;
+  font-weight: 500;
+  transition: transform .18s ease, color .18s ease;
+}
+
+.impacta-explore-topic-chip:hover::after { color: #5847d5; transform: translateX(3px); }
+.impacta-explore-topic-chip .trending-item__label { overflow: hidden; text-overflow: ellipsis; }
+.impacta-explore-topic-chip .desktop-trend-meta {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: #77728f !important;
+  background: #f2efff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.impacta-explore-arrow {
+  width: 40px;
+  height: 40px;
+  border-color: #e5e0fa;
+  color: #5948dc;
+  box-shadow: 0 7px 18px rgba(53, 43, 116, .09);
+}
+
+.impacta-explore-dots { gap: 8px; min-height: 12px; padding-top: 2px; }
+.impacta-explore-dot { width: 8px; height: 8px; background: #d8d2f6; }
+.impacta-explore-dot[aria-current="true"] { width: 24px; background: linear-gradient(90deg, #5543d5, #7964ef); }
+
+@media (max-width: 640px) {
+  .impacta-explore-topics-section { margin: 14px 10px 22px; padding: 18px 12px 12px; border-radius: 22px; }
+  .impacta-explore-topics-intro { margin-bottom: 13px; font-size: 12px; }
+  .impacta-explore-carousel { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 5px; padding: 0; }
+  .impacta-explore-track { gap: 10px; padding-inline: 3px; }
+  .impacta-explore-topic-chip { flex-basis: min(72vw, 270px); min-height: 64px; gap: 7px; padding: 0 12px !important; font-size: 14px; }
+  .impacta-explore-topic-chip .desktop-trend-meta { padding: 4px 6px; font-size: 10px; }
+  .impacta-explore-arrow { width: 32px; height: 32px; font-size: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impacta-explore-topic-chip::after { transition: none; }
+}

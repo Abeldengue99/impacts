@@ -1,0 +1,172 @@
+#impacta-assistant-root {
+  --assistant-purple: #5948dc;
+  --assistant-ink: #27234f;
+  --assistant-muted: #79758f;
+  font-family: var(--font-family, Inter, system-ui, sans-serif);
+}
+
+.impacta-assistant-launcher {
+  position: fixed;
+  z-index: 950;
+  right: max(10px, env(safe-area-inset-right, 0px));
+  bottom: max(130px, calc(env(safe-area-inset-bottom, 0px) + 130px));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 15px 0 13px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #6d5af0, #4d3bc9);
+  box-shadow: 0 12px 34px rgba(57, 43, 158, .34), 0 3px 9px rgba(37, 30, 89, .18);
+  font: 750 12.5px/1 var(--font-family, Inter, system-ui, sans-serif);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.impacta-assistant-launcher:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(57, 43, 158, .4); }
+#impacta-assistant-launcher[hidden] { display: none !important; }
+.mobile-more__panel .impacta-assistant-launcher,
+.user-context-menu .impacta-assistant-launcher,
+.impacta-account-actions-menu .impacta-assistant-launcher {
+  position: relative;
+  z-index: auto;
+  right: auto;
+  bottom: auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  justify-content: flex-start;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 13px;
+  color: #302b50;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+  transform: none;
+}
+.mobile-more__panel .impacta-assistant-launcher:hover,
+.mobile-more__panel .impacta-assistant-launcher:focus-visible,
+.user-context-menu .impacta-assistant-launcher:hover,
+.user-context-menu .impacta-assistant-launcher:focus-visible,
+.impacta-account-actions-menu .impacta-assistant-launcher:hover,
+.impacta-account-actions-menu .impacta-assistant-launcher:focus-visible {
+  color: #5543d4;
+  background: #f2efff;
+  box-shadow: none;
+  outline: none;
+}
+.mobile-more__panel .impacta-assistant-launcher { min-height: 42px; border-radius: 9px; font-size: 13px; }
+.mobile-more__panel .impacta-assistant-launcher svg,
+.user-context-menu .impacta-assistant-launcher svg,
+.impacta-account-actions-menu .impacta-assistant-launcher svg { flex: 0 0 32px; }
+.user-context-menu .impacta-assistant-launcher { min-height: 42px; padding: 8px 12px; font-size: 13px; }
+.user-context-menu .impacta-assistant-launcher svg { width: 18px; height: 18px; color: var(--color-primary, #5d4ade); }
+.impacta-account-actions-menu .impacta-assistant-launcher svg {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 11px;
+  color: #5d4ade;
+  background: #efecff;
+}
+.mobile-more__panel .impacta-assistant-launcher svg { width: 18px; height: 18px; color: #5d4ade; }
+.impacta-assistant-launcher:focus-visible,
+.impacta-assistant-close:focus-visible,
+.impacta-assistant-prompts button:focus-visible,
+.impacta-assistant-form button:focus-visible { outline: 3px solid #a99fff; outline-offset: 3px; }
+.impacta-assistant-launcher svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+.impacta-assistant-backdrop {
+  position: fixed;
+  z-index: 17501;
+  inset: 0;
+  background: rgba(25, 21, 61, .38);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: impacta-assistant-fade-in .18s ease both;
+}
+
+.impacta-assistant-backdrop[hidden], .impacta-assistant-panel[hidden] { display: none; }
+
+.impacta-assistant-panel {
+  position: fixed;
+  z-index: 17502;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(680px, calc(100vw - 40px));
+  height: min(760px, calc(100dvh - 48px));
+  min-height: min(420px, calc(100dvh - 48px));
+  overflow: hidden;
+  border: 1px solid rgba(100, 84, 220, .16);
+  border-radius: 25px;
+  color: var(--assistant-ink);
+  background: #fff;
+  box-shadow: 0 28px 90px rgba(27, 22, 76, .28);
+  transform: translate(-50%, -50%);
+  animation: impacta-assistant-rise-in .22s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.impacta-assistant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px 18px;
+  border-bottom: 1px solid #efedfa;
+  background: linear-gradient(135deg, #fff 5%, #f8f6ff 100%);
+}
+
+.impacta-assistant-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.impacta-assistant-mark { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 14px; color: #fff; background: linear-gradient(145deg, #7563f0, #4c39c6); box-shadow: 0 8px 18px rgba(86, 68, 218, .24); font-size: 23px; }
+.impacta-assistant-header h2 { margin: 0; color: var(--assistant-ink); font-size: 16px; font-weight: 800; letter-spacing: -.25px; }
+.impacta-assistant-header p { margin: 4px 0 0; color: var(--assistant-muted); font-size: 11px; }
+.impacta-assistant-close { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 50%; color: #706c87; background: #efedfa; font: 400 26px/1 system-ui, sans-serif; cursor: pointer; }
+
+.impacta-assistant-privacy { margin: 12px 16px 4px; padding: 10px 12px; border: 1px solid #e8e4ff; border-radius: 14px; color: #6d6985; background: #f8f6ff; font-size: 12px; line-height: 1.45; }
+.impacta-assistant-privacy strong { color: #4e43bd; }
+.impacta-assistant-prompts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px 16px 12px; }
+.impacta-assistant-prompts button { min-width: 0; min-height: 40px; padding: 5px 10px; border: 1px solid #ded9ff; border-radius: 999px; color: #5145cb; background: #fff; font: 650 12px/1.2 var(--font-family, Inter, system-ui, sans-serif); white-space: normal; cursor: pointer; }
+.impacta-assistant-prompts button:hover { background: #f3f0ff; }
+.impacta-assistant-prompts button:disabled { opacity: .55; cursor: default; }
+
+.impacta-assistant-log { display: flex; flex: 1 1 auto; flex-direction: column; gap: 10px; min-height: 0; padding: 4px 16px 14px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
+.impacta-assistant-message { width: fit-content; max-width: 88%; padding: 11px 13px; border-radius: 16px 16px 16px 5px; color: #45415e; background: #f2f0fb; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.impacta-assistant-message--user { align-self: flex-end; border-radius: 16px 16px 5px 16px; color: #fff; background: linear-gradient(135deg, #6655e8, #5140d1); }
+.impacta-assistant-message--error { color: #8e3245; background: #fff0f2; }
+
+.impacta-assistant-form { display: flex; align-items: flex-end; gap: 9px; margin: 0 13px; padding: 8px 8px 8px 13px; border: 1px solid #e4e0f5; border-radius: 18px; background: #fbfaff; box-shadow: 0 5px 18px rgba(48, 39, 110, .06); }
+.impacta-assistant-form textarea { display: block; flex: 1 1 auto; min-width: 0; min-height: 38px; max-height: 120px; padding: 9px 0; resize: none; border: 0; outline: 0; color: #2d294f; background: transparent; font: 13px/1.5 var(--font-family, Inter, system-ui, sans-serif); }
+.impacta-assistant-form textarea::placeholder { color: #9a96ad; }
+.impacta-assistant-form button { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 13px; color: #fff; background: linear-gradient(145deg, #6855e8, #4d3bc9); box-shadow: 0 5px 12px rgba(84, 64, 208, .22); cursor: pointer; }
+.impacta-assistant-form button:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.impacta-assistant-form button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+body.impacta-assistant-open { overflow: hidden; }
+@keyframes impacta-assistant-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes impacta-assistant-rise-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)) scale(.985); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+
+@media (max-width: 767px) {
+  .impacta-assistant-launcher { right: max(10px, env(safe-area-inset-right, 0px)); bottom: max(130px, calc(env(safe-area-inset-bottom, 0px) + 130px)); min-height: 44px; padding: 0 13px 0 11px; font-size: 12px; }
+  .impacta-assistant-launcher svg { width: 19px; height: 19px; }
+  .impacta-assistant-panel { inset: 50% auto auto 50%; width: min(600px, calc(100vw - 24px)); height: min(760px, calc(100dvh - 24px)); min-height: min(360px, calc(100dvh - 24px)); border-radius: 23px; }
+  .impacta-assistant-header { padding: 15px 15px; }
+  .impacta-assistant-privacy { margin-right: 12px; margin-left: 12px; }
+  .impacta-assistant-prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding-right: 12px; padding-left: 12px; }
+  .impacta-assistant-prompts button { min-height: 38px; font-size: 11.5px; }
+  .impacta-assistant-log { padding-right: 12px; padding-left: 12px; }
+  .impacta-assistant-form { margin-right: 12px; margin-left: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impacta-assistant-launcher, .impacta-assistant-backdrop, .impacta-assistant-panel, .impacta-assistant-log { animation: none; transition: none; scroll-behavior: auto; }
+}

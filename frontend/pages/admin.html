@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-AO" dir="ltr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b4bdb">
+  <meta name="impacta-api-base" content="">
+  <title>Administração | Impactaao</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="../public/icons/impactaao-icon-48.png?v=1.0.1">
+  <link rel="apple-touch-icon" href="../public/icons/impactaao-icon-192.png?v=1.0.1" />
+  <link rel="stylesheet" href="../assets/css/variables.css?v=2.2.0">
+  <link rel="stylesheet" href="../assets/css/base.css?v=2.2.0">
+  <link rel="stylesheet" href="../assets/css/visual-refresh.css?v=2.5.39">
+  <link rel="stylesheet" href="../assets/css/scroll-navigation.css?v=1.0.3">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=3.6.3">
+  <link rel="stylesheet" href="../assets/css/jobs.css?v=1.0.7">
+  <style>
+    body { min-height:100vh; margin:0; background:#efedff; }
+    .admin-standalone-header { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:66px; padding:10px clamp(16px,4vw,44px); border-bottom:1px solid #e5e1fb; background:rgba(255,255,255,.94); backdrop-filter:blur(16px); }
+    .admin-standalone-brand { display:inline-flex; width:min(172px,38vw); align-items:center; text-decoration:none; }
+    .admin-standalone-brand img { display:block; width:100%; height:auto; }
+    .admin-standalone-back { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 17px; border:1px solid #d9d4fb; border-radius:13px; color:#5346d0; background:#fff; font:700 13px/1.2 Inter,Arial,sans-serif; text-decoration:none; }
+    .admin-standalone-back:hover { background:#f7f5ff; }
+    #admin-root { width:min(1480px,100%); margin:24px auto 56px; }
+    .admin-standalone-state { width:min(680px,calc(100% - 32px)); margin:10vh auto; padding:30px; border:1px solid #e6e2f5; border-radius:24px; background:#fff; box-shadow:0 18px 50px rgba(43,35,112,.09); text-align:center; }
+    .admin-standalone-state h1 { margin:0 0 10px; color:#29264f; font:800 24px/1.2 Inter,Arial,sans-serif; }
+    .admin-standalone-state p { color:#77758f; line-height:1.6; overflow-wrap:anywhere; }
+    @media (max-width:600px) { #admin-root { margin:8px auto 28px; } .admin-standalone-state { padding:22px 17px; } }
+  </style>
+  <script>
+    (() => {
+      const host = window.location.hostname;
+      const parts = host.split('.').map(Number);
+      const privateIpv4 = parts.length === 4 && parts.every((part) => Number.isInteger(part) && part >= 0 && part <= 255) &&
+        (parts[0] === 10 || (parts[0] === 192 && parts[1] === 168) ||
+          (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) || (parts[0] === 169 && parts[1] === 254));
+      if (privateIpv4 || host.endsWith('.local') || ['localhost', '127.0.0.1', '::1'].includes(host)) {
+        document.querySelector('meta[name="impacta-api-base"]').content = `${window.location.origin}/Impactaa/api`;
+      }
+    })();
+  </script>
+  <script src="../assets/js/pwa-lifecycle.js?v=1.0.2" defer></script>
+</head>
+<body>
+  <header class="admin-standalone-header">
+    <a class="admin-standalone-brand" href="community.html" aria-label="Impactaao — voltar ao feed"><img src="../public/icons/impactaao-logo.png?v=1.0.2" alt="Impactaao" /></a>
+    <a class="admin-standalone-back" href="community.html">Voltar ao feed</a>
+  </header>
+  <main id="admin-root" aria-live="polite">
+    <section class="admin-standalone-state"><h1>A abrir o painel</h1><p>A confirmar a sessão e as permissões de administração…</p></section>
+  </main>
+
+  <script src="../assets/js/i18n.js?v=2.2.5"></script>
+  <script src="../assets/js/i18n-overrides.js?v=2.5.26"></script>
+  <script src="../assets/js/api-client.js?v=3.1.29"></script>
+  <script src="../assets/js/data.js?v=3.0.3"></script>
+  <script src="../assets/js/modal-notifications.js?v=1.0.3"></script>
+  <script src="../assets/js/admin.js?v=4.1.8"></script>
+  <script src="../assets/js/jobs.js?v=1.0.9"></script>
+  <script src="../assets/js/admin-page.js?v=1.0.0"></script>
+  <script src="../assets/js/scroll-navigation.js?v=1.0.2" defer></script>
+</body>
+</html>

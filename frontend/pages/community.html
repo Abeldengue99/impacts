@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pt-AO" dir="ltr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Aprende e partilha conhecimento com estudantes e docentes de Angola e de outros países." />
+  <meta name="keywords" content="educacao, angola, luanda, uan, ucan, isptec, isutic, materiais de estudo, faculdade, aprendizagem, edtech" />
+  <meta name="author" content="Impactaao" />
+  <meta name="impacta-api-base" content="" />
+
+  <!-- Configurações da aplicação móvel e PWA -->
+  <meta name="theme-color" content="#5B4BDB" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Impactaao" />
+  <meta name="application-name" content="Impactaao" />
+  <meta name="msapplication-TileColor" content="#5B4BDB" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Metadados para partilha em redes sociais -->
+  <meta property="og:site_name" content="Impactaao" />
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Impactaao — Aproximar pessoas, conhecimento e oportunidades." />
+  <meta property="og:description" content="Aproximar pessoas, conhecimento e oportunidades. Aprende, partilha conhecimento e encontra oportunidades em Angola." />
+  <meta property="og:image"       content="../assets/images/impactaao-social-card.png" />
+
+  <!-- Metadados de partilha para o X -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Impactaao — Aproximar pessoas, conhecimento e oportunidades." />
+  <meta name="twitter:description" content="Aproximar pessoas, conhecimento e oportunidades." />
+
+  <title>Feed | Impactaao</title>
+
+  <script>
+    try {
+      if (localStorage.getItem('impacta-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (_) {}
+  </script>
+
+  <!-- Manifesto da aplicação web progressiva -->
+  <link rel="manifest" href="../public/manifest.json?v=4.0.1" />
+
+  <!-- Ícones para ecrãs iniciais Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../public/icons/impactaao-icon-192.png?v=1.0.1" />
+  <link rel="apple-touch-icon" sizes="152x152" href="../public/icons/impactaao-icon-192.png?v=1.0.1" />
+  <link rel="apple-touch-icon" sizes="120x120" href="../public/icons/impactaao-icon-192.png?v=1.0.1" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../public/icons/impactaao-icon-48.png?v=1.0.1" />
+
+  <!-- Preparação da ligação às fontes externas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+
+  <!-- Folhas de estilo da aplicação -->
+  <link rel="stylesheet" href="../assets/css/variables.css?v=2.2.0" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=2.2.0" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=2.2.0" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=2.2.15" />
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=2.2.1" />
+  <link rel="stylesheet" href="../assets/css/visual-refresh.css?v=2.5.39" />
+  <link rel="stylesheet" href="../assets/css/scroll-navigation.css?v=1.0.4" />
+  <link rel="stylesheet" href="../assets/css/assistant.css?v=1.0.6" />
+  <style id="impacta-update-banner-position-fix">
+    .impacta-pwa-update {
+      position: fixed !important;
+      top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+      bottom: auto !important;
+      inset-block-start: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+      inset-block-end: auto !important;
+      z-index: 2147483000 !important;
+    }
+    @media (max-width: 440px) {
+      .impacta-pwa-update {
+        top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+        inset-block-start: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/css/profile-metrics.css?v=1.0.0" />
+  <link rel="stylesheet" href="../assets/css/admin.css?v=3.6.3" />
+  <link rel="stylesheet" href="../assets/css/jobs.css?v=1.0.7" />
+  <link rel="stylesheet" href="../assets/css/games.css?v=1.0.5" />
+  <script>
+    (() => {
+    const host = window.location.hostname;
+      const parts = host.split('.').map(Number);
+      const privateIpv4 = parts.length === 4 && parts.every((part) => Number.isInteger(part) && part >= 0 && part <= 255) &&
+        (parts[0] === 10 || (parts[0] === 192 && parts[1] === 168) ||
+          (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) || (parts[0] === 169 && parts[1] === 254));
+      const localHost = ['localhost', '127.0.0.1', '::1'].includes(host);
+      if (privateIpv4 || host.endsWith('.local') || localHost) {
+        let apiBase = document.querySelector('meta[name="impacta-api-base"]');
+        if (!apiBase) {
+          apiBase = document.createElement('meta');
+          apiBase.name = 'impacta-api-base';
+          document.head.appendChild(apiBase);
+        }
+        apiBase.content = `${window.location.origin}/Impactaa/api`;
+      }
+    })();
+  </script>
+
+  <!-- Estilos essenciais para a primeira apresentação da página -->
+  <style>
+    body { background: #EDE9FF; }
+
+    @media (max-width: 760px) {
+      #page-home .community-hero-carousel {
+        margin-top: 20px !important;
+      }
+    }
+
+    @supports (padding-top: env(safe-area-inset-top)) {
+      .topbar {
+        padding-top: env(safe-area-inset-top);
+        height: calc(60px + env(safe-area-inset-top));
+      }
+      .pages-container {
+        padding-top: calc(60px + env(safe-area-inset-top));
+      }
+    }
+
+    html, body { overscroll-behavior: none; }
+
+    @media (min-width: 1024px) {
+      body::before, body::after { display: none; }
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid #5B4BDB;
+      outline-offset: 2px;
+    }
+
+    .page { animation: fadeIn 0.22s ease; }
+    #page-profile .page-content.profile-page { padding-top: 0 !important; }
+    #page-profile .page-content.profile-page > .page-back-slot { margin-bottom: 0 !important; }
+    #page-profile .page-content.profile-page > .profile-cover {
+      margin-top: 0 !important;
+      height: calc(130px + var(--space-3, 12px)) !important;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/css/discovery-widgets.css?v=1.0.5">
+<link rel="stylesheet" href="../assets/css/sidebar-fill.css?v=1.1.1">
+  <link rel="stylesheet" href="../assets/css/profile-identity.css?v=1.0.0">
+  <link rel="stylesheet" href="../assets/css/post-comment-management.css?v=1.0.2">
+  <link rel="stylesheet" href="../assets/css/material-experience.css?v=1.0.8">
+  <link rel="stylesheet" href="../assets/css/community-hero.css?v=1.0.8">
+  <link rel="stylesheet" href="../assets/css/community-hero-mobile-fix.css?v=1.0.7">
+  <link rel="stylesheet" href="../assets/css/text-expander.css?v=1.0.1">
+  <script defer src="../assets/js/text-expander.js?v=1.0.6"></script>
+    <link rel="stylesheet" href="../assets/css/explore-carousel.css?v=1.0.3">
+  <link rel="stylesheet" href="../assets/css/explore-results-layout.css?v=1.1.3">
+  <link rel="stylesheet" href="../assets/css/smart-community-search.css?v=1.0.2">
+  <link rel="stylesheet" href="../assets/css/trending-topics-controls.css?v=1.0.0">
+  <link rel="stylesheet" href="../assets/css/sidebar-account-actions.css?v=1.0.1">
+  <link rel="stylesheet" href="../assets/css/messages-welcome-carousel.css?v=1.0.1">
+  <link rel="stylesheet" href="../assets/css/shorts-welcome-carousel.css?v=1.0.1">
+  <link rel="stylesheet" href="../assets/css/community-layout-fill.css?v=1.1.13">
+  <link rel="stylesheet" href="../assets/css/institution-ranking.css?v=1.0.4">
+  <link rel="stylesheet" href="../assets/css/community-chat.css?v=1.0.9">
+  <link rel="stylesheet" href="../assets/css/information-center.css?v=1.1.1">
+  <link rel="stylesheet" href="../assets/css/mobile-polish.css?v=1.0.3">
+  <link rel="stylesheet" href="../assets/css/mobile-polish-2026-12-03.css?v=1.0.2">
+  <link rel="stylesheet" href="../assets/css/mobile-community-modal-fix-2026-12-03.css">
+  <link rel="stylesheet" href="../assets/css/new-profile-feed-layout-2026-12-04.css">
+  <script>
+    (() => {
+      const shortenCommunityAccessOptions = (root = document) => {
+        const selects = [
+          ...(root instanceof HTMLSelectElement ? [root] : []),
+          ...(root.querySelectorAll?.('select') || [])
+        ];
+        selects.forEach((select) => Array.from(select.options).forEach((option) => {
+          const label = option.textContent.trim();
+          if (/^Aberta\b/i.test(label) && /(encontr|ader|imediat)/i.test(label)) {
+            option.textContent = 'Aberta · entrada imediata';
+          } else if (/^Privada\b/i.test(label) && /aprova/i.test(label)) {
+            option.textContent = 'Privada · visível, com aprovação';
+          }
+        }));
+      };
+      const startCommunityAccessLabels = () => {
+        shortenCommunityAccessOptions();
+        if (!document.body) return;
+        new MutationObserver((records) => records.forEach((record) =>
+          record.addedNodes.forEach((node) => {
+            if (node.nodeType === Node.ELEMENT_NODE) shortenCommunityAccessOptions(node);
+          })
+        )).observe(document.body, { childList: true, subtree: true });
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startCommunityAccessLabels, { once: true });
+      } else {
+        startCommunityAccessLabels();
+      }
+    })();
+  </script>
+<style id="compact-content-filter-modal">
+  :is(dialog, [role="dialog"], .filter-modal, .filters-modal, .filter-dialog, .modal-content):has(select) {
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 32px) !important;
+    padding-bottom: 28px !important;
+  }
+
+  :is(dialog, [role="dialog"], .community-modal, .create-community-modal, .modal-content):has(input[placeholder^="Ex.: Estudantes de Engenharia"]) {
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 32px) !important;
+    padding-bottom: 28px !important;
+  }
+</style>
+  <link rel="stylesheet" href="../assets/css/logout-modal-fix.css?v=1.0.0">
+  <link rel="stylesheet" href="../assets/css/inbox-ui.css?v=1.0.7" />
+  <link rel="stylesheet" href="../assets/css/mobile-modal-bottom-edge.css?v=1.0.1" />
+  <link rel="stylesheet" href="../assets/css/profile-social-links.css?v=1.0.0" />
+  <link rel="stylesheet" href="../assets/css/platform-announcements.css?v=1.0.3" />
+<style>
+  /* No carrossel, a ilustração grande cede espaço aos livros animados. */
+  .community-hero-art { display: none !important; }
+
+  /* Mantém os livros decorativos visíveis sem cobrir o conteúdo do cartão. */
+  .desktop-widget-card--communities {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .desktop-widget-card--communities::before,
+  .desktop-widget-card--communities::after {
+    content: "📖";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    font-size: 25px;
+    opacity: .72;
+    filter: drop-shadow(0 5px 8px rgba(65, 53, 180, .14));
+    animation: impacta-suggested-book-float 4.8s ease-in-out infinite;
+  }
+  .desktop-widget-card--communities::before { top: 12px; right: 24px; }
+  .desktop-widget-card--communities::after {
+    content: "📚";
+    left: 18px;
+    bottom: 16px;
+    animation-delay: -2.1s;
+  }
+  .desktop-widget-card--communities > * { position: relative; z-index: 1; }
+  @keyframes impacta-suggested-book-float {
+    0%, 100% { transform: translateY(0) rotate(-7deg); }
+    50% { transform: translateY(-7px) rotate(5deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .desktop-widget-card--communities::before,
+    .desktop-widget-card--communities::after { animation: none; }
+  }
+  button.desktop-community-member {
+    border: 1px solid #ded9ff;
+    border-radius: 999px;
+    background: #f7f5ff;
+    color: #5142d5;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+  button.desktop-community-member:hover,
+  button.desktop-community-member:focus-visible {
+    background: #5142d5;
+    border-color: #5142d5;
+    color: #fff;
+  }
+</style>
+  <link rel="stylesheet" href="../assets/css/short-video-catalog.css?v=1.1.5" />
+  <link rel="stylesheet" href="../assets/css/account-experience.css?v=1.0.1">
+  <link rel="stylesheet" href="../assets/css/reel-modal-fit.css?v=1.0.5">
+  <link rel="stylesheet" href="../assets/css/theme-dark.css?v=1.0.0">
+  <script src="../assets/js/pwa-lifecycle.js?v=1.0.2" defer></script>
+  <script src="../assets/js/theme-mode.js?v=1.0.0" defer></script>
+<style id="impacta-mobile-version-update-visibility">
+@media (max-width: 700px) {
+  :is([id*="update" i], [class*="update" i], [id*="version" i], [class*="version" i]):is([id*="banner" i], [class*="banner" i], [id*="notice" i], [class*="notice" i], [id*="notification" i], [class*="notification" i], [id*="toast" i], [class*="toast" i], [id*="prompt" i], [class*="prompt" i]),
+  :is([id*="update-banner" i], [class*="update-banner" i], [id*="version-banner" i], [class*="version-banner" i], [id*="update-notice" i], [class*="update-notice" i], [id*="version-notice" i], [class*="version-notice" i], [id*="update-toast" i], [class*="update-toast" i], [id*="version-toast" i], [class*="version-toast" i]) {
+    display: flex !important;
+    position: fixed !important;
+    inset-block-start: max(10px, env(safe-area-inset-top)) !important;
+    inset-inline: 10px !important;
+    inset-block-end: auto !important;
+    width: auto !important;
+    max-width: 520px !important;
+    max-height: 30vh !important;
+    margin: 0 auto !important;
+    z-index: 10000 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <!-- Elemento raiz da aplicação -->
+  <div id="app">
+
+        <!-- Ecrã de carregamento inicial -->
+    <div id="loading-screen" role="status" aria-label="A carregar a Impactaao" style="
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4338CA 100%);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    ">
+      <div style="background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); border-radius: 24px; padding: 14px 28px; box-shadow: 0 16px 40px rgba(0,0,0,0.3);">
+        <img src="../public/icons/impactaao-logo.png?v=1.0.2" alt="Impactaao" style="height: 56px; width: auto; object-fit: contain; display: block; background: transparent;" />
+      </div>
+    </div>
+
+  </div><!-- Fim do elemento raiz da aplicação -->
+
+  <!-- Ordem dos scripts: idioma, dados, modo offline, componentes e aplicação. -->
+  <script src="../assets/js/i18n.js?v=2.2.5"></script>
+  <script src="../assets/js/i18n-overrides.js?v=2.5.26"></script>
+  <script src="../assets/js/api-client.js?v=3.1.29"></script>
+  <div class="platform-announcements-dock" aria-label="Avisos da plataforma" hidden>
+    <button class="platform-announcements-trigger platform-announcements-dock__button" type="button"
+      data-platform-announcements-trigger aria-label="Sem avisos publicados" aria-expanded="false"
+      title="Sem avisos publicados" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5l-2 2H6z"/><path d="M8 10h8M8 13h5M9 19h6"/><path d="M4 15v2a2 2 0 0 0 2 2h1"/></svg>
+      <span data-announcements-trigger-label>Sem avisos publicados</span>
+      <span class="platform-announcements-count" data-platform-announcements-count hidden></span>
+    </button>
+  </div>
+  <script src="../assets/js/platform-announcements.js?v=1.0.7"></script>
+  <script src="../assets/js/data.js?v=3.0.5"></script>
+  <script src="../assets/js/offline-storage.js?v=3.0.6"></script>
+  <script src="../assets/js/modal-notifications.js?v=1.0.3"></script>
+  <script src="../assets/js/interactions.js?v=3.0.27"></script>
+  <script src="../assets/js/comment-mentions.js?v=1.0.2"></script>
+  <script src="../assets/js/material-experience.js?v=1.0.24"></script>
+  <script src="../assets/js/feed-live.js?v=3.0.32"></script>
+  <script src="../assets/js/reels-live.js?v=3.2.9"></script>
+  <script src="../assets/js/discover-live.js?v=3.0.11"></script>
+  <script src="../assets/js/institutions-directory.js?v=1.0.0"></script>
+  <script src="../assets/js/communities-live.js?v=3.1.3"></script>
+  <script src="../assets/js/community-chat-ui.js?v=1.1.3"></script>
+  <script src="../assets/js/users-live.js?v=3.0.2"></script>
+  <script src="../assets/js/inbox-live.js?v=3.0.13"></script>
+  <script src="../assets/js/profile.js?v=2.8.4"></script>
+  <script src="../assets/js/notification-center.js?v=1.0.5"></script>
+  <script src="../assets/js/notification-interaction-fix.js?v=1.0.10"></script>
+<script src="../assets/js/mobile-navigation.js?v=1.9.4"></script>
+  <script src="../assets/js/information-center.js?v=1.1.5"></script>
+  <script src="../assets/js/search-live.js?v=3.0.16"></script>
+  <script src="../assets/js/jobs.js?v=1.0.9"></script>
+  <script src="../assets/js/games.js?v=1.0.9"></script>
+    <script>
+      // O cancelamento deve fechar apenas este modal. O controlador de eventos
+      // corre na fase de captura, mantém o clique do botão e bloqueia o do elemento pai.
+      window.addEventListener('click', (event) => {
+        const button = event.target.closest('button, [role="button"]');
+        if (!button || button.textContent.trim().toLocaleLowerCase() !== 'cancelar') return;
+
+        let container = button.parentElement;
+        let isLogoutDialog = false;
+        while (container && container !== document.body) {
+          const text = (container.innerText || container.textContent || '').toLocaleLowerCase();
+          if (text.includes('terminar sessão') && text.includes('cancelar')) {
+            isLogoutDialog = true;
+            break;
+          }
+          container = container.parentElement;
+        }
+        if (!isLogoutDialog) return;
+
+        event.preventDefault();
+        button.addEventListener('click', (buttonEvent) => {
+          buttonEvent.stopPropagation();
+        }, { once: true });
+      }, true);
+    </script>
+  <script src="../assets/js/connection-mode.js?v=1.0.0"></script>
+  <script src="../assets/js/app.js?v=3.0.89"></script>
+  <script src="../assets/js/assistant.js?v=1.0.4"></script>
+
+  <!-- Inicialização da página: ecrã de carregamento e gestor de serviço. -->
+  <script>
+    (function () {
+      'use strict';
+
+      const screen = document.getElementById('loading-screen');
+      let dismissed = false;
+      let startupTimer = null;
+
+      const dismissLoader = () => {
+        if (dismissed) return;
+        dismissed = true;
+        window.clearTimeout(startupTimer);
+        if (screen) {
+          screen.style.opacity = '0';
+          screen.style.visibility = 'hidden';
+          setTimeout(() => screen.remove(), 500);
+        }
+      };
+
+      window.addEventListener('impacta:app-ready', dismissLoader, { once: true });
+      startupTimer = setTimeout(() => {
+        const root = document.getElementById('app');
+        const appStarted = root?.querySelector('.desktop-layout-wrapper, .material-offline-fallback, .page-content');
+        if (root && !appStarted) {
+          root.innerHTML = `<main style="min-height:100dvh;display:grid;place-items:center;padding:24px;background:#f2efff;box-sizing:border-box;">
+            <section style="width:min(480px,100%);padding:28px;border:1px solid #e6e1f7;border-radius:24px;background:#fff;box-shadow:0 18px 48px rgba(41,32,103,.12);text-align:center;box-sizing:border-box;">
+              <h1 style="margin:0 0 10px;color:#28234e;font-size:24px;">A Impactaao demorou a iniciar</h1>
+              <p style="margin:0;color:#77738d;line-height:1.6;">Confirma se o backend está activo. No telefone, abre o IP do computador na rede; “localhost” aponta para o próprio telefone.</p>
+              <button type="button" onclick="window.location.reload()" style="min-height:44px;margin-top:18px;padding:0 18px;border:0;border-radius:13px;background:#5b4bdb;color:white;font:700 14px Inter,Arial,sans-serif;">Tentar novamente</button>
+            </section>
+          </main>`;
+        }
+        dismissLoader();
+      }, 18000);
+
+      // Registo do gestor de serviço da aplicação web progressiva.
+    })();
+  </script>
+
+  <script src="../assets/js/discovery-widgets-fix.js?v=1.0.14" defer></script>
+  <script src="../assets/js/community-hero.js?v=1.0.3" defer></script>
+    <script src="../assets/js/explore-carousel.js?v=1.0.5" defer></script>
+  <script src="../assets/js/explore-results-layout.js?v=1.0.4" defer></script>
+  <script src="../assets/js/smart-community-search.js?v=1.0.4" defer></script>
+  <script src="../assets/js/trending-topics-controls.js?v=1.0.4" defer></script>
+  <script src="../assets/js/sidebar-account-actions.js?v=1.0.3" defer></script>
+  <script src="../assets/js/messages-welcome-carousel.js?v=1.0.3" defer></script>
+<script src="../assets/js/sidebar-fill.js?v=1.1.3" defer></script>
+  <script src="../assets/js/profile-identity.js?v=1.0.6" defer></script>
+  <script src="../assets/js/post-comment-management.js?v=1.0.9" defer></script>
+  <script>
+    (() => {
+      const cleanTrendingTitle = () => {
+        document.querySelectorAll('*').forEach((node) => {
+          const current = (node.textContent || '').replace(/\s+/g, ' ').trim();
+          if (!/tópicos\s+em\s+alta/i.test(current)) return;
+          if (Array.from(node.children).some((child) => /tópicos\s+em\s+alta/i.test(child.textContent || ''))) return;
+          const clean = current.replace(/🔥\uFE0F?\s*/g, '').replace(/\s+em\s+Angola\s*$/i, '').trim();
+          if (clean !== current) node.textContent = clean;
+        });
+      };
+      const text = (node) => (node?.textContent || '').replace(/\s+/g, ' ').trim();
+      const removeDiscoverySearch = () => {
+        const input = Array.from(document.querySelectorAll('input')).find((node) => /pesquisar\s+temas,\s*exames\s+e\s+materiais/i.test(node.placeholder || ''));
+        if (!input) return;
+        const topicsHeading = Array.from(document.querySelectorAll('h1,h2,h3,h4')).find((node) => /tópicos\s+em\s+alta/i.test(text(node)));
+        let bar = input;
+        for (let depth = 0; depth < 8 && bar.parentElement; depth += 1) {
+          const parent = bar.parentElement;
+          if (parent === document.body || parent.tagName === 'MAIN' || (topicsHeading && parent.contains(topicsHeading))) break;
+          const otherContent = Array.from(parent.children).some((child) => child !== bar
+            && (child.querySelector('h1,h2,h3,h4') || text(child).length > 80));
+          if (otherContent || parent.querySelectorAll('input').length > 1) break;
+          bar = parent;
+        }
+        bar.remove();
+      };
+      const setupTopicArea = () => {
+        const heading = Array.from(document.querySelectorAll('.desktop-right-col .desktop-widget-card--trending .desktop-widget-title--trending, .desktop-right-col .desktop-widget-card--trending h1, .desktop-right-col .desktop-widget-card--trending h2, .desktop-right-col .desktop-widget-card--trending h3, .desktop-right-col .desktop-widget-card--trending h4')).find((node) => /t\u00f3picos\s+em\s+alta/i.test(text(node)));
+        if (!heading) return;
+        const card = heading.closest('.desktop-widget-card--trending');
+        if (!card) return;
+        const candidates = Array.from(card.querySelectorAll('a,button,[role="button"],li,div')).filter((node) => {
+          if (node.closest('.post-card, .reel-item, [data-post-id]')) return false;
+          if (node.closest('[data-action="search-topic"]')) return false;
+          const value = text(node);
+          const matches = value.match(/#[\p{L}\d_]+/gu) || [];
+          return value.length < 140 && matches.length === 1 && /\d+\s+publica(?:\u00e7\u00e3o|\u00e7\u00f5es)/iu.test(value);
+        });
+        const rows = [];
+        const seen = new Set();
+        candidates.forEach((node) => {
+          const tag = (text(node).match(/#([\p{L}\d_]+)/u) || [])[1];
+          if (!tag || seen.has(tag.toLocaleLowerCase('pt'))) return;
+          seen.add(tag.toLocaleLowerCase('pt'));
+          node.dataset.topicTag = tag;
+          node.classList.add('community-topic-row');
+          rows.push(node);
+        });
+        if (!rows.length) return;
+
+        let list = rows[0].parentElement;
+        while (list && list !== card && !rows.every((row) => list.contains(row))) list = list.parentElement;
+        if (!list || list === card) list = rows[0].parentElement;
+        list.style.setProperty('max-height', 'none', 'important');
+        list.style.setProperty('height', 'auto', 'important');
+        list.style.setProperty('overflow', 'visible', 'important');
+        list.style.setProperty('scrollbar-width', 'none', 'important');
+        let scroll = list;
+        while (scroll) {
+          const style = getComputedStyle(scroll);
+          if (/auto|scroll/i.test(`${style.overflowY} ${style.overflow}`) || scroll.scrollHeight > scroll.clientHeight + 4) {
+            scroll.style.setProperty('max-height', 'none', 'important');
+            scroll.style.setProperty('height', 'auto', 'important');
+            scroll.style.setProperty('overflow', 'visible', 'important');
+            scroll.style.setProperty('scrollbar-width', 'none', 'important');
+          }
+          if (scroll === card) break;
+          scroll = scroll.parentElement;
+        }
+
+        let more = card.querySelector('.community-topics-more');
+        if (rows.length > 5 && !more) {
+          more = document.createElement('button');
+          more.type = 'button'; more.className = 'community-topics-more'; more.textContent = 'Ver mais tópicos';
+          more.setAttribute('aria-expanded', 'false');
+          list.insertAdjacentElement('afterend', more);
+          more.addEventListener('click', () => {
+            const expanded = more.getAttribute('aria-expanded') === 'true';
+            more.setAttribute('aria-expanded', String(!expanded));
+            more.textContent = expanded ? 'Ver mais tópicos' : 'Ver menos';
+            rows.forEach((row, index) => { row.hidden = expanded && index >= 5; });
+          });
+        }
+        if (more) {
+          more.hidden = rows.length <= 5;
+          rows.forEach((row, index) => { row.hidden = more.getAttribute('aria-expanded') !== 'true' && index >= 5; });
+        }
+
+        const openTopic = async (tag) => {
+          if (window.ImpactaApp?._navigate && window.SearchModule) {
+            window.SearchModule.query = `#${String(tag || '').replace(/^#+/, '')}`;
+            window.SearchModule.type = 'post';
+            window.SearchModule.showAllTopics = false;
+            window.ImpactaApp._navigate('search', { force: true });
+            return;
+          }
+          document.querySelector('.community-topic-results-overlay')?.remove();
+          const overlay = document.createElement('div'); overlay.className = 'community-topic-results-overlay';
+          const modal = document.createElement('section'); modal.className = 'community-topic-results-modal';
+          modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
+          const header = document.createElement('header');
+          const title = document.createElement('h2'); title.textContent = `Publicações em #${tag}`;
+          const close = document.createElement('button'); close.type = 'button'; close.className = 'community-topic-results-close'; close.setAttribute('aria-label', 'Fechar'); close.textContent = '×';
+          const results = document.createElement('div'); results.className = 'community-topic-results-list';
+          const status = document.createElement('p'); status.className = 'community-topic-results-status'; status.textContent = 'A carregar publicações…';
+          header.append(title, close); modal.append(header, status, results); overlay.append(modal); document.body.append(overlay);
+          const dismiss = () => overlay.remove();
+          close.addEventListener('click', dismiss);
+          overlay.addEventListener('click', (event) => { if (event.target === overlay) dismiss(); });
+          try {
+            const api = window.ImpactaApi || window.impactaApi || {};
+            let data;
+            if (typeof api.search === 'function') data = await api.search(`#${tag}`);
+            else {
+              const config = window.ImpactaConfig || {};
+              const appMount = window.location.pathname.split('/frontend/')[0].replace(/\/$/, '');
+              const sameOriginApiBase = `${window.location.origin}${appMount}/api`;
+              const base = String(api.base || config.API_BASE_URL || config.API_URL || window.IMPACTA_API_URL || sameOriginApiBase).replace(/\/$/, '');
+              data = await fetch(`${base}/search?q=${encodeURIComponent(`#${tag}`)}`, { credentials: 'include', headers: { Accept: 'application/json' } }).then((response) => {
+                if (!response.ok) throw new Error('Não foi possível pesquisar este tópico.');
+                return response.json();
+              });
+            }
+            let items = Array.isArray(data) ? data : data.results || data.items || data.posts || [];
+            if (data && !Array.isArray(data) && Array.isArray(data.posts) && Array.isArray(data.results)) items = data.posts.length ? data.posts : data.results;
+            items = items.filter((item) => !item.type || /post|publication|publicação/i.test(item.type));
+            status.remove();
+            if (!items.length) { status.textContent = 'Ainda não há publicações para este tópico.'; modal.append(status); return; }
+            items.slice(0, 30).forEach((item) => {
+              const article = document.createElement('article'); article.className = 'community-topic-result-item';
+              const author = document.createElement('strong'); author.textContent = item.author_name || item.display_name || item.username || 'Publicação';
+              const body = document.createElement('p'); body.textContent = item.content || item.body || item.text || item.title || '';
+              article.append(author, body);
+              article.addEventListener('click', () => {
+                const id = item.post_id || item.id;
+                const existing = id && document.querySelector(`[data-post-id="${CSS.escape(String(id))}"]`);
+                if (existing) { dismiss(); existing.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                else if (item.url || item.href) location.href = item.url || item.href;
+              });
+              results.append(article);
+            });
+          } catch (error) { status.textContent = error.message || 'Não foi possível carregar as publicações.'; }
+        };
+        window.impactaOpenCommunityTopic = openTopic;
+        rows.forEach((row) => {
+          if (row.dataset.topicArrowBound) return;
+          row.dataset.topicArrowBound = 'true';
+          if (!row.matches('a,button,[role="button"]')) { row.setAttribute('role', 'button'); row.tabIndex = 0; }
+          row.style.cursor = 'pointer';
+          row.addEventListener('click', (event) => { event.preventDefault(); openTopic(row.dataset.topicTag); });
+          row.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openTopic(row.dataset.topicTag); }
+          });
+        });
+
+        card.classList.add('community-topics-animated-bg');
+        if (!card.querySelector('.community-flying-books-inline')) {
+          const layer = document.createElement('div');
+          layer.className = 'community-flying-books-inline'; layer.setAttribute('aria-hidden', 'true');
+          for (let index = 1; index <= 4; index += 1) {
+            const book = document.createElement('span'); book.className = `community-flying-book-inline book-${index}`; layer.append(book);
+          }
+          card.prepend(layer);
+        }
+      };
+      if (!window.impactaTopicArrowHandlerBound) {
+        window.impactaTopicArrowHandlerBound = true;
+        document.addEventListener('click', (event) => {
+          const row = event.target.closest?.('.community-topic-row');
+          if (!row || row.closest('.post-card, .reel-item, [data-post-id]')) return;
+        if (row.matches('[data-action="search-topic"]')) return;
+          event.preventDefault(); event.stopImmediatePropagation();
+          window.impactaOpenCommunityTopic?.(row.dataset.topicTag);
+        }, true);
+        document.addEventListener('keydown', (event) => {
+          if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('.community-topic-row') && !event.target.closest('.post-card, .reel-item, [data-post-id]')) {
+            event.preventDefault(); event.target.click();
+          }
+        }, true);
+      }
+      if (!document.getElementById('community-topics-inline-style')) {
+        const style = document.createElement('style'); style.id = 'community-topics-inline-style';
+        style.textContent = '.community-topics-animated-bg{position:relative;isolation:isolate}.community-topics-animated-bg>*:not(.community-flying-books-inline){position:relative;z-index:1}.community-flying-books-inline{position:absolute;z-index:0;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}.community-flying-book-inline{position:absolute;width:27px;height:19px;border:1px solid rgba(91,75,211,.35);border-radius:2px 8px 3px 2px;background:linear-gradient(90deg,rgba(184,174,255,.72) 0 44%,rgba(91,75,211,.8) 47% 53%,rgba(255,207,104,.68) 56% 100%);clip-path:polygon(0 0,43% 10%,50% 20%,57% 10%,100% 0,100% 78%,57% 100%,50% 88%,43% 100%,0 78%);opacity:.42;animation:community-book-flight-inline 8s ease-in-out infinite}.community-flying-book-inline.book-1{top:17%;right:9%}.community-flying-book-inline.book-2{top:42%;right:4%;animation-delay:-3s}.community-flying-book-inline.book-3{top:73%;right:15%;animation-delay:-5s}.community-flying-book-inline.book-4{top:30%;left:5%;animation-delay:-2s}@keyframes community-book-flight-inline{0%,100%{translate:0 8px;rotate:-10deg}50%{translate:18px -18px;rotate:12deg}}@media(prefers-reduced-motion:reduce){.community-flying-book-inline{animation:none}}';
+        document.head.append(style);
+      }
+      const setupSearchResultsCarousel = () => {
+        const input = document.querySelector('#search-input');
+        const results = document.querySelector('#search-results');
+        const tabs = document.querySelector('#page-search .tabs');
+        if (!input || input.value.trim().length >= 2 || !results) return;
+        const emptyHeading = Array.from(document.querySelectorAll('h1,h2,h3,h4')).find((node) => /^pesquisa na impacta(?:ao)?$/i.test(text(node)));
+        if (document.querySelector('.impacta-search-discovery-carousel')) return;
+        const intro = Array.from(document.querySelectorAll('p')).find((node) => text(node).startsWith('Escreve pelo menos duas letras para encontrar publicações'))
+          || Array.from(document.querySelectorAll('div,span')).find((node) => text(node).startsWith('Escreve pelo menos duas letras para encontrar publicações')
+            && !Array.from(node.children).some((child) => text(child).startsWith('Escreve pelo menos duas letras para encontrar publicações')));
+        if (intro?.dataset.carouselIntro === 'true') return;
+        if (intro) intro.dataset.carouselIntro = 'true';
+        emptyHeading?.classList.add('impacta-search-empty-title');
+        intro?.classList.add('impacta-search-empty-copy');
+        const resultsHeading = Array.from(document.querySelectorAll('h1,h2,h3,h4')).find((node) => /^resultados$/i.test(text(node)));
+        if (resultsHeading && emptyHeading) {
+          let panel = resultsHeading.parentElement;
+          for (let depth = 0; panel && depth < 6; depth += 1, panel = panel.parentElement) {
+            if (panel.contains(emptyHeading)) { panel.classList.add('impacta-search-results-layout'); break; }
+          }
+        }
+        const carousel = document.createElement('section'); carousel.className = 'impacta-search-discovery-carousel';
+        carousel.setAttribute('aria-label', 'Explora a Impactaao');
+        const slides = [
+          { title: 'Descobre publicações', copy: 'Encontra ideias, materiais e conversas que ajudam nos teus estudos.', tab: 'Publicações', action: 'Ver publicações' },
+          { title: 'Conhece pessoas', copy: 'Encontra colegas e docentes com interesses parecidos aos teus.', tab: 'Pessoas', action: 'Ver pessoas' },
+          { title: 'Aprende em comunidade', copy: 'Explora grupos e comunidades para aprender em conjunto.', tab: 'Comunidades', action: 'Ver comunidades' }
+        ];
+        const content = document.createElement('div'); content.className = 'impacta-search-carousel-content';
+        const eyebrow = document.createElement('span'); eyebrow.className = 'impacta-search-carousel-eyebrow'; eyebrow.textContent = 'Explora por aqui';
+        const title = document.createElement('h3');
+        const copy = document.createElement('p');
+        const action = document.createElement('button'); action.type = 'button'; action.className = 'impacta-search-carousel-action';
+        content.append(eyebrow, title, copy, action);
+        const controls = document.createElement('div'); controls.className = 'impacta-search-carousel-controls';
+        const previous = document.createElement('button'); previous.type = 'button'; previous.setAttribute('aria-label', 'Anterior'); previous.textContent = '←';
+        const dots = slides.map((slide, index) => {
+          const dot = document.createElement('button'); dot.type = 'button'; dot.className = 'impacta-search-carousel-dot';
+          dot.setAttribute('aria-label', `Mostrar ${slide.tab.toLowerCase()}`); dot.setAttribute('aria-current', String(index === 0));
+          dot.addEventListener('click', () => show(index)); return dot;
+        });
+        const next = document.createElement('button'); next.type = 'button'; next.setAttribute('aria-label', 'Seguinte'); next.textContent = '→';
+        controls.append(previous, ...dots, next); carousel.append(content, controls);
+        if (intro) intro.insertAdjacentElement('afterend', carousel);
+        else if (tabs) tabs.insertAdjacentElement('afterend', carousel);
+        else results.insertAdjacentElement('beforebegin', carousel);
+        let active = 0; let interval = null; let transition = 0;
+        const show = (index) => {
+          active = (index + slides.length) % slides.length; window.clearTimeout(transition);
+          content.classList.add('is-changing');
+          transition = window.setTimeout(() => {
+            title.textContent = slides[active].title; copy.textContent = slides[active].copy; action.textContent = slides[active].action;
+            action.onclick = () => {
+              const tab = Array.from(document.querySelectorAll('button,[role="tab"],a')).find((node) => text(node).toLowerCase() === slides[active].tab.toLowerCase());
+              tab?.click();
+            };
+            dots.forEach((dot, dotIndex) => dot.setAttribute('aria-current', String(dotIndex === active)));
+            content.classList.remove('is-changing');
+          }, 140);
+        };
+        previous.addEventListener('click', () => show(active - 1)); next.addEventListener('click', () => show(active + 1));
+        show(0);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const start = () => { if (!interval) interval = window.setInterval(() => show(active + 1), 6000); };
+          const pause = () => { window.clearInterval(interval); interval = null; };
+          carousel.addEventListener('mouseenter', pause); carousel.addEventListener('mouseleave', start);
+          carousel.addEventListener('focusin', pause); carousel.addEventListener('focusout', (event) => { if (!carousel.contains(event.relatedTarget)) start(); });
+          start();
+        }
+      };
+      if (!document.getElementById('community-results-carousel-style')) {
+        const style = document.createElement('style'); style.id = 'community-results-carousel-style';
+        style.textContent = '.community-topics-animated-bg,.community-topics-animated-bg *{scrollbar-width:none!important}.community-topics-animated-bg *::-webkit-scrollbar{display:none!important;width:0!important}.community-topics-animated-bg{max-height:none!important;overflow:visible!important}.community-topic-results-overlay{position:fixed;z-index:13000;inset:0;display:grid;place-items:center;padding:18px;background:rgba(28,23,61,.55);backdrop-filter:blur(5px)}.community-topic-results-modal{width:min(680px,100%);max-height:min(82vh,760px);overflow:auto;padding:22px;border:1px solid #e5e0fa;border-radius:24px;background:#fff;box-shadow:0 26px 72px rgba(25,19,67,.25)}.community-topic-results-modal header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #eeeaf8}.community-topic-results-modal h2{margin:0;color:#29244f;font-size:1.3rem}.community-topic-results-close{width:38px;height:38px;border:0;border-radius:50%;background:#f1eeff;color:#5745d8;font-size:24px;cursor:pointer}.community-topic-results-list{display:grid;gap:10px;margin-top:14px}.community-topic-result-item{padding:14px;border:1px solid #e9e5f8;border-radius:14px;background:#fcfbff;cursor:pointer}.community-topic-result-item:hover{background:#f5f2ff}.community-topic-result-item strong{color:#302b53}.community-topic-result-item p{margin:7px 0 0;color:#77738e;line-height:1.45}.community-topic-results-status{padding:18px;color:#817d97;text-align:center}.impacta-search-results-layout{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;height:var(--impacta-center-modal-height,calc(100dvh - 40px))!important;min-height:var(--impacta-center-modal-height,calc(100dvh - 40px))!important;max-height:var(--impacta-center-modal-height,calc(100dvh - 40px))!important;margin:0!important;border-radius:28px!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-gutter:stable}.impacta-search-discovery-carousel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;margin:22px auto 4px;padding:22px 24px;border:1px solid #e2dcff;border-radius:22px;background:radial-gradient(circle at 90% 10%,rgba(170,153,255,.27),transparent 36%),linear-gradient(120deg,#f9f7ff,#eeeaff);text-align:left}.impacta-search-carousel-content{transition:opacity .18s ease,transform .18s ease}.impacta-search-carousel-content.is-changing{opacity:0;transform:translateY(5px)}.impacta-search-carousel-eyebrow{color:#6551e1;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.impacta-search-carousel-content h3{margin:7px 0;color:#29244f;font-size:1.2rem}.impacta-search-carousel-content p{margin:0;color:#77738e;line-height:1.45}.impacta-search-carousel-action{margin-top:13px;padding:9px 15px;border:0;border-radius:12px;background:#5c49dc;color:white;font:inherit;font-weight:700;cursor:pointer}.impacta-search-carousel-controls{display:flex;align-items:center;gap:8px}.impacta-search-carousel-controls>button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ddd7fb;border-radius:50%;background:white;color:#5845d8;font-size:17px;cursor:pointer}.impacta-search-carousel-controls .impacta-search-carousel-dot{width:8px;height:8px;padding:0;border:0;background:#c9c1f7}.impacta-search-carousel-controls .impacta-search-carousel-dot[aria-current="true"]{width:20px;border-radius:9px;background:#5c49dc}@media(max-width:600px){.impacta-search-discovery-carousel{grid-template-columns:1fr;padding:18px}.impacta-search-carousel-controls{justify-content:flex-end}}@media(prefers-reduced-motion:reduce){.impacta-search-carousel-content{transition:none}}';
+        document.head.append(style);
+      }
+      const refreshCommunityWidgets = () => { cleanTrendingTitle(); removeDiscoverySearch(); setupTopicArea(); setupSearchResultsCarousel(); };
+      refreshCommunityWidgets();
+      new MutationObserver(refreshCommunityWidgets).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+<script>
+  // Remove apenas a pesquisa antiga do painel lateral; a pesquisa de Explorar
+  // (temas, pessoas e comunidades) permanece disponível.
+  window.removeDiscoverySearch = function () {
+    const legacySearch = Array.from(document.querySelectorAll('input')).find((input) =>
+      /pesquisar\s+temas,\s*exames\s+e\s+materiais/i.test(input.placeholder || '')
+    );
+    if (legacySearch) legacySearch.remove();
+  };
+</script>
+  <script src="../assets/js/shorts-welcome-carousel.js?v=1.0.3" defer></script>
+  <script src="../assets/js/community-layout-fill.js?v=1.0.5" defer></script>
+  <script src="../assets/js/community-layout-resize.js?v=1.1.5" defer></script>
+<style>
+  .impacta-media-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .impacta-media-carousel > .impacta-carousel-slide[hidden] {
+    display: none !important;
+  }
+  .impacta-carousel-controls {
+    position: absolute;
+    inset: 50% 12px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .impacta-carousel-controls button {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.94);
+    color: #493bd0;
+    box-shadow: 0 2px 12px rgba(34,26,88,.18);
+    font-size: 22px;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .impacta-carousel-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(28,24,58,.72);
+    color: #fff;
+    font-size: 12px;
+  }
+</style>
+<script>
+(() => {
+  if (window.__impactaCommunityMediaUI) return;
+  window.__impactaCommunityMediaUI = true;
+
+  function prepareUpload(input) {
+    if (input.dataset.impactaMultipleReady) return;
+    const area = input.closest('#create-modal, [aria-label*="Criar publicação" i], [aria-label*="publicação" i]')
+      || input.closest('form, [role="dialog"], .modal, .post-composer, .publication-form')
+      || input.parentElement;
+    if (!area) return;
+    const context = `${area.className || ''} ${area.getAttribute('aria-label') || ''} ${area.textContent || ''}`.toLowerCase();
+    if (!/public|post|feed|partilh|comunidade/.test(context)) return;
+    input.dataset.impactaMultipleReady = 'true';
+    if (input.accept && /image\//i.test(input.accept)) input.multiple = true;
+  }
+
+  function prepareCarousel(gallery) {
+    if (gallery.dataset.impactaCarouselReady) return;
+    const slides = Array.from(gallery.children).filter(child => child.matches('img') || (child.matches('picture, a, figure, div') && child.querySelector('img')));
+    if (slides.length < 2 || !/media|image|photo|gallery|attachment/i.test(`${gallery.className || ''} ${gallery.getAttribute('data-media-gallery') || ''}`)) return;
+    gallery.dataset.impactaCarouselReady = 'true';
+    gallery.classList.add('impacta-media-carousel');
+    slides.forEach((slide, index) => {
+      slide.classList.add('impacta-carousel-slide');
+      slide.hidden = index !== 0;
+    });
+    let current = 0;
+    const controls = document.createElement('div');
+    controls.className = 'impacta-carousel-controls';
+    controls.innerHTML = '<button type="button" aria-label="Imagem anterior">‹</button><button type="button" aria-label="Próxima imagem">›</button>';
+    const count = document.createElement('span');
+    count.className = 'impacta-carousel-count';
+    const update = next => {
+      current = (next + slides.length) % slides.length;
+      slides.forEach((slide, index) => { slide.hidden = index !== current; });
+      count.textContent = `${current + 1} / ${slides.length}`;
+    };
+    controls.children[0].addEventListener('click', () => update(current - 1));
+    controls.children[1].addEventListener('click', () => update(current + 1));
+    gallery.append(controls, count);
+    update(0);
+  }
+
+  function enhance(root = document) {
+    root.querySelectorAll('input[type="file"]').forEach(prepareUpload);
+    root.querySelectorAll('[data-media-gallery], .post-media, .publication-media, .feed-media, .post-images, .post-attachments, .publication-attachments, .media-gallery').forEach(prepareCarousel);
+  }
+
+  enhance();
+  new MutationObserver(() => enhance()).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script src="../assets/js/route-screen-sync.js?v=1.20.4"></script>
+<script>
+(function () {
+  const normalizeText = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const compactTitles = new Set(['escolhe o idioma', 'choose a language', 'choisissez une langue']);
+  const applied = new WeakSet();
+  function compactSmallDialogs() {
+    document.querySelectorAll('h1, h2, h3').forEach(heading => {
+      if (![...compactTitles].some(title => normalizeText(heading.textContent).includes(title))) return;
+      let panel = heading.closest('.bottom-sheet, .modal-content, .modal-dialog, .modal-card, .dialog-content, .modal-panel, .modal-window');
+      const roleDialog = heading.closest('[role="dialog"], dialog');
+      if (!panel && roleDialog) panel = roleDialog.querySelector(':scope > .bottom-sheet, .modal-content, .modal-dialog, .modal-card, .dialog-content, .modal-panel, .modal-window');
+      if (!panel) {
+        let candidate = heading.parentElement;
+        for (let depth = 0; depth < 8 && candidate; depth++, candidate = candidate.parentElement) {
+          const rect = candidate.getBoundingClientRect();
+          const bg = getComputedStyle(candidate).backgroundColor.match(/[\d.]+/g)?.map(Number) || [];
+          const lightPanel = bg.length >= 3 && (bg[0] + bg[1] + bg[2]) / 3 > 190;
+          const controls = candidate.querySelectorAll('button, [role="button"]').length;
+          if (lightPanel && controls >= 2 && rect.width >= 300 && rect.height >= 200 && rect.width < window.innerWidth - 16 && rect.height < window.innerHeight - 16) {
+            panel = candidate;
+            break;
+          }
+        }
+      }
+      if (!panel && roleDialog) panel = roleDialog;
+      if (!panel || applied.has(panel)) return;
+      applied.add(panel);
+      if (roleDialog && roleDialog !== panel) {
+        roleDialog.style.setProperty('position', 'fixed', 'important');
+        roleDialog.style.setProperty('inset', '0', 'important');
+        roleDialog.style.setProperty('width', '100vw', 'important');
+        roleDialog.style.setProperty('height', '100dvh', 'important');
+        roleDialog.style.setProperty('max-width', 'none', 'important');
+        roleDialog.style.setProperty('max-height', 'none', 'important');
+        roleDialog.style.setProperty('box-sizing', 'border-box', 'important');
+        roleDialog.style.setProperty('display', 'grid', 'important');
+        roleDialog.style.setProperty('place-items', 'center', 'important');
+        roleDialog.style.setProperty('overflow', 'auto', 'important');
+        roleDialog.style.setProperty('z-index', '1400', 'important');
+        roleDialog.style.setProperty('background', 'rgba(27, 24, 59, .54)', 'important');
+      }
+      if (!roleDialog && panel.parentElement) {
+        const backdrop = panel.parentElement;
+        const backdropRect = backdrop.getBoundingClientRect();
+        const backdropRgb = getComputedStyle(backdrop).backgroundColor.match(/[\d.]+/g)?.map(Number) || [];
+        const isDarkLayer = backdropRgb.length >= 3 && (backdropRgb[0] + backdropRgb[1] + backdropRgb[2]) / 3 < 185 && backdropRect.width > panel.getBoundingClientRect().width + 24;
+        if (isDarkLayer) {
+          backdrop.style.setProperty('position', 'fixed', 'important');
+          backdrop.style.setProperty('inset', '0', 'important');
+          backdrop.style.setProperty('width', '100vw', 'important');
+          backdrop.style.setProperty('height', '100dvh', 'important');
+          backdrop.style.setProperty('display', 'grid', 'important');
+          backdrop.style.setProperty('place-items', 'center', 'important');
+          backdrop.style.setProperty('z-index', '1400', 'important');
+        }
+      }
+      panel.style.setProperty('box-sizing', 'border-box', 'important');
+      panel.style.setProperty('width', 'min(520px, calc(100vw - 32px))', 'important');
+      panel.style.setProperty('height', 'auto', 'important');
+      panel.style.setProperty('min-height', '0', 'important');
+      panel.style.setProperty('max-width', 'calc(100vw - 32px)', 'important');
+      panel.style.setProperty('max-height', 'min(78dvh, 640px)', 'important');
+      panel.style.setProperty('overflow-x', 'hidden', 'important');
+      panel.style.setProperty('overflow-y', 'auto', 'important');
+      panel.style.setProperty('margin', 'auto', 'important');
+      panel.querySelectorAll('*').forEach(child => {
+        child.style.setProperty('box-sizing', 'border-box', 'important');
+        child.style.setProperty('max-width', '100%', 'important');
+      });
+    });
+  }
+  const observer = new MutationObserver(compactSmallDialogs);
+  if (document.body) observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'aria-hidden'] });
+  compactSmallDialogs();
+  window.addEventListener('resize', compactSmallDialogs, { passive: true });
+})();
+</script>
+<script>
+  (() => {
+    const textoAntigo = 'Descobre conversas, materiais e pessoas com interesses em comum.';
+    const textoNovo = 'Descobre materiais e pessoas com interesses em comum.';
+    const actualizarTextoDoCarrossel = () => {
+      const carrossel = document.querySelector('.community-hero-carousel');
+      if (!carrossel) return;
+      const walker = document.createTreeWalker(carrossel, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.trim() === textoAntigo) node.nodeValue = textoNovo;
+      }
+    };
+    new MutationObserver(actualizarTextoDoCarrossel).observe(document.documentElement, {
+      childList: true, subtree: true, characterData: true
+    });
+    actualizarTextoDoCarrossel();
+  })();
+</script>
+<script>
+  (() => {
+    const ajustarCartaoDeAvisos = () => {
+      const titulo = [...document.querySelectorAll('h1, h2, h3, [role="heading"]')]
+        .find((elemento) => /avisos da plataforma/i.test(elemento.textContent || ''));
+      if (!titulo) return;
+
+      let modal = titulo;
+      for (let nivel = 0; modal && nivel < 8; nivel += 1, modal = modal.parentElement) {
+        if (modal.querySelector('img')) break;
+      }
+      if (!modal) return;
+
+      const imagem = modal.querySelector('img');
+      if (!imagem) return;
+      const areaDaImagem = imagem.parentElement;
+      if (areaDaImagem) {
+        areaDaImagem.style.setProperty('display', 'block', 'important');
+        areaDaImagem.style.setProperty('width', '100%', 'important');
+        areaDaImagem.style.setProperty('height', 'clamp(190px, 30vh, 360px)', 'important');
+        areaDaImagem.style.setProperty('overflow', 'hidden', 'important');
+      }
+      imagem.style.setProperty('display', 'block', 'important');
+      imagem.style.setProperty('width', '100%', 'important');
+      imagem.style.setProperty('height', '100%', 'important');
+      imagem.style.setProperty('max-width', 'none', 'important');
+      imagem.style.setProperty('max-height', 'none', 'important');
+      imagem.style.setProperty('object-fit', 'cover', 'important');
+      imagem.style.setProperty('object-position', 'center', 'important');
+    };
+
+    new MutationObserver(ajustarCartaoDeAvisos).observe(document.documentElement, {
+      childList: true, subtree: true, characterData: true
+    });
+    ajustarCartaoDeAvisos();
+  })();
+</script>
+  <script src="../assets/js/offline-action-queue.js?v=1.0.2" defer></script>
+  <script src="../assets/js/offline-action-bridge.js?v=1.0.1" defer></script>
+  <script src="../assets/js/learning-continuity.js?v=1.0.2" defer></script>
+  <script src="../assets/js/account-experience.js?v=1.0.2" defer></script>
+  <script src="../assets/js/scroll-navigation.js?v=1.0.2" defer></script>
+</body>
+</html>

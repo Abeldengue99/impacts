@@ -1,0 +1,90 @@
+.impacta-trending-topics-scroll,
+.impacta-trending-topics-panel .topics-list,
+.impacta-trending-topics-panel [class*="topic-list"] {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  overscroll-behavior: contain;
+}
+
+.impacta-trending-topics-scroll::-webkit-scrollbar,
+.impacta-trending-topics-panel .topics-list::-webkit-scrollbar,
+.impacta-trending-topics-panel [class*="topic-list"]::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.impacta-trending-topic-row {
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.impacta-trending-topic-row:hover {
+  border-color: rgba(93, 72, 225, .35) !important;
+  background-color: #fbfaff;
+  box-shadow: 0 8px 20px rgba(70, 56, 173, .1);
+}
+
+.impacta-trending-topic-arrow:not(.impacta-trending-topic-row) {
+  display: inline-grid !important;
+  place-items: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 7px !important;
+  border: 0 !important;
+  border-radius: 50%;
+  color: #7869e8 !important;
+  background: transparent !important;
+  font: inherit;
+  font-size: 20px !important;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .16s ease, background .16s ease, transform .16s ease;
+}
+
+.impacta-trending-topic-arrow:not(.impacta-trending-topic-row):hover,
+.impacta-trending-topic-arrow:not(.impacta-trending-topic-row):focus-visible {
+  color: #fff !important;
+  background: #5d49df !important;
+  transform: translateX(2px);
+  outline: none;
+}
+
+.impacta-trending-topic-row:focus-visible {
+  outline: 3px solid #6955ee;
+  outline-offset: 2px;
+}
+
+.impacta-trending-view-all {
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.impacta-trending-view-all:hover { transform: translateY(-1px); }
+
+.impacta-trending-expanded .impacta-trending-topics-scroll,
+.impacta-trending-expanded.impacta-trending-topics-scroll {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.impacta-topic-result-highlight {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid rgba(94, 74, 226, .65) !important;
+  box-shadow: 0 0 0 8px rgba(94, 74, 226, .12), 0 14px 36px rgba(61, 46, 170, .16) !important;
+  animation: topic-result-arrival .55s ease-out;
+}
+
+@keyframes topic-result-arrival {
+  0% { transform: scale(.985); }
+  60% { transform: scale(1.008); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impacta-trending-topic-row,
+  .impacta-trending-topic-arrow,
+  .impacta-trending-view-all,
+  .impacta-topic-result-highlight { animation: none !important; transition: none !important; }
+}

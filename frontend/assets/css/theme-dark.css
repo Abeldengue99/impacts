@@ -1,0 +1,204 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #9588ff;
+  --color-primary-dark: #7564f1;
+  --color-primary-light: #b2a8ff;
+  --color-primary-xlight: #514a78;
+  --color-accent: #aa9cff;
+  --color-accent-soft: #29263f;
+  --color-bg: #11131b;
+  --color-bg-secondary: #191c27;
+  --color-surface: rgba(27, 30, 42, .92);
+  --color-surface-solid: #1b1e2a;
+  --color-surface-hover: #252938;
+  --color-overlay: rgba(149, 136, 255, .1);
+  --color-text-primary: #f2f0ff;
+  --color-text-secondary: #b3b6c8;
+  --color-text-muted: #8c91a6;
+  --color-text-inverse: #15131f;
+  --color-text-accent: #b3a8ff;
+  --color-border: rgba(173, 162, 255, .16);
+  --color-border-strong: rgba(173, 162, 255, .3);
+  --glass-bg: rgba(25, 28, 40, .94);
+  --glass-bg-dark: rgba(17, 19, 27, .96);
+  --glass-border: rgba(219, 214, 255, .1);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, .18);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .22);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, .28);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, .32);
+  --shadow-xl: 0 16px 60px rgba(0, 0, 0, .4);
+  --shadow-card: 0 2px 16px rgba(0, 0, 0, .24), 0 1px 4px rgba(0, 0, 0, .16);
+}
+
+html[data-theme="dark"] body {
+  color: var(--color-text-primary) !important;
+  background: #11131b !important;
+}
+
+html[data-theme="dark"] body::before,
+html[data-theme="dark"] body::after { opacity: .16; }
+
+html[data-theme="dark"] #app,
+html[data-theme="dark"] .desktop-layout-wrapper,
+html[data-theme="dark"] .app-shell,
+html[data-theme="dark"] .pages-container,
+html[data-theme="dark"] .page { background-color: transparent !important; }
+
+html[data-theme="dark"] :is(
+  .desktop-nav-card, .desktop-widget-card, .user-context-menu, .impacta-account-actions-menu,
+  .mobile-more__panel, .bottom-nav, .topbar, .post-card, [data-post-id], article,
+  [class*="card" i], [class*="panel" i], [class*="dialog" i], [class*="sheet" i],
+  [class*="widget" i], [class*="composer" i], [class*="attachment" i]
+) {
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+  background-color: var(--color-surface-solid) !important;
+  box-shadow: var(--shadow-card);
+}
+
+html[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-text-primary) !important;
+}
+
+html[data-theme="dark"] :is(input, textarea, select, [contenteditable="true"]) {
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border-strong) !important;
+  background-color: #151822 !important;
+  caret-color: var(--color-primary-light);
+}
+
+html[data-theme="dark"] :is(input, textarea, select, [contenteditable="true"])::placeholder {
+  color: var(--color-text-muted) !important;
+  opacity: 1;
+}
+
+html[data-theme="dark"] option {
+  color: var(--color-text-primary);
+  background: #1b1e2a;
+}
+
+html[data-theme="dark"] :is(.desktop-menu-btn, .context-menu-item, .impacta-account-action, .mobile-more__item) {
+  color: var(--color-text-secondary);
+}
+
+html[data-theme="dark"] :is(.desktop-menu-btn:not(.active), .context-menu-item, .impacta-account-action, .mobile-more__item):hover {
+  color: var(--color-text-primary) !important;
+  background-color: #29263f !important;
+}
+
+html[data-theme="dark"] :is(.desktop-menu-btn.active, .btn--primary, .mobile-more__trigger) {
+  color: #fff !important;
+}
+
+html[data-theme="dark"] :is(.context-menu-divider, hr, .desktop-logo) {
+  border-color: var(--color-border) !important;
+}
+
+html[data-theme="dark"] .modal-overlay {
+  background: rgba(5, 6, 12, .78) !important;
+}
+
+html[data-theme="dark"] :is(.bottom-sheet, .modal-content, .modal-card, .impacta-assistant-dialog, .reel-player-dialog) {
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+  background: #1b1e2a !important;
+}
+
+html[data-theme="dark"] :is(.feed-top-engaged, .feed-top-engaged__item, .post-composer, .community-hero-carousel) {
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+  background: #1b1e2a !important;
+}
+
+html[data-theme="dark"] :is(.feed-top-engaged__item, .institution-directory-card, .games-rank-row, .jobs-card, .job-card) {
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+  background: #202332 !important;
+}
+
+html[data-theme="dark"] :is(table, th, td, pre, code) {
+  color: var(--color-text-primary);
+  border-color: var(--color-border) !important;
+  background-color: #191c27;
+}
+
+html[data-theme="dark"] ::selection {
+  color: #fff;
+  background: #5c50a3;
+}
+
+.impacta-theme-toggle-icon {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+  color: currentColor;
+}
+
+.impacta-theme-toggle-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.impacta-theme-mobile-item {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+
+.impacta-theme-toast {
+  position: fixed;
+  z-index: 15000;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  min-height: 58px;
+  padding: 12px 20px;
+  transform: translateY(-12px);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  color: #fff;
+  background: #5144db;
+  box-shadow: 0 12px 34px rgba(28, 22, 87, .32);
+  font: 600 16px/1.35 var(--font-family, Inter, sans-serif);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+
+.impacta-theme-toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.impacta-theme-toast__icon { font-size: 21px; line-height: 1; }
+
+@media (max-width: 560px) {
+  .impacta-theme-toast {
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+    min-height: 50px;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 15px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impacta-theme-toast { transition: none; }
+}

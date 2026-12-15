@@ -1,8 +1,8 @@
 /* ============================================================
-   IMPACTA — Layout: App Shell, TopBar, Bottom Navigation
+   IMPACTA — Estrutura: aplicação, cabeçalho e navegação inferior
    ============================================================ */
 
-/* ── App Shell ── */
+/* ── Estrutura principal da aplicação ── */
 .app-shell {
   display: flex;
   flex-direction: column;
@@ -12,7 +12,7 @@
   position: relative;
 }
 
-/* ── Pages Container ── */
+/* ── Contentor das páginas ── */
 .pages-container {
   flex: 1;
   padding-top: var(--topbar-height);
@@ -25,7 +25,7 @@
   padding-top: 0;
 }
 
-/* ── TopBar ── */
+/* ── Cabeçalho ── */
 .topbar {
   position: fixed;
   top: 0;
@@ -114,7 +114,7 @@
   height: 22px;
 }
 
-/* ── Bottom Navigation ── */
+/* ── Navegação inferior ── */
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -178,7 +178,7 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* ── Create Button (center) ── */
+/* ── Botão central de criação ── */
 .nav-item--create {
   position: relative;
 }
@@ -208,7 +208,7 @@
   color: white;
 }
 
-/* ── Badge ── */
+/* ── Contador ── */
 .badge {
   position: absolute;
   top: 6px;
@@ -228,7 +228,7 @@
   pointer-events: none;
 }
 
-/* ── Section header ── */
+/* ── Cabeçalho da secção ── */
 .section-header {
   display: flex;
   align-items: center;
@@ -251,7 +251,7 @@
 
 .section-header__link:hover { opacity: 0.75; }
 
-/* ── Tabs ── */
+/* ── Separadores ── */
 .tabs {
   display: flex;
   gap: 0;
@@ -286,7 +286,7 @@
   background: var(--color-overlay);
 }
 
-/* ── Chip tabs (pill style) ── */
+/* ── Separadores em formato de etiqueta ── */
 .chip-tabs {
   display: flex;
   gap: var(--space-2);
@@ -319,7 +319,7 @@
   box-shadow: 0 2px 8px rgba(91, 75, 219, 0.3);
 }
 
-/* ── Divider ── */
+/* ── Separador visual ── */
 .divider {
   height: 1px;
   background: var(--color-border);
@@ -330,12 +330,12 @@
   margin: 0;
 }
 
-/* ── Page padding ── */
+/* ── Espaçamento interno da página ── */
 .page-content {
   padding: var(--space-3) 0;
 }
 
-/* ── Empty state ── */
+/* ── Estado sem conteúdo ── */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -363,7 +363,7 @@
   line-height: var(--line-height-loose);
 }
 
-/* ── Desktop centering decoration ── */
+/* ── Elementos decorativos do alinhamento no computador ── */
 @media (min-width: 768px) {
   .app-bg-left,
   .app-bg-right {

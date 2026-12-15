@@ -1,8 +1,10 @@
-/* Restricted PostgreSQL pool for the file scanning worker. */
+/* Ligação PostgreSQL restrita para o processo de validação de ficheiros. */
 
 const { Pool } = require('pg');
 
 const nodeEnv = process.env.NODE_ENV || 'development';
+const dbHost = String(process.env.DB_HOST || 'localhost').trim();
+const usesLoopbackDatabase = /^(?:localhost|127\.0\.0\.1|::1|\[::1\])$/i.test(dbHost);
 const mediaUser = process.env.MEDIA_DB_USER;
 const mediaPassword = process.env.MEDIA_DB_PASSWORD;
 const dbPort = Number(process.env.DB_PORT || 5432);
@@ -10,17 +12,17 @@ const dbPort = Number(process.env.DB_PORT || 5432);
 if (!mediaUser || !mediaPassword) {
   throw new Error('MEDIA_DB_USER e MEDIA_DB_PASSWORD tem de estar definidos no ambiente.');
 }
-if (nodeEnv === 'production' && process.env.MEDIA_DB_SSL !== 'true') {
-  throw new Error('MEDIA_DB_SSL=true e obrigatorio em producao.');
+if (nodeEnv === 'production' && process.env.MEDIA_DB_SSL !== 'true' && !usesLoopbackDatabase) {
+  throw new Error('MEDIA_DB_SSL=true e obrigatorio em producao quando a base nao esta no mesmo servidor.');
 }
 if (!Number.isInteger(dbPort) || dbPort < 1 || dbPort > 65535) {
   throw new Error('DB_PORT tem de ser uma porta TCP valida.');
 }
 
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
+  host: dbHost,
   port: dbPort,
-  database: process.env.DB_NAME || 'impacta_db',
+  database: process.env.DB_NAME || 'impacta_local',
   user: mediaUser,
   password: mediaPassword,
   ssl: process.env.MEDIA_DB_SSL === 'true' ? { rejectUnauthorized: true } : false,

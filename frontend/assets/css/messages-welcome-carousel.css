@@ -1,0 +1,263 @@
+.impacta-messages-panel {
+  min-width: 0;
+}
+
+.impacta-new-message-primary {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px !important;
+  padding: 0 22px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  background: linear-gradient(110deg, #4938c8, #6953ed) !important;
+  box-shadow: 0 9px 22px rgba(81, 64, 202, .25) !important;
+  font-weight: 750 !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  cursor: pointer;
+}
+
+.impacta-new-message-primary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #5948d9;
+  background: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.impacta-new-message-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 26px rgba(81, 64, 202, .32) !important;
+  filter: saturate(1.08);
+}
+
+.impacta-messages-carousel {
+  --messages-purple: #5a47dc;
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: calc(100% - clamp(44px, 6vw, 76px));
+  max-width: 980px;
+  margin: 14px auto clamp(18px, 2.5vw, 28px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: clamp(20px, 3vw, 28px);
+  color: #fff;
+  background: linear-gradient(115deg, #3c30ad 0%, #5948d9 56%, #8068ed 100%);
+  box-shadow: 0 13px 32px rgba(70, 55, 177, .2);
+  isolation: isolate;
+}
+
+.impacta-messages-carousel::before,
+.impacta-messages-carousel::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.impacta-messages-carousel::before { width: 340px; height: 340px; right: 7%; top: -240px; }
+.impacta-messages-carousel::after { width: 250px; height: 250px; right: 17%; bottom: -210px; }
+
+.impacta-messages-track {
+  display: flex;
+  width: 100%;
+  transition: transform .5s cubic-bezier(.2,.75,.25,1);
+  touch-action: pan-y;
+}
+
+.impacta-messages-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 198px;
+  padding: clamp(20px, 3.5vw, 32px) clamp(24px, 4vw, 42px) 48px;
+  overflow: hidden;
+}
+
+.impacta-messages-slide-copy {
+  position: relative;
+  z-index: 2;
+  width: min(72%, 650px);
+}
+
+.impacta-messages-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #e6e1ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.impacta-messages-slide h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+
+.impacta-messages-slide p {
+  max-width: 560px;
+  margin: 10px 0 16px;
+  color: rgba(255,255,255,.83);
+  font-size: clamp(14px, 1.8vw, 16px);
+  line-height: 1.5;
+}
+
+.impacta-messages-slide-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 999px;
+  color: #4637ae;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.impacta-messages-slide-action span { font-size: 18px; line-height: 1; }
+.impacta-messages-slide-action:hover { box-shadow: 0 8px 18px rgba(25,18,83,.2); }
+
+.impacta-messages-art {
+  position: absolute;
+  top: 50%;
+  right: clamp(28px, 9vw, 112px);
+  width: clamp(110px, 18vw, 180px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
+
+.impacta-messages-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  animation: messages-orbit 20s linear infinite;
+}
+
+.impacta-messages-art-card {
+  position: absolute;
+  inset: 21%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(228,223,255,.82));
+  box-shadow: 0 16px 34px rgba(29,20,104,.27);
+  transform: rotate(-8deg);
+  animation: messages-float 4s ease-in-out infinite;
+}
+
+.impacta-messages-art-card span {
+  display: grid;
+  place-items: center;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #7d6cf0, #4f3bca);
+  font-size: clamp(22px, 4vw, 35px);
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.impacta-messages-art--bell .impacta-messages-art-card span { color: #5744d2; background: #fff; }
+.impacta-messages-art--spark .impacta-messages-art-card span { color: #ffcb58; background: #fff; }
+
+.impacta-messages-art i,
+.impacta-messages-art b {
+  position: absolute;
+  width: 10px;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  background: #ffc957;
+  animation: messages-float 3.4s ease-in-out infinite;
+}
+
+.impacta-messages-art i { top: 13%; right: 15%; }
+.impacta-messages-art b { bottom: 13%; left: 12%; width: 7px; animation-delay: -1.4s; }
+
+.impacta-messages-controls {
+  position: absolute;
+  right: clamp(16px, 2.5vw, 26px);
+  bottom: 14px;
+  left: clamp(24px, 4.5vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.impacta-messages-dots,
+.impacta-messages-arrows { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+
+.impacta-messages-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255,255,255,.45);
+  cursor: pointer;
+  transition: width .2s ease, background .2s ease;
+}
+
+.impacta-messages-dot.is-active { width: 22px; background: #fff; }
+
+.impacta-messages-arrows button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.impacta-messages-arrows button:hover { background: rgba(255,255,255,.25); }
+
+@keyframes messages-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes messages-orbit { to { rotate: 360deg; } }
+
+@media (max-width: 600px) {
+  .impacta-new-message-primary { min-height: 42px !important; padding-inline: 15px !important; }
+  .impacta-messages-carousel { width: calc(100% - 40px); }
+  .impacta-messages-slide { min-height: 230px; align-items: flex-start; padding: 22px 20px 50px; }
+  .impacta-messages-slide-copy { width: 100%; max-width: 330px; }
+  .impacta-messages-slide h2 { max-width: 270px; font-size: 24px; }
+  .impacta-messages-slide p { max-width: 285px; font-size: 14px; }
+  .impacta-messages-art { top: auto; right: -20px; bottom: -56px; width: 128px; transform: none; opacity: .7; }
+  .impacta-messages-controls { left: 20px; right: 14px; bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impacta-messages-track,
+  .impacta-messages-art-card,
+  .impacta-messages-art i,
+  .impacta-messages-art b,
+  .impacta-messages-orbit { animation: none !important; transition: none !important; }
+}

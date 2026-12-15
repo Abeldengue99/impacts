@@ -1,0 +1,60 @@
+.visitor-nav a {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 0;
+  overflow: visible;
+}
+
+.visitor-nav a svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.visitor-nav a::after {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 7px);
+  left: 50%;
+  content: attr(aria-label);
+  padding: 8px 12px;
+  border: 1px solid #e9e6f4;
+  border-radius: 10px;
+  color: #211d4a;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(33, 29, 74, .13);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+
+.visitor-nav a:hover::after,
+.visitor-nav a:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.visitor-nav a:focus-visible {
+  outline: 2px solid #6659d9;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visitor-nav a::after { transition: none; }
+}

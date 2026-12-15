@@ -1,0 +1,15 @@
+.profile-social-pill {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-social-pill:focus-visible {
+  outline: 3px solid var(--color-primary, #5b4bdb);
+  outline-offset: 2px;
+}
+
+.profile-social-external {
+  margin-inline-start: 2px;
+  font-size: 0.9em;
+}

@@ -1,16 +1,18 @@
-/* PostgreSQL pool for the least-privilege runtime account. */
+/* Ligação PostgreSQL da API com permissões mínimas. */
 
 const { Pool } = require('pg');
 
 const nodeEnv = process.env.NODE_ENV || 'development';
+const dbHost = String(process.env.DB_HOST || 'localhost').trim();
+const usesLoopbackDatabase = /^(?:localhost|127\.0\.0\.1|::1|\[::1\])$/i.test(dbHost);
 const dbUser = process.env.DB_USER;
 const dbPassword = process.env.DB_PASSWORD;
 
 if (!dbUser || !dbPassword) {
   throw new Error('DB_USER e DB_PASSWORD têm de estar definidos no ambiente.');
 }
-if (nodeEnv === 'production' && process.env.DB_SSL !== 'true') {
-  throw new Error('DB_SSL=true é obrigatório em produção.');
+if (nodeEnv === 'production' && process.env.DB_SSL !== 'true' && !usesLoopbackDatabase) {
+  throw new Error('DB_SSL=true é obrigatório em produção quando a base de dados não está no mesmo servidor.');
 }
 
 const dbPort = Number(process.env.DB_PORT || 5432);
@@ -19,9 +21,9 @@ if (!Number.isInteger(dbPort) || dbPort < 1 || dbPort > 65535) {
 }
 
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
+  host: dbHost,
   port: dbPort,
-  database: process.env.DB_NAME || 'impacta_db',
+  database: process.env.DB_NAME || 'impacta_local',
   user: dbUser,
   password: dbPassword,
   ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : false,
@@ -54,7 +56,7 @@ async function withUserTransaction(userId, callback) {
     try {
       await client.query('ROLLBACK');
     } catch (rollbackError) {
-      // Preserve the original query error; the pool discards unusable clients.
+      // Mantém o erro original da consulta; o conjunto de ligações descarta clientes inutilizáveis.
       releaseError = rollbackError;
     }
     throw error;

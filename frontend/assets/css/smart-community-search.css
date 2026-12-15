@@ -1,0 +1,234 @@
+.impacta-smart-search-shell {
+  z-index: 20;
+  border-radius: 24px;
+  transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease;
+}
+
+.page-content.impacta-search-overflow {
+  position: relative !important;
+  z-index: 30 !important;
+  overflow: visible !important;
+}
+
+.impacta-smart-search-shell:focus-within {
+  border-color: rgba(92, 71, 224, .38) !important;
+  box-shadow: 0 0 0 5px rgba(98, 77, 228, .1), 0 12px 30px rgba(73, 58, 174, .12) !important;
+}
+
+.impacta-smart-search-input {
+  min-width: 0;
+  transition: color .18s ease, letter-spacing .18s ease;
+}
+
+.impacta-smart-search-input:focus { outline: none !important; }
+
+.impacta-smart-search-filter-button {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.impacta-smart-search-filter-button:hover,
+.impacta-smart-search-filter-button[aria-expanded="true"] {
+  transform: translateY(-1px) rotate(-5deg);
+  background: #e6e1ff !important;
+  box-shadow: 0 6px 16px rgba(83, 66, 202, .16);
+}
+
+.impacta-smart-search-filter-button[data-filter]:not([data-filter="all"])::after {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ffae3d;
+  content: "";
+}
+
+.discover-search-bar {
+  align-items: center;
+  gap: 12px;
+  padding: 13px clamp(14px, 2vw, 22px) 22px;
+}
+
+.discover-search-trigger {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 62px;
+  gap: 13px;
+  padding: 0 18px;
+  border: 1px solid #e6e1fb;
+  border-radius: 20px;
+  color: #8a879d;
+  background: linear-gradient(115deg, #fff, #fcfbff);
+  box-shadow: 0 6px 18px rgba(60, 48, 137, .045);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.discover-search-trigger:hover,
+.discover-search-trigger:focus-visible {
+  border-color: #bdb3f8;
+  box-shadow: 0 0 0 4px rgba(92, 71, 224, .09), 0 10px 24px rgba(60, 48, 137, .09);
+  outline: none;
+}
+
+.discover-search-trigger > svg { width: 21px !important; height: 21px !important; color: #77738d; }
+.discover-search-placeholder { min-width: 0; flex: 1; overflow: hidden; font-size: clamp(14px, 1.9vw, 17px); text-overflow: ellipsis; white-space: nowrap; }
+.discover-search-hint { flex: 0 0 auto; padding: 5px 8px; border: 1px solid #eeeaf8; border-radius: 8px; color: #9995aa; background: #fff; font-size: 11px; font-weight: 700; }
+
+.discover-search-filter,
+.impacta-search-filter-trigger {
+  width: 54px !important;
+  height: 54px !important;
+  flex: 0 0 54px !important;
+  border: 1px solid #e4dfff !important;
+  border-radius: 18px !important;
+  color: #5948db !important;
+  background: linear-gradient(145deg, #f2efff, #eae6ff) !important;
+  box-shadow: 0 7px 18px rgba(72, 58, 175, .1);
+}
+
+.discover-search-filter:hover,
+.impacta-search-filter-trigger:hover,
+.impacta-search-filter-trigger[aria-expanded="true"] {
+  color: #fff !important;
+  background: linear-gradient(135deg, #5948dc, #725eeb) !important;
+  box-shadow: 0 9px 22px rgba(72, 58, 175, .22);
+}
+
+.impacta-search-bar {
+  width: min(100%, 1080px);
+  margin: 0 auto 8px;
+  padding: 16px clamp(12px, 2vw, 22px);
+}
+
+.impacta-search-bar .search-input-wrap {
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 16px;
+  border-color: #e4e0f8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(60, 48, 137, .045);
+}
+
+.impacta-search-bar .search-input { min-width: 0; font-size: 15px; }
+.impacta-search-clear { width: 34px; height: 34px; color: #858198; font-size: 19px; }
+.impacta-search-clear:hover { color: #5144c5; background: #f1eeff; }
+.impacta-search-clear[hidden] { display: none !important; }
+.impacta-search-filter-trigger svg { width: 20px !important; height: 20px !important; }
+
+.impacta-smart-search-suggestions,
+.impacta-smart-search-filters {
+  position: absolute !important;
+  z-index: 10050;
+  top: calc(100% + 10px);
+  box-sizing: border-box;
+  max-height: min(58vh, 430px);
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid rgba(91, 72, 218, .14);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 20px 48px rgba(41, 33, 112, .18);
+  backdrop-filter: blur(18px);
+  animation: smart-search-pop .18s ease-out both;
+}
+
+.impacta-smart-search-suggestions { right: 0; left: 0; }
+.impacta-smart-search-filters { right: 0; width: min(280px, calc(100vw - 36px)); }
+.impacta-smart-search-suggestions[hidden],
+.impacta-smart-search-filters[hidden] { display: none !important; }
+
+.impacta-search-group + .impacta-search-group { margin-top: 8px; padding-top: 9px; border-top: 1px solid #f0edff; }
+
+.impacta-search-group-title,
+.impacta-search-filter-heading {
+  padding: 7px 10px 8px;
+  color: #88869c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.impacta-search-suggestion,
+.impacta-search-filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 13px;
+  color: #29244f;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+
+.impacta-search-suggestion:hover,
+.impacta-search-suggestion.is-active,
+.impacta-search-filter-option:hover,
+.impacta-search-filter-option.is-selected {
+  color: #5140ce;
+  background: #f2efff;
+}
+
+.impacta-search-suggestion:hover { transform: translateX(2px); }
+.impacta-search-suggestion-primary { font-weight: 750; }
+.impacta-search-suggestion-primary::after { content: "↵"; color: #7567d9; font-size: 16px; }
+.impacta-search-filter-option.is-selected::after { content: "✓"; color: #5745d8; font-weight: 800; }
+
+.impacta-search-no-suggestions {
+  margin: 4px 10px 8px;
+  color: #858397;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.impacta-search-suggestion-copy { display: grid; min-width: 0; gap: 2px; }
+.impacta-search-suggestion-name { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.impacta-search-suggestion-meta { overflow: hidden; color: #8a879d; font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.impacta-search-suggestion-mark { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 10px; color: #6552dc; background: #f1eeff; font-size: 15px; font-weight: 800; }
+.impacta-search-suggestion-primary .impacta-search-suggestion-mark { display: none; }
+
+@keyframes smart-search-pop {
+  from { opacity: 0; transform: translateY(-5px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .impacta-smart-search-shell { border-radius: 24px; }
+  .impacta-smart-search-suggestions { max-height: 54vh; border-radius: 18px; }
+  .impacta-smart-search-filters { border-radius: 18px; }
+  .discover-search-bar { gap: 9px; padding: 10px 12px 18px; }
+  .discover-search-trigger { min-height: 56px; gap: 10px; padding: 0 13px; border-radius: 17px; }
+  .discover-search-trigger > svg { width: 18px !important; height: 18px !important; }
+  .discover-search-hint { display: none; }
+  .discover-search-filter,
+  .impacta-search-filter-trigger { width: 48px !important; height: 48px !important; flex-basis: 48px !important; border-radius: 16px !important; }
+  .impacta-search-bar { gap: 7px; padding: 10px 8px; }
+  .impacta-search-bar > .topbar__btn { width: 38px; height: 38px; flex: 0 0 38px; }
+  .impacta-search-bar .search-input-wrap { min-height: 48px; padding: 0 11px; border-radius: 16px; }
+  .impacta-search-bar .search-input { font-size: 14px; }
+  .impacta-search-clear { width: 28px; height: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impacta-smart-search-shell,
+  .impacta-smart-search-input,
+  .impacta-smart-search-filter-button,
+  .impacta-search-suggestion,
+  .impacta-smart-search-suggestions,
+  .impacta-smart-search-filters { animation: none !important; transition: none !important; }
+}

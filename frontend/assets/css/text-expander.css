@@ -1,0 +1,33 @@
+.impacta-text-expander-content {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  overflow: hidden !important;
+  overflow-wrap: anywhere;
+}
+
+.impacta-text-expander-content.is-expanded {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+.impacta-text-expander-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  margin: 4px 0 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #5746df;
+  font: inherit;
+  font-size: .88em;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.impacta-text-expander-toggle:hover { color: #392bb7; text-decoration: underline; }
+.impacta-text-expander-toggle:focus-visible { outline: 2px solid #7564ff; outline-offset: 2px; }

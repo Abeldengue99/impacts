@@ -1,0 +1,55 @@
+/* Impede que publicações com muitas imagens se estendam por todo o ecrã do computador. */
+@media (min-width: 768px) {
+  #page-home {
+    box-sizing: border-box;
+    width: min(100%, 920px) !important;
+    max-width: 920px !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+  }
+
+  #page-home > *,
+  #page-home article,
+  #page-home [data-post-id] {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100% !important;
+  }
+
+  #page-home img,
+  #page-home video,
+  #page-home canvas {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desktop-layout-wrapper {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 420px) minmax(0, 1fr) minmax(260px, 510px) !important;
+    gap: clamp(20px, 2vw, 40px) !important;
+    padding-inline: clamp(20px, 2.2vw, 42px) !important;
+    align-items: start;
+  }
+
+  .desktop-layout-wrapper > :not(.desktop-left-col):not(.desktop-right-col) {
+    box-sizing: border-box;
+    width: min(100%, 920px) !important;
+    max-width: 920px !important;
+    min-width: 0 !important;
+    justify-self: center !important;
+  }
+
+  #page-home {
+    justify-self: center;
+  }
+
+  .desktop-layout-wrapper > :not(.desktop-left-col):not(.desktop-right-col) article,
+  .desktop-layout-wrapper > :not(.desktop-left-col):not(.desktop-right-col) [data-post-id] {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}

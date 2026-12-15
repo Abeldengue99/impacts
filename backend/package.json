@@ -1,12 +1,14 @@
 {
-  "name": "impacta-backend",
+  "name": "impactaao-backend",
   "version": "1.0.0",
-  "description": "IMPACTA — API Backend para Comunidade de Aprendizagem Social (Angola & Global)",
+  "description": "Impactaao — API da plataforma de aprendizagem, comunidade e oportunidades.",
   "main": "app/server.js",
   "scripts": {
     "start": "node app/server.js",
-    "dev": "nodemon app/server.js",
-    "migrate": "node database/migrate.js"
+    "dev": "nodemon --watch app --watch config --ext js,mjs,cjs,json --delay 700ms app/server.js",
+    "migrate": "node database/migrate.js",
+    "bootstrap:admin": "node database/bootstrap-admin.js",
+    "pgadmin:export": "node database/generate-pgadmin-schema.js"
   },
   "keywords": [
     "education",
@@ -16,13 +18,15 @@
     "postgresql",
     "edtech"
   ],
-  "author": "IMPACTA Team",
+  "author": "Impactaao",
   "license": "MIT",
   "dependencies": {
+    "argon2": "^0.45.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^10.5.0",
     "pg": "^8.11.5"
   },
   "devDependencies": {

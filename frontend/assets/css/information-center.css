@@ -1,0 +1,399 @@
+.impacta-info-overlay {
+  z-index: 1400;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(20, 17, 43, .66);
+  backdrop-filter: blur(12px);
+}
+.impacta-info-overlay.open { display: flex; }
+.impacta-info-sheet {
+  width: min(1120px, 96vw);
+  max-width: 1120px;
+  max-height: min(92dvh, 920px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 32px 100px rgba(17, 14, 49, .28);
+  overscroll-behavior: contain;
+}
+.impacta-info-sheet .bottom-sheet__handle { display: none; }
+.impacta-info-center {
+  --info-ink: #242044;
+  --info-muted: #76748c;
+  --info-line: #ebe8f5;
+  --info-violet: #5b4bdb;
+  color: var(--info-ink);
+  font-family: Inter, "DM Sans", sans-serif;
+}
+.impacta-info-center[hidden],
+.impacta-info-center [hidden] { display: none !important; }
+.impacta-info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 32px 0;
+}
+.impacta-info-brand {
+  color: var(--info-violet);
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: .15em;
+  text-decoration: none;
+}
+.impacta-info-language { display: inline-flex; align-items: center; gap: 7px; color: #77758e; font-size: 12px; font-weight: 700; }
+.impacta-info-language select { min-height: 42px; max-width: 170px; padding: 0 30px 0 11px; border: 1px solid #e9e4ff; border-radius: 13px; color: #312b59; background: #fff; font: inherit; font-size: 13px; }
+.impacta-info-close {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 15px;
+  border: 1px solid #e9e4ff;
+  border-radius: 13px;
+  background: #f7f5ff;
+  color: var(--info-violet);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.impacta-info-close:hover { background: #eeebff; }
+.impacta-info-hero { padding: 24px 32px 20px; }
+.impacta-info-kicker {
+  margin: 0 0 8px;
+  color: var(--info-violet);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .15em;
+}
+.impacta-info-hero h1 {
+  margin: 0;
+  color: var(--info-ink);
+  font: 800 clamp(28px, 4vw, 42px)/1.12 Manrope, Inter, sans-serif;
+  letter-spacing: -.045em;
+}
+.impacta-info-hero > p:not(.impacta-info-kicker) {
+  max-width: 660px;
+  margin: 10px 0 12px;
+  color: var(--info-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.impacta-info-updated { color: #9290a3; font-size: 11px; }
+.impacta-info-home { padding: 6px 32px 24px; }
+.impacta-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.impacta-info-card {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--info-line);
+  border-radius: 18px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.impacta-info-card:hover {
+  transform: translateY(-2px);
+  border-color: #cfc7ff;
+  box-shadow: 0 14px 32px rgba(54, 42, 135, .09);
+}
+.impacta-info-card:focus-visible,
+.impacta-info-center :focus-visible {
+  outline: 3px solid rgba(91, 75, 219, .32);
+  outline-offset: 3px;
+}
+.impacta-info-card__meta {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: #6a59df;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.impacta-info-card__meta span {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: #f3f0ff;
+  color: #6658ca;
+  letter-spacing: .02em;
+}
+.impacta-info-card > strong {
+  color: var(--info-ink);
+  font: 750 16px/1.35 Manrope, Inter, sans-serif;
+}
+.impacta-info-card__summary {
+  margin-top: 6px;
+  color: var(--info-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.impacta-info-card__action {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 13px;
+  color: var(--info-violet);
+  font-size: 11px;
+  font-weight: 750;
+}
+.impacta-info-card__action span { font-size: 17px; }
+.impacta-info-home__contact {
+  margin: 20px 0 0;
+  color: var(--info-muted);
+  font-size: 12px;
+  text-align: center;
+}
+.impacta-info-center a:not(.impacta-info-brand):not(.impacta-info-close):not(.impacta-info-primary) {
+  color: #5143c8;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.impacta-info-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 32px 20px;
+  border-top: 1px solid var(--info-line);
+  color: #858297;
+  font-size: 11px;
+}
+.impacta-info-detail { padding: 0 32px 24px; }
+.impacta-info-detail:focus { outline: none; }
+.impacta-info-detail__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--info-line);
+}
+.impacta-info-back,
+.impacta-info-tools button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--info-line);
+  border-radius: 11px;
+  background: #fff;
+  color: #5a50a8;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.impacta-info-back:hover,
+.impacta-info-tools button:hover { background: #f7f5ff; border-color: #d9d2ff; }
+.impacta-info-tools { display: flex; gap: 8px; }
+.impacta-info-detail__header { margin-bottom: 22px; }
+.impacta-info-detail__header h3 {
+  margin: 0;
+  color: var(--info-ink);
+  font: 800 clamp(25px, 3.5vw, 34px)/1.15 Manrope, Inter, sans-serif;
+  letter-spacing: -.035em;
+}
+.impacta-info-detail__header > p:last-child {
+  max-width: 730px;
+  margin: 9px 0 0;
+  color: var(--info-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.impacta-info-detail__body {
+  display: grid;
+  gap: 12px;
+  max-width: 850px;
+}
+.impacta-info-detail__body section,
+.impacta-info-detail__body > details,
+.impacta-info-faq > details {
+  padding: 17px 19px;
+  border: 1px solid var(--info-line);
+  border-radius: 15px;
+  background: #fff;
+}
+.impacta-info-detail__body h4 {
+  margin: 0 0 7px;
+  color: #302b55;
+  font: 750 14px/1.4 Manrope, Inter, sans-serif;
+}
+.impacta-info-detail__body p,
+.impacta-info-detail__body li {
+  color: #66647c;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.impacta-info-detail__body p { margin: 7px 0 0; }
+.impacta-info-detail__body ul,
+.impacta-info-detail__body ol { display: grid; gap: 5px; margin: 8px 0 0; padding-left: 19px; }
+.impacta-info-detail__body strong { color: #39345d; }
+.impacta-info-detail__body details > summary,
+.impacta-info-faq details > summary {
+  color: #302b55;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.impacta-info-detail__body details[open] > summary,
+.impacta-info-faq details[open] > summary { margin-bottom: 9px; }
+.impacta-info-detail__body details[hidden] { display: none !important; }
+.impacta-info-detail__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--info-line);
+  color: #9290a3;
+  font-size: 10px;
+}
+.impacta-info-faq { display: grid; gap: 9px; }
+.impacta-info-search { display: grid; gap: 7px; margin-bottom: 6px; color: #5e5b74; font-size: 11px; font-weight: 700; }
+.impacta-info-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #e6e2f2;
+  border-radius: 12px;
+  background: #fbfaff;
+  color: #282449;
+  font: inherit;
+  font-size: 13px;
+}
+.impacta-info-empty { padding: 14px; border-radius: 12px; background: #f7f5ff; }
+.impacta-info-inline-contact { text-align: center; }
+.impacta-info-note {
+  padding: 13px 15px;
+  border-left: 3px solid #8b7cf0;
+  border-radius: 0 11px 11px 0;
+  background: #f7f5ff;
+}
+.impacta-info-support-card {
+  padding: 22px !important;
+  background: linear-gradient(135deg, #f8f6ff, #fff) !important;
+}
+.impacta-info-support-card h4 { font-size: 20px !important; }
+.impacta-info-kicker { font-size: 10px !important; font-weight: 850 !important; letter-spacing: .12em; }
+.impacta-info-primary {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 11px;
+  background: #5b4bdb;
+  box-shadow: 0 7px 16px rgba(91,75,219,.18);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none !important;
+}
+.impacta-info-primary:hover { background: #4b3bc7; }
+.impacta-info-developer {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  padding: 22px !important;
+  background: linear-gradient(120deg, #f8f6ff, #fff) !important;
+}
+.impacta-info-developer img {
+  display: block;
+  width: 168px;
+  aspect-ratio: 1;
+  border: 4px solid #fff;
+  border-radius: 22px;
+  object-fit: cover;
+  box-shadow: 0 12px 30px rgba(34, 29, 77, .14);
+}
+.impacta-info-developer h4 { margin-top: 2px !important; font-size: 22px !important; }
+.impacta-info-public-page {
+  min-height: 100vh;
+  padding: clamp(12px, 3vw, 38px);
+  background: radial-gradient(ellipse at 10% 0%, #ece8ff, transparent 45%), #f5f4fa;
+}
+.impacta-info-public-page .impacta-info-center {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #e9e6f4;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgba(38, 32, 91, .1);
+}
+@media (max-width: 700px) {
+  .impacta-info-overlay { align-items: flex-end; padding: 0; }
+  .impacta-info-sheet {
+    width: 100%;
+    max-width: none;
+    max-height: 96dvh;
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .impacta-info-top { gap: 8px; padding: 18px 18px 0; }
+  .impacta-info-language span { display: none; }
+  .impacta-info-language select { max-width: 120px; padding-left: 8px; font-size: 12px; }
+  .impacta-info-close { padding: 0 9px; font-size: 12px; }
+  .impacta-info-hero { padding: 20px 18px 15px; }
+  .impacta-info-home { padding: 4px 18px 20px; }
+  .impacta-info-grid { grid-template-columns: 1fr; gap: 9px; }
+  .impacta-info-card { min-height: 127px; padding: 15px 16px 13px; }
+  .impacta-info-detail { padding: 0 18px 20px; }
+  .impacta-info-detail__top { align-items: flex-start; flex-direction: column; }
+  .impacta-info-tools { width: 100%; }
+  .impacta-info-tools button { flex: 1; }
+  .impacta-info-detail__body section,
+  .impacta-info-detail__body > details,
+  .impacta-info-faq > details { padding: 15px; }
+  .impacta-info-footer { padding: 14px 18px 18px; }
+  .impacta-info-developer { grid-template-columns: 1fr; }
+  .impacta-info-developer img { width: 128px; border-radius: 18px; }
+  .impacta-info-detail__bottom { flex-direction: column; gap: 8px; }
+  .impacta-info-public-page { padding: 0; }
+  .impacta-info-public-page .impacta-info-center { min-height: 100vh; border: 0; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .impacta-info-card { transition: none; }
+  .impacta-info-card:hover { transform: none; }
+}
+@media print {
+  .impacta-info-overlay,
+  .impacta-info-public-page { position: static !important; display: block !important; padding: 0 !important; background: #fff !important; }
+  .impacta-info-overlay { visibility: hidden; }
+  .impacta-info-sheet,
+  .impacta-info-public-page .impacta-info-center { width: 100% !important; max-width: none !important; max-height: none !important; overflow: visible !important; border: 0 !important; box-shadow: none !important; }
+  .impacta-info-center { visibility: hidden; }
+  .impacta-info-center [data-info-detail],
+  .impacta-info-center [data-info-detail] * { visibility: visible !important; }
+  .impacta-info-center [data-info-home],
+  .impacta-info-center .impacta-info-top,
+  .impacta-info-center .impacta-info-footer,
+  .impacta-info-detail__top,
+  .impacta-info-detail__bottom { display: none !important; }
+  .impacta-info-detail { position: absolute; inset: 0; overflow: visible !important; padding: 0 !important; }
+  .impacta-info-detail__body section,
+  .impacta-info-detail__body > details { break-inside: avoid; box-shadow: none !important; }
+}

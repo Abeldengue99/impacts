@@ -1,0 +1,160 @@
+/* Regras móveis com endereço próprio para substituir versões antigas guardadas na cache da PWA. */
+@media (max-width: 760px) {
+  .community-hero-carousel {
+    margin-top: 12px !important;
+  }
+
+  /* Afasta o cartão de descoberta do feed do cabeçalho fixo do telemóvel. */
+  .feed-page .feed-intro.community-hero-carousel {
+    margin-top: 18px !important;
+  }
+
+  /* Afasta também o carrossel de descoberta do cabeçalho fixo do telemóvel. */
+  :root body .feed-intro.community-hero-carousel {
+    margin-top: 24px !important;
+  }
+
+  .feed-top-engaged {
+    margin-top: 30px !important;
+  }
+
+  .bottom-nav {
+    left: 0 !important;
+    width: 100vw !important;
+    max-width: none !important;
+    transform: none !important;
+  }
+
+  body.mobile-more-open .mobile-more__backdrop {
+    z-index: 2147483000 !important;
+  }
+
+  body.mobile-more-open :is(nav, .bottom-nav, .mobile-nav, .app-bottom-nav, [data-bottom-nav]):has(> .mobile-more) {
+    z-index: 2147483001 !important;
+    isolation: isolate;
+  }
+
+  body.mobile-more-open .mobile-more {
+    z-index: 2147483002 !important;
+  }
+
+  body.mobile-more-open .mobile-more__panel {
+    position: fixed !important;
+    z-index: 2147483003 !important;
+    opacity: 1 !important;
+    filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: #fff !important;
+    pointer-events: auto !important;
+  }
+
+  .create-post-media-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .create-post-media-btn {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 54px;
+    padding: 10px 8px !important;
+    gap: 7px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #full-create-modal > .bottom-sheet {
+    box-sizing: border-box;
+    max-height: min(92dvh, 860px) !important;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  #create-post-text {
+    flex: 0 0 auto !important;
+    min-width: 0;
+    min-height: 108px !important;
+    box-sizing: border-box;
+  }
+
+  .create-post-hashtag-suggestions {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .community-card {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-areas: "icon info" "actions actions";
+    align-items: start;
+    gap: 9px 12px;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .community-card > .community-icon {
+    grid-area: icon;
+    width: 44px;
+    height: 44px;
+  }
+
+  .community-card > .community-card__info {
+    grid-area: info;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .community-card__name {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+
+  .community-visibility-pill {
+    display: inline-flex;
+    max-width: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .community-card__members {
+    min-width: 0;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .community-card > .community-card__actions {
+    grid-area: actions;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  .community-card__actions > button {
+    flex: 1 1 130px;
+    min-width: 0;
+    min-height: 40px;
+    justify-content: center;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 380px) {
+  .create-post-media-btn { font-size: 12px; }
+  .community-card { padding-inline: 12px !important; }
+  .community-card__actions > button { flex-basis: 112px; }
+}

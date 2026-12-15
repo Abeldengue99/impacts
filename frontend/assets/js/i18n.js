@@ -5,11 +5,12 @@
 
 const I18N_TRANSLATIONS = {
   'pt-AO': {
-    appName: 'IMPACTA',
+    appName: 'Impactaao',
     tagline: 'Aprender · Partilhar · Crescer',
     nav: {
       home: 'Início',
       discover: 'Explorar',
+      videos: 'Vídeos',
       create: 'Publicar',
       inbox: 'Mensagens',
       profile: 'Perfil'
@@ -39,6 +40,15 @@ const I18N_TRANSLATIONS = {
     discover: {
       searchPlaceholder: 'Pesquisar temas, exames e materiais de estudo...',
       trendingTitle: '🔥 Tópicos em Alta em Angola',
+      topInstitutionsTitle: 'Top 5 das instituições',
+      topInstitutionsSubtitle: 'Por número de membros ativos na Impactaao',
+      institutionMemberSingular: 'membro ativo',
+      institutionMemberPlural: 'membros ativos',
+      topInstitutionsEmpty: 'Ainda não há instituições com membros ativos.',
+      trendingPostsSingular: 'publicação',
+      trendingPostsPlural: 'publicações',
+      trendingProfilesSingular: 'perfil ativo',
+      trendingProfilesPlural: 'perfis ativos',
       popularTitle: '⭐ Conteúdo Educativo em Destaque',
       joinCommunityTitle: 'Junta-te à comunidade de estudo',
       joinCommunitySub: 'Tira dúvidas · Partilha · Aprende com colegas'
@@ -84,11 +94,12 @@ const I18N_TRANSLATIONS = {
   },
 
   'en': {
-    appName: 'IMPACTA',
+    appName: 'Impactaao',
     tagline: 'Learn · Share · Connect · Grow',
     nav: {
       home: 'Home',
       discover: 'Discover',
+      videos: 'Shorts',
       create: 'Create',
       inbox: 'Inbox',
       profile: 'Profile'
@@ -118,6 +129,15 @@ const I18N_TRANSLATIONS = {
     discover: {
       searchPlaceholder: 'Search topics, exams, study materials...',
       trendingTitle: '🔥 Trending Educational Topics',
+      topInstitutionsTitle: 'Top 5 institutions',
+      topInstitutionsSubtitle: 'Ranked by active members on Impactaao',
+      institutionMemberSingular: 'active member',
+      institutionMemberPlural: 'active members',
+      topInstitutionsEmpty: 'There are no institutions with active members yet.',
+      trendingPostsSingular: 'publication',
+      trendingPostsPlural: 'publications',
+      trendingProfilesSingular: 'active profile',
+      trendingProfilesPlural: 'active profiles',
       popularTitle: '⭐ Featured Learning Content',
       joinCommunityTitle: 'Join Our Academic Community',
       joinCommunitySub: 'Share notes · Solve questions together'
@@ -163,11 +183,12 @@ const I18N_TRANSLATIONS = {
   },
 
   'fr': {
-    appName: 'IMPACTA',
+    appName: 'Impactaao',
     tagline: 'Apprendre · Partager · Connecter · Grandir',
     nav: {
       home: 'Accueil',
       discover: 'Explorer',
+      videos: 'Vidéos',
       create: 'Créer',
       inbox: 'Messages',
       profile: 'Profil'
@@ -197,6 +218,15 @@ const I18N_TRANSLATIONS = {
     discover: {
       searchPlaceholder: 'Rechercher des cours, exercices, matières...',
       trendingTitle: '🔥 Sujets Populaires',
+      topInstitutionsTitle: 'Top 5 des établissements',
+      topInstitutionsSubtitle: 'Classés selon les membres actifs sur Impactaao',
+      institutionMemberSingular: 'membre actif',
+      institutionMemberPlural: 'membres actifs',
+      topInstitutionsEmpty: 'Aucun établissement avec des membres actifs pour le moment.',
+      trendingPostsSingular: 'publication',
+      trendingPostsPlural: 'publications',
+      trendingProfilesSingular: 'profil actif',
+      trendingProfilesPlural: 'profils actifs',
       popularTitle: '⭐ Contenu Éducatif Vedette',
       joinCommunityTitle: 'Rejoignez la Communauté Étudiante',
       joinCommunitySub: 'Partagez des fiches de révision · Échangez avec vos pairs'
@@ -239,113 +269,47 @@ const I18N_TRANSLATIONS = {
       sortRecent: 'Plus récent',
       sortPopular: 'Plus populaire'
     }
-  },
-
-  'zh': {
-    appName: 'IMPACTA',
-    tagline: '学习 · 分享 · 连接 · 成长',
-    nav: {
-      home: '主页',
-      discover: '发现',
-      create: '发布',
-      inbox: '消息',
-      profile: '个人主页'
-    },
-    tabs: {
-      forYou: '推荐',
-      following: '关注',
-      popular: '热门',
-      latest: '最新',
-      all: '全部',
-      students: '学生',
-      professors: '教师',
-      creators: '创作者',
-      posts: '帖子',
-      videos: '短视频',
-      resources: '笔记与资料',
-      saved: '收藏'
-    },
-    feed: {
-      sharePlaceholder: '分享知识、学习笔记或提出疑问...',
-      comment: '评论',
-      share: '分享',
-      save: '收藏',
-      saved: '已收藏',
-      like: '点赞'
-    },
-    discover: {
-      searchPlaceholder: '搜索知识点、考题、复习资料...',
-      trendingTitle: '🔥 热门学习话题',
-      popularTitle: '⭐ 精选教学内容',
-      joinCommunityTitle: '加入学术共学社区',
-      joinCommunitySub: '分享笔记 · 与同学探讨学术难题'
-    },
-    communities: {
-      title: '学习社区',
-      heroTitle: '找到你的大学或学校社群',
-      heroSub: '与本专业本学院的上万名同学互助共进',
-      heroBtn: '探索学习圈子 →',
-      myCommunities: '我的社群',
-      popularCommunities: '热门社群',
-      createBtn: '创建新社群',
-      join: '加入',
-      joined: '已加入'
-    },
-    users: {
-      title: '学子与导师',
-      follow: '关注',
-      following: '已关注',
-      mutual: '共同好友'
-    },
-    inbox: {
-      title: '消息与通知',
-      all: '全部',
-      messages: '私信',
-      notifications: '提醒',
-      mentions: '提到我'
-    },
-    profile: {
-      posts: '动态',
-      followers: '粉丝',
-      following: '关注',
-      edit: '编辑资料',
-      verified: '认证学生'
-    },
-    actions: {
-      applyFilters: '应用筛选',
-      filterTitle: '筛选内容',
-      sortRelevant: '最相关',
-      sortRecent: '最新发布',
-      sortPopular: '最受欢迎'
-    }
   }
 };
 
-const I18n = {
-  currentLang: localStorage.getItem('impacta_lang') || 'pt-AO',
+const I18N_SUPPORTED_LANGUAGES = Object.freeze(['pt-AO', 'en', 'fr']);
 
-  setLanguage(lang) {
-    if (I18N_TRANSLATIONS[lang]) {
-      this.currentLang = lang;
-      localStorage.setItem('impacta_lang', lang);
-      document.documentElement.lang = lang;
-      // Disparar evento para re-renderização suave da UI
-      window.dispatchEvent(new CustomEvent('impacta:langchange', { detail: { lang } }));
-      if (window.Toast) {
-        const names = { 'pt-AO': 'Português (AO)', 'en': 'English', 'fr': 'Français', 'zh': '中文' };
-        window.Toast.info(`Idioma alterado para: ${names[lang] || lang}`);
-      }
+function getInitialImpactaLanguage() {
+  try {
+    const stored = localStorage.getItem('impacta_lang');
+    return I18N_SUPPORTED_LANGUAGES.includes(stored) ? stored : 'pt-AO';
+  } catch (_) {
+    return 'pt-AO';
+  }
+}
+
+const I18n = {
+  supportedLanguages: I18N_SUPPORTED_LANGUAGES,
+  currentLang: getInitialImpactaLanguage(),
+
+  setLanguage(lang, options = {}) {
+    if (!I18N_SUPPORTED_LANGUAGES.includes(lang)) return false;
+    if (lang === this.currentLang) return true;
+    this.currentLang = lang;
+    try { localStorage.setItem('impacta_lang', lang); } catch (_) { /* O idioma continua activo nesta sessão. */ }
+    document.documentElement.lang = lang;
+    window.dispatchEvent(new CustomEvent('impacta:langchange', { detail: { lang } }));
+    if (window.Toast && options?.silent !== true) {
+      const names = { 'pt-AO': 'Português (AO)', en: 'English', fr: 'Français' };
+      window.Toast.info(`Idioma alterado para: ${names[lang]}`);
     }
+    return true;
   },
 
   t(path) {
     const keys = path.split('.');
-    let res = I18N_TRANSLATIONS[this.currentLang];
+    const lang = I18N_SUPPORTED_LANGUAGES.includes(this.currentLang) ? this.currentLang : 'pt-AO';
+    let res = I18N_TRANSLATIONS[lang];
     for (const key of keys) {
       if (res && res[key] !== undefined) {
         res = res[key];
       } else {
-        // Fallback para pt-AO
+        // Usa português de Angola quando não existe uma tradução.
         let fallback = I18N_TRANSLATIONS['pt-AO'];
         for (const fKey of keys) {
           fallback = fallback ? fallback[fKey] : undefined;

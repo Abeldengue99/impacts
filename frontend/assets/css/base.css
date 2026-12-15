@@ -1,5 +1,5 @@
 /* ============================================================
-   IMPACTA — Base Reset & Global Styles
+   IMPACTA — Normalização e estilos globais
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -30,7 +30,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Scrollbar ── */
+/* ── Barra de deslocamento ── */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--color-primary-xlight); border-radius: var(--radius-full); }
@@ -42,7 +42,7 @@ a {
   transition: color var(--transition-fast);
 }
 
-/* ── Images ── */
+/* ── Imagens ── */
 img {
   display: block;
   max-width: 100%;
@@ -50,7 +50,7 @@ img {
   object-fit: cover;
 }
 
-/* ── SVG Global Icon Sizing (Garante que nenhum ícone fique desproporcional) ── */
+/* ── Dimensão global dos ícones SVG ── */
 svg {
   width: 24px;
   height: 24px;
@@ -59,13 +59,13 @@ svg {
   flex-shrink: 0;
 }
 
-/* ── Modal body lock (acionado via JS) ── */
+/* ── Bloqueio do corpo da página enquanto a janela está aberta ── */
 body.modal-open {
   overflow: hidden !important;
   touch-action: none;
 }
 
-/* ── Buttons & Inputs reset ── */
+/* ── Normalização de botões e campos ── */
 button, input, textarea, select {
   font-family: inherit;
   font-size: inherit;
@@ -83,20 +83,20 @@ input, textarea {
 
 ul, ol { list-style: none; }
 
-/* ── Selection ── */
+/* ── Texto seleccionado ── */
 ::selection {
   background: var(--color-primary-xlight);
   color: var(--color-primary-dark);
 }
 
-/* ── Focus visible ── */
+/* ── Foco visível ── */
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-radius: var(--radius-xs);
 }
 
-/* ── Background Decoration ── */
+/* ── Elementos decorativos do fundo ── */
 body::before {
   content: '';
   position: fixed;
@@ -121,7 +121,7 @@ body::after {
   z-index: 0;
 }
 
-/* ── Page wrapper ── */
+/* ── Contentor da página ── */
 #app {
   position: relative;
   z-index: 1;
@@ -130,7 +130,7 @@ body::after {
   flex-direction: column;
 }
 
-/* ── Utility Classes ── */
+/* ── Classes auxiliares ── */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -163,7 +163,7 @@ body::after {
   overflow: hidden;
 }
 
-/* ── Animations ── */
+/* ── Animações ── */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -211,7 +211,7 @@ body::after {
   100% { background-position: 200% 0; }
 }
 
-/* ── Loading skeleton ── */
+/* ── Estrutura temporária de carregamento ── */
 .skeleton {
   background: linear-gradient(90deg,
     rgba(91, 75, 219, 0.06) 25%,
@@ -223,7 +223,7 @@ body::after {
   border-radius: var(--radius-sm);
 }
 
-/* ── Page transition ── */
+/* ── Transição entre páginas ── */
 .page {
   display: none;
   animation: fadeIn 0.25s ease;

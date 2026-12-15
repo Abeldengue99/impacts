@@ -1,149 +1,80 @@
-# 🎓 IMPACTA — A Rede Social de Aprendizagem de Angola para o Mundo
+# Impactaao
 
-> **Transforma o tempo de ecrã em tempo de evolução académica e profissional.**  
-> *"O TikTok da Educação: Aprender · Partilhar · Conectar · Evoluir"*
+A Impactaao é uma plataforma de aprendizagem e comunidade para aproximar pessoas, conhecimento e oportunidades. O projecto combina uma página pública de visita com uma aplicação para contas activas, servida como PWA.
 
----
+## Funcionalidades da plataforma
 
-## 🇦🇴 Visão Estratégica
-O **IMPACTA** nasce com foco no ecossistema académico e estudantil de **Angola** (UAN, UCAN, ISPTEC, ISUTIC, UMN, UKB, institutos médios e pré-universitários) com visão e infraestrutura desenhadas para expansão em toda a **África, CPLP e escala global**.
+- Feed de publicações, comentários, menções, reacções e partilhas.
+- Mensagens, notificações e conversas de comunidades.
+- Vídeos curtos, biblioteca de materiais e ferramentas para utilização offline.
+- Jogos educativos com classificação pública para participantes que activaram a participação.
+- Vagas e estágios. As candidaturas de outras entidades seguem para o site ou email indicado no anúncio; candidaturas internas da Impactaao podem usar o fluxo da plataforma.
+- Assistente da plataforma, definições de acessibilidade e poupança de dados.
+- Depoimentos enviados por contas activas e apresentados na página pública apenas depois de aprovação e com consentimento.
 
----
+## Tecnologias
 
-## 🛠️ Stack Tecnológica
+- **Frontend:** HTML, CSS e JavaScript, com manifest PWA e service worker.
+- **Idiomas:** português de Angola (pt-AO), inglês (en), francês (fr) e mandarim (zh), conforme as traduções disponíveis.
+- **API:** Node.js 22, Express e pg.
+- **Dados:** PostgreSQL. O workflow valida instalações limpas em PostgreSQL 14 e 18.
+- **Alojamento com Apache:** bridge PHP same-origin em api/; o backend Node pode permanecer privado atrás do Apache.
+- **Media:** worker separado, armazenamento local privado, FFmpeg/FFprobe e pypdf para a marca de água em PDFs.
 
-### 🎨 Frontend Multiplataforma (PWA + Apple Glassmorphism)
-- **Design System:** Glassmorphism estilo Apple, responsivo e ultra-otimizado (Mobile-First para Android, iPhone e Computadores).
-- **Compatibilidade:** 
-  - 📱 **Android** (Google Chrome, Samsung Internet — instalável como App nativo via PWA)
-  - 🍏 **iOS / iPhone & iPad** (Safari — suporte a tela cheia e Standalone Home Screen)
-  - 💻 **Desktop / Laptop** (Windows, macOS e Linux)
-- **Internacionalização (i18n):**
-  - 🇦🇴 **Português de Angola (`pt-AO`)** — Padrão nativo
-  - 🇺🇸 **Inglês (`en`)**
-  - 🇫🇷 **Francês (`fr`)**
-  - 🇨🇳 **Mandarim (`zh`)**
+## Estrutura do repositório
 
-### ⚙️ Backend & Base de Dados
-- **Base de Dados:** **PostgreSQL 14+**
-  - Esquema versionado e não destrutivo em `backend/database/migrations/`.
-  - Credenciais, tokens e sessões isolados dos dados de perfil; pools separados para runtime, autenticação e migrações.
-- **Backend API:** **Node.js (Express) + PostgreSQL (`pg` pool)**
-  - Os pools e as migrações estão preparados; os endpoints da API ainda precisam de os utilizar.
+- frontend/pages/ — entrada pública, comunidade, autenticação, administração e indisponibilidade.
+- frontend/assets/css/ e frontend/assets/js/ — estilos e módulos da interface.
+- frontend/public/ e frontend/sw.js — ícones, manifest e suporte PWA/offline.
+- api/ — bridge PHP para encaminhar pedidos para a API Node.
+- backend/app/ — API, regras dos jogos, processamento de media e marca de água.
+- backend/config/ — pools e configuração PostgreSQL.
+- backend/database/migrations/ — histórico incremental da base de dados.
+- backend/database/schema.sql — instalador pgAdmin gerado a partir das migrations.
+- docs/ — configuração local, bases de dados, pgAdmin e SEO.
+- deploy/oracle/ — exemplo de publicação manual numa VM Oracle.
 
----
+## Requisitos de desenvolvimento
 
-## 📁 Estrutura de Diretórios
+- Node.js 22 (a versão usada pelo CI).
+- PostgreSQL 14 ou 18 para reproduzir a matriz do CI.
+- Apache/PHP com cURL quando se usa o bridge local do XAMPP.
+- FFmpeg e FFprobe para conversão de vídeo; Python com pypdf para marca de água em PDFs.
 
-```text
-Impactaa/
-├── frontend/
-│   ├── assets/
-│   │   ├── css/
-│   │   │   ├── variables.css      (Tokens de cores, glassmorphism e sombras)
-│   │   │   ├── base.css           (Reset, animações e tipografia Inter)
-│   │   │   ├── layout.css         (TopBar, BottomNav e casca SPA)
-│   │   │   ├── components.css     (Cards, Reels, Posts, Modais)
-│   │   │   └── responsive.css     (Breakpoints Mobile, Tablet, Desktop)
-│   │   └── js/
-│   │       ├── i18n.js            (Motor de tradução: pt-AO, en, fr, zh)
-│   │       ├── data.js            (Universidades angolanas, utilizadores, dados)
-│   │       ├── interactions.js    (Haptics, Toasts, PWA Install, Comentários)
-│   │       ├── app.js             (Router SPA, Seletor de Idioma e Eventos)
-│   │       ├── feed.js            (Feed principal de publicações)
-│   │       ├── reels.js           (Scroll vertical estilo TikTok para vídeos curtos)
-│   │       ├── discover.js        (Explorar tópicos e materiais de estudo)
-│   │       ├── communities.js     (Comunidades universitárias)
-│   │       ├── users.js           (Diretório de estudantes e professores)
-│   │       ├── inbox.js           (Mensagens e notificações)
-│   │       ├── profile.js         (Perfil do utilizador e materiais guardados)
-│   │       └── search.js          (Pesquisa avançada com filtros)
-│   ├── pages/
-│   │   └── index.html             (Entrada principal da aplicação)
-│   ├── public/
-│   │   ├── manifest.json          (PWA Web App Manifest)
-│   │   └── icons/                 (Ícones em SVG escaláveis)
-│   └── sw.js                      (Service Worker para cache offline)
-├── backend/
-│   ├── app/
-│   │   └── server.js              (Servidor API REST)
-│   ├── config/
-│   │   └── db.js                  (Pool de conexões PostgreSQL)
-│   ├── database/
-│   │   ├── migrations/            (Migrações SQL versionadas)
-│   │   ├── migrate.js             (Runner transaccional com checksum e lock)
-│   │   ├── provision-roles.sql    (Papéis separados para runtime, auth e migrações)
-│   │   ├── grant-runtime.sql      (Privilégios explícitos da aplicação)
-│   │   └── seeds.sql              (Instituições e comunidades, sem conta admin)
-│   ├── package.json
-│   └── .env.example
-└── README.md
-```
+## Preparar uma instalação local
 
----
+1. Segue [Preparar as bases de dados no pgAdmin](docs/PGADMIN_SETUP.md) para criar os quatro papéis e uma base impacta_local. Não uses a base de produção para desenvolvimento.
+2. Copia backend/.env.example para backend/.env e configura as credenciais locais. O .env real está excluído do Git; nunca coloques passwords ou tokens nos exemplos.
+3. Numa base vazia, executa backend/database/schema.sql uma única vez como impacta_migrator. Para uma base já inicializada, usa npm run migrate e depois aplica database/grant-runtime.sql e database/seeds.sql conforme o [guia das bases](docs/DATABASES_LOCAL_PRODUCTION.md). Não combines o instalador com migrations já aplicadas.
+4. Instala e inicia a API:
 
-## 🚀 Como Executar
-
-## Fluxo local e producao
-
-O trabalho diario fica em `develop`; `main` guarda a versao aprovada para producao. Pull requests passam pelo workflow `Verify database`, e o deploy continua manual. Consulte [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) antes de promover uma alteracao.
-
-### 1. Testar o Frontend no Browser / Celular
-Aceda via servidor local (XAMPP / Apache):
-```text
-http://localhost/Impactaa/frontend/pages/index.html
-```
-
-### 2. Preparar o PostgreSQL
-
-> **Usas pgAdmin?** Segue [docs/PGADMIN_SETUP.md](docs/PGADMIN_SETUP.md). Cria primeiro os quatro papéis e executa as migrações com `npm run migrate`; não abras `001_initial.sql` directamente no Query Tool.
-
-1. Como administrador do PostgreSQL, crie os quatro papéis com senhas pedidas interactivamente:
-   ```bash
-   psql -U postgres -d postgres -f backend/database/provision-roles.sql
-   ```
-2. Crie uma base de dados nova, propriedade do utilizador de migração:
-   ```sql
-   CREATE DATABASE impacta_db OWNER impacta_migrator;
-   ```
-3. Como administrador, feche o acesso publico ao schema `public` e reserve a criacao de objectos ao migrator:
-   ```bash
-   psql -U postgres -d impacta_db -f backend/database/secure-database.sql
-   ```
-4. Copie `backend/.env.example` para `backend/.env` e preencha as credenciais locais. Nunca publique esse ficheiro.
-5. Aplique as migrações a partir de `backend/`:
-   ```bash
-   npm run migrate
-   ```
-6. Conceda à aplicação apenas os acessos explicitamente listados:
-   ```bash
-   psql -U impacta_migrator -d impacta_db -f database/grant-runtime.sql
-   ```
-7. Opcionalmente, carregue instituições e comunidades de demonstração:
-   ```bash
-   psql -U impacta_migrator -d impacta_db -f database/seeds.sql
-   ```
-
-`schema.sql` foi desactivado porque a versão anterior apagava tabelas. Em bases de dados antigas sem histórico de migrações, o runner pára sem alterar dados; é necessário fazer uma cópia de segurança e preparar uma migração de compatibilidade antes de continuar. Os seeds não criam utilizadores nem palavras-passe.
-
-Os pools de runtime, autenticacao e analise de ficheiros estao preparados, mas os endpoints da API ainda nao os utilizam.
-
-RLS protege perfis privados, comunidades, publicacoes, mensagens e dados de moderacao. Endpoints autenticados devem usar `withUserTransaction(userId, callback)` de `config/db.js` para definir o contexto da sessao; consultas sem contexto recebem apenas dados publicos. Os endpoints ainda nao estao ligados aos pools.
-
-O papel `impacta_media` le apenas ficheiros em quarentena e pode actualizar o resultado da analise e o escopo de acesso. O worker de inspeccao ainda nao foi implementado; sem ele, uploads permanecem em quarentena.
-
-### 3. Iniciar o Backend Node.js
-```bash
+~~~sh
 cd backend
-npm install
+npm ci
 npm run dev
-```
+~~~
 
----
+5. Com Apache/XAMPP, abre `http://localhost/Impactaa/frontend/pages/index.html`. A bridge encaminha `http://localhost/Impactaa/api/` para a API local na porta 5001. Confirma `http://localhost/Impactaa/api/health` pelo Apache ou `http://localhost:5001/api/health` directamente na API.
 
-## 🌍 Troca de Idioma em Tempo Real
-No topo da aplicação (Topbar), clique no ícone do globo 🌐 para alternar instantaneamente entre:
-- **Português de Angola**
-- **Inglês**
-- **Francês**
-- **Mandarim**
+O processamento de media também precisa das credenciais MEDIA_DB_USER e MEDIA_DB_PASSWORD, de uma pasta privada indicada por MEDIA_LOCAL_ROOT e dos binários FFmpeg/FFprobe. Para email, configura SMTP antes de testar registo, confirmação e recuperação de palavra-passe.
+
+## Base de dados e segurança
+
+As alterações são aplicadas pelas migrations numeradas. Para uma base existente, executa npm run migrate a partir de backend, aplica novamente database/grant-runtime.sql como impacta_migrator e confirma os privilégios com database/check-privileges.sql. O runner valida checksums e não deve ser substituído pela execução directa de uma migration isolada.
+
+npm run pgadmin:export regenera backend/database/schema.sql depois de uma migration nova. O estado da conta é consultado pelo pool de autenticação; a ligação normal da API não recebe permissão de leitura de impacta.users.status.
+
+O painel administrativo exige uma conta verificada atribuída ao papel admin; configura IMPACTA_ADMIN_EMAIL antes do registo e usa npm run bootstrap:admin para a inicialização. Em produção, as rotas administrativas também exigem MFA. Os detalhes estão em [Bases local e produção](docs/DATABASES_LOCAL_PRODUCTION.md).
+
+## Branches, verificações e publicação
+
+- develop recebe o trabalho integrado.
+- Pull requests de develop para main passam pelo workflow **Verify database**.
+- O CI verifica sintaxe JavaScript, dependências de produção, migrations, privilégios mínimos e repetição dos seeds em PostgreSQL 14 e 18.
+- A publicação é manual; este repositório não faz deploy automático. Segue [Fluxo local e produção](docs/DEPLOYMENT.md) e, para a configuração Oracle documentada, [deploy/oracle](deploy/oracle/README.md).
+
+## Outros guias
+
+- [Resolver o erro 25P02 no pgAdmin](docs/PGADMIN_25P02.md)
+- [SEO e publicação](docs/seo-deployment.md)
+\n

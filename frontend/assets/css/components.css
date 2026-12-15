@@ -1,9 +1,9 @@
 /* ============================================================
-   IMPACTA — Shared UI Components & Premium Modal System (Apple Style)
+   IMPACTA — Componentes comuns da interface e janelas com efeito de vidro
    ============================================================ */
 
 /* ════════════════════════════════════════════
-   BUTTONS
+    BOTÕES
    ════════════════════════════════════════════ */
 .btn {
   display: inline-flex;
@@ -104,6 +104,7 @@
 .avatar--lg { width: 54px; height: 54px; }
 .avatar--xl { width: 72px; height: 72px; }
 .avatar--2xl { width: 88px; height: 88px; }
+.avatar > img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 
 .avatar-wrap {
   position: relative;
@@ -114,23 +115,19 @@
   position: absolute;
   bottom: -1px;
   right: -1px;
-  width: 16px;
-  height: 16px;
-  background: var(--color-primary);
-  border-radius: var(--radius-full);
-  border: 2px solid white;
+  width: 18px;
+  height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 8px;
 }
 
 .verified-badge--sm {
-  width: 14px;
-  height: 14px;
-  font-size: 7px;
+  width: 16px;
+  height: 16px;
 }
+
+.verified-badge svg { display: block; width: 100%; height: 100%; }
 
 .avatar-placeholder {
   width: 100%;
@@ -146,7 +143,7 @@
 }
 
 /* ════════════════════════════════════════════
-   CARDS — Glass
+    CARTÕES — Efeito de vidro
    ════════════════════════════════════════════ */
 .card {
   background: var(--glass-bg);
@@ -164,7 +161,7 @@
 }
 
 /* ════════════════════════════════════════════
-   POST CARD
+    CARTÃO DE PUBLICAÇÃO
    ════════════════════════════════════════════ */
 .post-card {
   background: var(--color-surface-solid);
@@ -283,7 +280,7 @@
 }
 
 /* ════════════════════════════════════════════
-   ACADEMIC ATTACHMENTS & MEDIA CARDS (APPLE GLASSMORPHISM)
+    ANEXOS ACADÉMICOS E CARTÕES DE MULTIMÉDIA (EFEITO DE VIDRO)
    ════════════════════════════════════════════ */
 
 /* ── Cartão de material de estudo em PDF ── */
@@ -446,7 +443,7 @@
   background: rgba(91, 75, 219, 0.16);
 }
 
-/* ── Card de Vídeo / Aula Prática ── */
+/* ── Cartão de vídeo ou aula prática ── */
 .post-video-card {
   border-radius: 18px;
   overflow: hidden;
@@ -588,7 +585,7 @@
   pointer-events: none;
 }
 
-/* ── Imagem & Áudio Download ── */
+/* ── Transferência de imagens e áudio ── */
 .btn-image-download,
 .btn-audio-download {
   display: flex;
@@ -627,7 +624,7 @@
   height: 16px;
 }
 
-/* ── Modal de Pré-visualização de Documento (Apple Glass) ── */
+/* ── Janela de pré-visualização de documentos com efeito de vidro ── */
 .doc-preview-sheet {
   max-width: 620px;
   padding: 24px;
@@ -732,7 +729,7 @@
   flex-shrink: 0;
 }
 
-/* Audio player */
+/* Leitor de áudio */
 .post-card__audio {
   display: flex;
   align-items: center;
@@ -780,7 +777,7 @@
   flex-shrink: 0;
 }
 
-/* Post actions */
+/* Acções da publicação */
 .post-card__actions {
   display: flex;
   align-items: center;
@@ -820,7 +817,7 @@
 .post-action--spacer { flex: 1; }
 
 /* ════════════════════════════════════════════
-   CREATE POST BOX
+    CAIXA DE CRIAÇÃO DE PUBLICAÇÃO
    ════════════════════════════════════════════ */
 .create-post {
   display: flex;
@@ -885,7 +882,7 @@
   pointer-events: none;
 }
 
-/* ── Botões de Anexo do Modal de Publicação (Apple Glassmorphism) ── */
+/* ── Botões de anexo da janela de publicação ── */
 .create-post-media-grid {
   display: flex;
   gap: 10px;
@@ -931,8 +928,15 @@
   font-size: 18px;
   line-height: 1;
 }
+.create-post-media-limits {
+  margin: -6px 2px 14px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
 
-/* ── Pré-visualização de Anexo no Modal ── */
+/* ── Pré-visualização de anexo na janela de publicação ── */
 .create-post-attachment-box {
   display: flex;
   align-items: center;
@@ -954,6 +958,31 @@
   gap: 8px;
   min-width: 0;
   font-weight: 600;
+}
+
+.create-post-attachment-box.has-image-previews {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.create-post-attachment-box.has-image-previews .create-post-attachment-info { grid-column: 1; grid-row: 1; }
+.create-post-attachment-box.has-image-previews .create-post-attachment-remove { grid-column: 2; grid-row: 1; }
+.create-post-image-previews {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+}
+.create-post-image-previews[hidden] { display: none; }
+.create-post-image-previews img {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(91, 75, 219, .18);
+  border-radius: 10px;
+  object-fit: cover;
 }
 
 .create-post-attachment-name {
@@ -982,18 +1011,42 @@
   background: rgba(239, 68, 68, 0.1);
 }
 
+.create-post-hashtag-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+  padding-bottom: 4px;
+}
+
 .create-hashtag-chip {
+  max-width: 100%;
+  min-width: 0;
   cursor: pointer;
   padding: 6px 14px;
   background: var(--color-accent-soft);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
+  font-family: inherit;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--color-primary);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
   transition: all 0.15s ease;
   user-select: none;
+}
+
+.create-hashtag-chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .create-hashtag-chip:hover {
@@ -1003,8 +1056,65 @@
   transform: translateY(-1px);
 }
 
+.create-post-topic-field {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.create-post-topic-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface-solid, #fff);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 14px;
+}
+
+.create-post-hashtag-help {
+  margin: -6px 0 12px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.create-post-hashtag-help strong { color: var(--color-primary); }
+.create-post-hashtag-guide { width: 100%; min-width: 0; margin: 0 0 12px; flex: 0 0 auto; }
+.create-post-hashtag-guide__toggle {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: var(--color-accent-soft);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.create-post-hashtag-guide__toggle:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.create-post-hashtag-guide__toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.create-post-hashtag-guide__more { flex: 0 0 auto; color: var(--color-primary); font-weight: 750; }
+.create-post-hashtag-guide__details { padding-top: 10px; }
+.create-post-hashtag-guide__details[hidden] { display: none !important; }
+.create-post-hashtag-guide__details .create-post-hashtag-suggestions { margin-bottom: 9px; }
+.create-post-hashtag-guide__details .create-post-hashtag-help { margin: 0 0 8px; }
+
 /* ════════════════════════════════════════════
-   SISTEMA DE MODAIS PREMIUM (APPLE GLASSMORPHISM)
+    SISTEMA DE JANELAS COM EFEITO DE VIDRO
    ════════════════════════════════════════════ */
 .modal-overlay {
   position: fixed;
@@ -1031,11 +1141,11 @@
   pointer-events: auto;
 }
 
-/* ── Janela Modal (bottom-sheet) ── */
+/* ── Janela inferior deslizante ── */
 .bottom-sheet {
   width: 100%;
   max-width: 520px;
-  /* Glassmorphism */
+  /* Fundo translúcido com efeito de vidro. */
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -1069,7 +1179,7 @@
   transform: translateY(0);
 }
 
-/* ── Handle de arrastar (mobile) ── */
+/* ── Pega para arrastar no telemóvel ── */
 .bottom-sheet__handle {
   width: 40px;
   height: 4px;
@@ -1079,7 +1189,7 @@
   flex-shrink: 0;
 }
 
-/* ── Desktop: modal centralizado flutuante ── */
+/* ── Computador: janela flutuante ao centro ── */
 @media (min-width: 768px) {
   .modal-overlay {
     align-items: center;
@@ -1109,7 +1219,7 @@
 }
 
 /* ════════════════════════════════════════════
-   BOTÕES DE OPÇÃO DO MODAL (Create / Publish)
+    BOTÕES DE OPÇÃO DA JANELA (CRIAR E PUBLICAR)
    ════════════════════════════════════════════ */
 .modal-option-btn {
   display: flex;
@@ -1168,7 +1278,7 @@
 }
 
 /* ════════════════════════════════════════════
-   PAINEL DE FILTROS SLIDE-UP
+    PAINEL DE FILTROS DESLIZANTE
    ════════════════════════════════════════════ */
 .filter-panel-overlay {
   position: fixed;
@@ -1336,7 +1446,7 @@
 }
 
 /* ════════════════════════════════════════════
-   USER CARD & COMMUNITY CARD
+    CARTÃO DE UTILIZADOR E CARTÃO DE COMUNIDADE
    ════════════════════════════════════════════ */
 .user-card {
   display: flex;
@@ -1429,7 +1539,7 @@
 }
 
 /* ════════════════════════════════════════════
-   BARRA DE PESQUISA & INPUT WRAP
+    BARRA DE PESQUISA E CAMPO DE ENTRADA
    ════════════════════════════════════════════ */
 .search-bar {
   display: flex;
@@ -1506,12 +1616,66 @@
 }
 
 /* ════════════════════════════════════════════
-   PERFIL DO ESTUDANTE (APPLE STYLE)
+    PERFIL DO ESTUDANTE (ESTILO DE VIDRO)
    ════════════════════════════════════════════ */
 .profile-cover {
   height: 130px;
   background: linear-gradient(135deg, #4338CA 0%, #5B4BDB 50%, #7C6FEB 100%);
   position: relative;
+  overflow: hidden;
+}
+
+.profile-cover__academic {
+  position: absolute;
+  inset: 0 20px 0 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  color: #fff;
+  text-align: right;
+}
+
+.profile-cover__eyebrow {
+  color: rgba(255,255,255,.76);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.profile-cover__major {
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 8px rgba(31,20,105,.2);
+}
+
+.profile-cover__edit {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: right;
+  text-decoration: underline;
+  text-decoration-color: rgba(255,255,255,.65);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.profile-cover__edit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 .profile-header {
@@ -1535,6 +1699,47 @@
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+}
+
+.profile-avatar-edit-btn {
+  position: absolute;
+  z-index: 2;
+  bottom: 4px;
+  left: -2px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #77758b;
+  background: transparent;
+  box-shadow: 0 2px 8px rgba(32,28,70,.18);
+  cursor: pointer;
+  transition: color .16s ease, transform .16s ease, opacity .16s ease;
+}
+
+.profile-avatar-edit-btn:hover { color: var(--color-primary); transform: scale(1.06); }
+.profile-avatar-edit-btn:focus-visible { outline: 3px solid rgba(91,75,219,.4); outline-offset: 3px; }
+.profile-avatar-edit-btn:disabled { cursor: wait; opacity: .7; }
+.profile-avatar-edit-btn svg { width: 16px; height: 16px; }
+.profile-avatar-edit-btn.is-uploading svg { opacity: 0; }
+.profile-avatar-edit-btn.is-uploading::after {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(81,68,197,.22);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  content: '';
+  animation: profile-avatar-spin .7s linear infinite;
+}
+
+@keyframes profile-avatar-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 420px) {
+  .profile-cover__academic { right: 12px; left: 118px; }
 }
 
 .profile-header__actions {
@@ -1634,7 +1839,7 @@
 }
 
 /* ════════════════════════════════════════════
-   DESCOBERTA & CARTÕES DE VÍDEO
+    DESCOBERTA E CARTÕES DE VÍDEO
    ════════════════════════════════════════════ */
 .trending-grid {
   display: flex;
@@ -1806,7 +2011,7 @@
 }
 
 /* ════════════════════════════════════════════
-   HERO BANNER & MENSAGENS / INBOX
+    DESTAQUE PRINCIPAL, MENSAGENS E CAIXA DE ENTRADA
    ════════════════════════════════════════════ */
 .hero-banner {
   margin: 16px;
@@ -1940,7 +2145,7 @@
 }
 
 /* ════════════════════════════════════════════
-   VÍDEOS CURTOS / REELS (TIKTOK STYLE)
+    VÍDEOS CURTOS (ESTILO REELS)
    ════════════════════════════════════════════ */
 .reels-container {
   height: calc(100dvh - var(--nav-bottom-height, 60px) - var(--safe-bottom, 0px));
@@ -2121,11 +2326,12 @@
 }
 
 /* ════════════════════════════════════════════
-   LOGO OFICIAL IMPACTA
+    LOGÓTIPO OFICIAL DA IMPACTA
    ════════════════════════════════════════════ */
 .desktop-logo__img {
-  width: 100%;
+  width: min(100%, 236px);
   height: auto;
+  max-height: 72px;
   max-width: 100%;
   object-fit: contain;
   display: block;
@@ -2146,7 +2352,7 @@
   background: transparent;
 }
 
-/* Feed hierarchy: clear entry point, filters, composer, then distinct posts. */
+/* Organização do feed: entrada clara, filtros, criação e cartões de publicações. */
 .feed-page .feed-intro {
   display: flex;
   align-items: flex-end;
@@ -2197,6 +2403,42 @@
 }
 .feed-intro__explore svg { width: 16px; height: 16px; }
 .feed-intro__explore:hover { transform: translateY(-1px); border-color: var(--color-primary); box-shadow: 0 6px 16px rgba(67,56,202,.11); }
+.feed-filters-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 0 13px;
+  border: 1px solid rgba(91,75,219,.2);
+  border-radius: 12px;
+  color: var(--color-primary);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+.feed-filters-button:hover { transform: translateY(-1px); border-color: var(--color-primary); box-shadow: 0 6px 16px rgba(67,56,202,.11); }
+.feed-filters-button:focus-visible { outline: 3px solid rgba(91,75,219,.35); outline-offset: 2px; }
+.feed-page .feed-tabs-actions > .feed-filters-button,
+#page-reels .feed-filters-button {
+  box-sizing: border-box !important;
+  min-height: 42px !important;
+  padding: 0 15px !important;
+  gap: 8px !important;
+  border: 1px solid rgba(91,75,219,.24) !important;
+  border-radius: 14px !important;
+  color: #5144c5 !important;
+  background: #fff !important;
+  box-shadow: 0 5px 15px rgba(67,56,202,.08) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+.feed-page .feed-tabs-actions > .feed-filters-button svg,
+#page-reels .feed-filters-button svg { display: block !important; width: 17px !important; height: 17px !important; flex: 0 0 17px !important; }
 .feed-page .feed-tabs { background: rgba(255,255,255,.86); }
 .feed-page #feed-list { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
 .feed-page .post-card { margin: 0; border: 1px solid var(--color-border); border-radius: 18px; background: #fff; box-shadow: 0 5px 18px rgba(42,35,102,.045); }
@@ -2250,7 +2492,7 @@
 }
 
 /* ════════════════════════════════════════════
-   MENU DE CONTEXTO RÁPIDO DO ESTUDANTE (APPLE GLASS)
+    MENU RÁPIDO DO ESTUDANTE COM EFEITO DE VIDRO
    ════════════════════════════════════════════ */
 .user-context-menu {
   position: absolute;
@@ -2328,7 +2570,7 @@
 }
 
 /* ════════════════════════════════════════════
-   LEITOR PDF NATIVO COM ZOOM E FOLHEADOR
+    LEITOR DE PDF COM AMPLIAÇÃO E NAVEGAÇÃO DE PÁGINAS
    ════════════════════════════════════════════ */
 .doc-reader-toolbar {
   display: flex;
@@ -2385,7 +2627,7 @@
 }
 
 /* ════════════════════════════════════════════
-   ANIMAÇÃO DO PLAYER DE ÁUDIO NO FEED
+    ANIMAÇÃO DO LEITOR DE ÁUDIO NO FEED
    ════════════════════════════════════════════ */
 @keyframes audioWave {
   0% { height: 20%; }
@@ -2404,7 +2646,7 @@
 }
 
 /* ════════════════════════════════════════════
-   MODAL DE DEFINIÇÕES (APPLE GLASS)
+    JANELA DE DEFINIÇÕES COM EFEITO DE VIDRO
    ════════════════════════════════════════════ */
 .settings-modal-sheet {
   max-width: 540px;
@@ -2516,7 +2758,7 @@
   flex-shrink: 0;
 }
 
-/* Grelha de Idioma em Definições */
+/* Grelha de idiomas nas definições. */
 .settings-lang-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2568,7 +2810,7 @@
   color: var(--color-text-muted);
 }
 
-/* Redes Sociais no Modal de Definições */
+/* Redes sociais na janela de definições. */
 .settings-social-input-row {
   display: flex;
   align-items: center;
@@ -2644,7 +2886,19 @@
   margin-top: 2px;
 }
 
-/* Apple Switch Toggle */
+.settings-connection-mode-card {
+  border-color: rgba(89, 75, 210, .2);
+  background: linear-gradient(135deg, rgba(89, 75, 210, .045), rgba(255, 255, 255, .72));
+}
+
+.settings-connection-mode-hint {
+  margin: 9px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Interruptor de opções. */
 .apple-switch {
   position: relative;
   display: inline-block;
@@ -2690,7 +2944,7 @@
 }
 
 /* ════════════════════════════════════════════
-   MODAL DE TERMINAR SESSÃO (LOGOUT)
+    JANELA DE TERMINAR SESSÃO
    ════════════════════════════════════════════ */
 .logout-modal-sheet {
   border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
@@ -2720,6 +2974,91 @@
   text-align: center;
 }
 
+/* A confirmação de saída deve ocupar apenas o espaço do seu conteúdo. */
+#logout-modal {
+  z-index: 13000 !important;
+  background: rgba(15, 12, 41, .28) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.logout-modal-open .impacta-sidebar-open-button,
+body.logout-modal-open .impacta-reopen-menu-button {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#logout-modal > .logout-modal-sheet {
+  box-sizing: border-box !important;
+  width: min(440px, calc(100vw - 28px)) !important;
+  min-width: 0 !important;
+  max-width: 440px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 28px) !important;
+  flex: 0 1 auto !important;
+  margin: auto !important;
+  padding: 22px !important;
+  border-radius: 24px !important;
+}
+
+.logout-modal-content { text-align: center; }
+.logout-modal-avatar {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  border: 3px solid rgba(244, 63, 94, .2);
+}
+.logout-modal-title {
+  margin: 0 0 6px;
+  color: var(--color-text-primary);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.logout-modal-copy {
+  max-width: 340px;
+  margin: 0 auto;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.logout-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.logout-modal-actions .btn {
+  min-width: 0;
+  min-height: 46px;
+  flex: 1 1 0;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.logout-modal-actions .logout-confirm-btn {
+  border: 0;
+  color: #fff;
+  background: #f43f5e;
+  box-shadow: 0 5px 16px rgba(244, 63, 94, .2);
+}
+.logout-modal-actions .logout-confirm-btn:hover { background: #e73353; }
+.logout-modal-actions .logout-cancel-btn {
+  border: 1px solid #e5e1f2;
+  color: #514c68;
+  background: #fff;
+}
+
+@media (max-width: 480px) {
+  #logout-modal { padding: 14px !important; }
+  #logout-modal > .logout-modal-sheet {
+    width: min(100%, 400px) !important;
+    padding: 20px 18px !important;
+  }
+}
+
 /* ════════════════════════════════════════════
    BADGE DE COMPRESSÃO WEBP
    ════════════════════════════════════════════ */
@@ -2744,7 +3083,7 @@
 }
 
 /* ════════════════════════════════════════════
-   GRAVADOR DE ÁUDIO NATIVO (MediaRecorder API)
+    GRAVADOR DE ÁUDIO INTEGRADO (API MediaRecorder)
    ════════════════════════════════════════════ */
 .create-post-audio-recorder {
   background: var(--color-surface);
@@ -2906,7 +3245,7 @@
 
 
 /* ============================================
-   SETTINGS — ROLE PILLS (Estudante / Docente)
+    DEFINIÇÕES — OPÇÕES DE FUNÇÃO (ESTUDANTE / DOCENTE)
    ============================================ */
 .settings-role-pills {
   display: flex;
@@ -2944,7 +3283,7 @@
 }
 
 /* ============================================
-   SETTINGS — CUSTOM SCHOOL BOX
+    DEFINIÇÕES — CAMPO PARA INSTITUIÇÃO PERSONALIZADA
    ============================================ */
 .settings-custom-school-box {
   flex-direction: column;
@@ -2966,7 +3305,7 @@
 }
 
 /* ============================================
-   SETTINGS — TEACHER / STUDENT FIELD SECTIONS
+    DEFINIÇÕES — CAMPOS DE DOCENTE E ESTUDANTE
    ============================================ */
 #settings-teacher-fields,
 #settings-student-fields {
@@ -2975,7 +3314,7 @@
 }
 
 /* ============================================
-   PROFILE — PROFESSOR BADGE & META
+    PERFIL — IDENTIFICAÇÃO E DADOS DO DOCENTE
    ============================================ */
 .profile-professor-meta {
   display: flex;

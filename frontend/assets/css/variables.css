@@ -1,9 +1,9 @@
 /* ============================================================
-   IMPACTA — Design Tokens & CSS Variables
+   IMPACTA — Valores de design e variáveis CSS
    ============================================================ */
 
 :root {
-  /* ── Brand Colors ── */
+  /* ── Cores da marca ── */
   --color-primary:        #5B4BDB;
   --color-primary-dark:   #4338CA;
   --color-primary-light:  #7C6FEB;
@@ -11,13 +11,13 @@
   --color-accent:         #A78BFA;
   --color-accent-soft:    #EDE9FF;
 
-  /* ── Semantic Colors ── */
+  /* ── Cores por finalidade ── */
   --color-like:     #F43F5E;
   --color-success:  #10B981;
   --color-warning:  #F59E0B;
   --color-info:     #3B82F6;
 
-  /* ── Background & Surface ── */
+  /* ── Fundo e superfícies ── */
   --color-bg:             #EDE9FF;
   --color-bg-secondary:   #E8E2FF;
   --color-surface:        rgba(255, 255, 255, 0.85);
@@ -25,25 +25,25 @@
   --color-surface-hover:  rgba(255, 255, 255, 0.95);
   --color-overlay:        rgba(91, 75, 219, 0.06);
 
-  /* ── Text ── */
+  /* ── Texto ── */
   --color-text-primary:   #1E1B4B;
   --color-text-secondary: #6B7280;
   --color-text-muted:     #9CA3AF;
   --color-text-inverse:   #FFFFFF;
   --color-text-accent:    #5B4BDB;
 
-  /* ── Border ── */
+  /* ── Contornos ── */
   --color-border:         rgba(91, 75, 219, 0.12);
   --color-border-strong:  rgba(91, 75, 219, 0.25);
 
-  /* ── Glassmorphism ── */
+  /* ── Efeito de vidro ── */
   --glass-bg:             rgba(255, 255, 255, 0.75);
   --glass-bg-dark:        rgba(30, 27, 75, 0.75);
   --glass-border:         rgba(255, 255, 255, 0.6);
   --glass-blur:           16px;
   --glass-blur-strong:    24px;
 
-  /* ── Shadows ── */
+  /* ── Sombras ── */
   --shadow-xs:   0 1px 3px rgba(91, 75, 219, 0.08);
   --shadow-sm:   0 2px 8px rgba(91, 75, 219, 0.10);
   --shadow-md:   0 4px 20px rgba(91, 75, 219, 0.14);
@@ -51,7 +51,7 @@
   --shadow-xl:   0 16px 60px rgba(91, 75, 219, 0.22);
   --shadow-card: 0 2px 16px rgba(91, 75, 219, 0.10), 0 1px 4px rgba(91, 75, 219, 0.06);
 
-  /* ── Border Radius ── */
+  /* ── Arredondamento dos cantos ── */
   --radius-xs:   6px;
   --radius-sm:   10px;
   --radius-md:   14px;
@@ -60,7 +60,7 @@
   --radius-2xl:  40px;
   --radius-full: 9999px;
 
-  /* ── Spacing ── */
+  /* ── Espaçamento ── */
   --space-1:  4px;
   --space-2:  8px;
   --space-3:  12px;
@@ -71,7 +71,7 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  /* ── Typography ── */
+  /* ── Tipografia ── */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
   --font-size-xs:   11px;
   --font-size-sm:   13px;
@@ -92,13 +92,13 @@
   --line-height-normal: 1.5;
   --line-height-loose:  1.8;
 
-  /* ── Transitions ── */
+  /* ── Transições ── */
   --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base:   250ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* ── Layout ── */
+  /* ── Organização visual ── */
   --nav-bottom-height: 72px;
   --topbar-height:     60px;
   --content-max-width: 480px;

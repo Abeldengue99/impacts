@@ -18,7 +18,7 @@ window.SearchModule = {
   },
 
   afterRender(container) {
-    // Focus search input
+    // Focar o campo de pesquisa.
     const input = container.querySelector('#search-input');
     if (input) {
       setTimeout(() => input.focus(), 100);
@@ -29,7 +29,7 @@ window.SearchModule = {
       });
     }
 
-    // Clear button
+    // Botão para limpar a pesquisa.
     const clearBtn = container.querySelector('.search-clear');
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
@@ -37,7 +37,7 @@ window.SearchModule = {
       });
     }
 
-    // Tabs
+    // Separadores dos resultados.
     container.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -45,11 +45,11 @@ window.SearchModule = {
       });
     });
 
-    // Filter btn
+    // Botão de filtros.
     const filterBtn = container.querySelector('.search-filter-btn');
     if (filterBtn) filterBtn.addEventListener('click', () => App.openFilterPanel());
 
-    // Follow buttons
+    // Botões para seguir utilizadores.
     container.querySelectorAll('[data-action="follow-user"]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -57,7 +57,7 @@ window.SearchModule = {
       });
     });
 
-    // Join buttons
+    // Botões para aderir a comunidades.
     container.querySelectorAll('[data-action="join-community"]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -65,7 +65,7 @@ window.SearchModule = {
       });
     });
 
-    // Bookmark buttons
+    // Botões para guardar publicações.
     container.querySelectorAll('.video-card__bookmark').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -74,7 +74,7 @@ window.SearchModule = {
       });
     });
 
-    // Video cards → reels
+    // Os cartões de vídeo abrem os vídeos curtos.
     container.querySelectorAll('.video-card').forEach(card => {
       card.addEventListener('click', (e) => {
         if (!e.target.closest('.video-card__bookmark')) {
