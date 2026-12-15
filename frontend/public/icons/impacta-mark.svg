@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" role="img" aria-labelledby="title">
-  <title id="title">Impacta</title>
-  <defs><linearGradient id="bg" x1="8" y1="7" x2="124" y2="126" gradientUnits="userSpaceOnUse"><stop stop-color="#6559dc"/><stop offset="1" stop-color="#29246f"/></linearGradient></defs>
-  <rect x="2" y="2" width="128" height="128" rx="35" fill="url(#bg)"/>
-  <path d="M24 66c14-8 27-8 40 1v37c-13-8-26-9-40-2V66Zm84 0c-14-8-27-8-40 1v37c13-8 26-9 40-2V66Z" fill="#fff"/>
-  <path d="M66 69v35" stroke="#4439ae" stroke-width="4" stroke-linecap="round"/>
-  <path d="m48 53 27-28 7 20 21 7-28 28-7-20-20-7Z" fill="#ffc64b" stroke="#29246f" stroke-width="4" stroke-linejoin="round"/>
-  <path d="m105 19 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#fff"/>
-</svg>
