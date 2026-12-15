@@ -1,8 +1,10 @@
-/* Restricted PostgreSQL pool for registration, credentials, tokens and sessions. */
+/* Ligação PostgreSQL restrita para registos, credenciais, tokens e sessões. */
 
 const { Pool } = require('pg');
 
 const nodeEnv = process.env.NODE_ENV || 'development';
+const dbHost = String(process.env.DB_HOST || 'localhost').trim();
+const usesLoopbackDatabase = /^(?:localhost|127\.0\.0\.1|::1|\[::1\])$/i.test(dbHost);
 const authUser = process.env.AUTH_DB_USER;
 const authPassword = process.env.AUTH_DB_PASSWORD;
 const dbPort = Number(process.env.DB_PORT || 5432);
@@ -10,15 +12,15 @@ const dbPort = Number(process.env.DB_PORT || 5432);
 if (!authUser || !authPassword) {
   throw new Error('AUTH_DB_USER e AUTH_DB_PASSWORD têm de estar definidos no ambiente.');
 }
-if (nodeEnv === 'production' && process.env.AUTH_DB_SSL !== 'true') {
-  throw new Error('AUTH_DB_SSL=true é obrigatório em produção.');
+if (nodeEnv === 'production' && process.env.AUTH_DB_SSL !== 'true' && !usesLoopbackDatabase) {
+  throw new Error('AUTH_DB_SSL=true é obrigatório em produção quando a base de dados não está no mesmo servidor.');
 }
 if (!Number.isInteger(dbPort) || dbPort < 1 || dbPort > 65535) {
   throw new Error('DB_PORT tem de ser uma porta TCP válida.');
 }
 
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
+  host: dbHost,
   port: dbPort,
   database: process.env.DB_NAME || 'impacta_local',
   user: authUser,

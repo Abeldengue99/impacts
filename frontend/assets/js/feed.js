@@ -25,7 +25,7 @@ window.FeedModule = {
   },
 
   afterRender(container) {
-    // Tab switching
+    // Alternar entre separadores.
     container.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         container.querySelectorAll('.tab-btn').forEach(b => {
@@ -38,7 +38,7 @@ window.FeedModule = {
       });
     });
 
-    // Create box click → open modal
+    // O clique na caixa de criação abre o modal.
     const createBox = container.querySelector('.create-post__input');
     if (createBox) {
       createBox.addEventListener('click', () => {
@@ -47,7 +47,7 @@ window.FeedModule = {
       });
     }
 
-    // Quick Image Action Button
+    // Atalho para adicionar uma imagem.
     const btnImage = container.querySelector('[data-action="open-create-image"]');
     if (btnImage) {
       btnImage.addEventListener('click', (e) => {
@@ -57,7 +57,7 @@ window.FeedModule = {
       });
     }
 
-    // Quick Video Action Button
+    // Atalho para adicionar um vídeo.
     const btnVideo = container.querySelector('[data-action="open-create-video"]');
     if (btnVideo) {
       btnVideo.addEventListener('click', (e) => {
@@ -148,10 +148,10 @@ window.FeedModule = {
                 ${post.userName}
                 ${post.verified ? ICONS.verified : ''}
               </div>
-              <div class="post-card__user-meta">${post.userUni} · ${post.time}</div>
+              <div class="post-card__user-meta">${escapeHTML(post.userUni || '')} · ${escapeHTML(post.time || '')}</div>
             </div>
           </div>
-          <button class="post-card__more" aria-label="${window.I18n?.t('ui.moreOptions') || 'Mais opções'}">${ICONS.more}</button>
+          <button type="button" class="post-card__more" aria-label="${window.I18n?.t('ui.moreOptions') || 'Mais opções'}">${ICONS.more}</button>
         </div>
 
         <p class="post-card__content">${post.content.replace(/\n/g, '<br>')}</p>
@@ -196,7 +196,7 @@ window.FeedModule = {
       const doc = post.document || {
         title: post.mediaPlaceholder || 'Material de estudo',
         subtitle: post.userUni || 'Material partilhado para preparação de exames',
-        filename: (post.mediaPlaceholder || 'Material_Estudo_IMPACTA').replace(/\s+/g, '_') + '.pdf',
+        filename: (post.mediaPlaceholder || 'Material_Estudo_IMPACTAAO').replace(/\s+/g, '_') + '.pdf',
         pages: 36,
         size: '4.8 MB',
         downloads: 1420
@@ -239,7 +239,7 @@ window.FeedModule = {
         duration: '1:45',
         quality: '1080p HD',
         size: '18.4 MB',
-        filename: 'video_aula_impacta.mp4',
+        filename: 'video_aula_impactaao.mp4',
         downloads: 890
       };
 

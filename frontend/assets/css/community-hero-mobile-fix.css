@@ -1,0 +1,81 @@
+/* Carrossel de comunidades compacto e legível em ecrãs pequenos. */
+@media (max-width: 760px) {
+  .page-content.feed-page,
+  .feed-page {
+    background-color: #efedff !important;
+  }
+
+  .feed-page .feed-intro.community-hero-carousel {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 12px !important;
+    padding: 40px 16px 14px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(119, 99, 235, .17) !important;
+    border-radius: 28px !important;
+    background-color: #efedff !important;
+  }
+
+  .feed-page .community-hero-copy {
+    box-sizing: border-box !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .feed-page .community-hero-carousel h1 {
+    margin: 0 !important;
+    line-height: 1.15 !important;
+  }
+
+  .feed-page .community-hero-slide {
+    min-height: 0 !important;
+    margin: 5px 0 0 !important;
+    line-height: 1.4 !important;
+  }
+
+  .feed-page .community-hero-dots {
+    margin: 6px 0 0 !important;
+  }
+
+  .feed-page .feed-intro__actions {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .feed-page .community-hero-explore {
+    position: static !important;
+    align-self: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .feed-page .feed-intro.community-hero-carousel {
+    padding: 38px 14px 12px !important;
+  }
+
+  .feed-page .community-hero-carousel h1 {
+    font-size: clamp(19px, 5.6vw, 23px) !important;
+  }
+}

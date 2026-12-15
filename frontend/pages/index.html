@@ -4,39 +4,65 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#382f91" />
-  <meta name="description" content="Na Impacta, estudantes, docentes e criadores aprendem e partilham conhecimento em comunidade." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="description" content="Aprende e partilha materiais de estudo em Angola. Aproximar pessoas, conhecimento e oportunidades." />
+  <meta name="author" content="Impactaao" />
+  <meta name="application-name" content="Impactaao" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Impacta — Aprender em comunidade" />
-  <meta property="og:description" content="Um lugar para aprender. Uma comunidade para avançar." />
-  <meta property="og:image" content="../public/icons/impacta-mark.svg" />
-  <title>Impacta — Aprender em comunidade</title>
-  <link rel="manifest" href="../public/manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="../public/icons/impacta-mark.svg?v=2.5.0" />
+  <meta property="og:locale" content="pt_AO" />
+  <meta property="og:site_name" content="Impactaao" />
+  <meta property="og:title" content="Impactaao — Aprendizagem, comunidade e oportunidades em Angola" />
+  <meta property="og:description" content="Aproximar pessoas, conhecimento e oportunidades." />
+  <meta property="og:image" content="../assets/images/impactaao-social-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Impactaao — Aproximar pessoas, conhecimento e oportunidades." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Impactaao — Aprender, partilhar e encontrar oportunidades em Angola" />
+  <meta name="twitter:description" content="Aproximar pessoas, conhecimento e oportunidades." />
+  <meta name="twitter:image" content="../assets/images/impactaao-social-card.png" />
+  <title>Início | Impactaao</title>
+  <link rel="manifest" href="../public/manifest.json?v=4.0.1" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../public/icons/impactaao-icon-48.png?v=1.0.1" />
+  <link rel="apple-touch-icon" href="../public/icons/impactaao-icon-192.png?v=1.0.1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="../assets/css/visitor.css?v=2.4.0" />
+  <link rel="stylesheet" href="../assets/css/visitor.css?v=2.5.6" />
+  <link rel="stylesheet" href="../assets/css/visitor-nav-icons.css?v=1.0.2" />
+  <link rel="stylesheet" href="../assets/css/platform-announcements.css?v=1.0.3" />
+  <script src="../assets/js/seo-public.js?v=1.0.2" defer></script>
+  <script src="../assets/js/pwa-lifecycle.js?v=1.0.2" defer></script>
 </head>
 <body class="visitor-page">
   <header class="visitor-header">
-    <a class="visitor-brand" href="index.html" aria-label="Impacta — página inicial">
-      <img src="../public/icons/impacta-logo.svg" alt="Impacta" />
+    <a class="visitor-brand" href="index.html" aria-label="Impactaao — página inicial">
+      <img src="../public/icons/impactaao-logo.png?v=1.0.2" alt="Impactaao" />
     </a>
-    <nav class="visitor-nav" aria-label="Navegação principal">
-      <a href="#como-funciona" data-visitor-copy="howItWorks">Como funciona</a>
-      <a href="community.html" data-visitor-copy="explore">Explorar</a>
-    </nav>
-    <div class="visitor-actions">
-      <label class="visitor-language">
-        <span class="sr-only" data-visitor-copy="language">Idioma</span>
-        <select id="visitor-language" aria-label="Idioma">
-          <option value="pt-AO">PT-AO</option>
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
-        </select>
-      </label>
-      <a class="visitor-login" href="login.html" data-visitor-copy="login">Entrar</a>
-      <a class="visitor-create visitor-create--small" href="signup.html" data-visitor-copy="createAccount">Criar conta</a>
+    <div class="visitor-header-tools">
+<button class="visitor-menu-toggle" type="button" aria-label="Abrir menu principal" aria-expanded="false" aria-controls="visitor-menu-panel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="visitor-menu-panel" id="visitor-menu-panel" hidden>
+      <nav class="visitor-nav" aria-label="Navegação principal">
+        <a href="#como-funciona" data-visitor-copy="howItWorks">Como funciona</a>
+        <a href="community.html" data-visitor-copy="explore">Explorar</a>
+        <a href="community.html" data-visitor-copy="navCommunity">Comunidade</a>
+      </nav>
+      <div class="visitor-actions">
+        <label class="visitor-language">
+          <span class="sr-only" data-visitor-copy="language">Idioma</span>
+          <select id="visitor-language" aria-label="Idioma">
+            <option value="pt-AO">PT-AO</option>
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+          </select>
+        </label>
+        <a class="visitor-login" href="login.html" data-visitor-copy="login">Entrar</a>
+        <a class="visitor-create visitor-create--small" href="signup.html" data-visitor-copy="createAccount">Criar conta</a>
+      </div>
     </div>
   </header>
 
@@ -56,38 +82,133 @@
       <div class="visitor-hero-visual" data-visitor-aria="visualAlt" aria-label="Uma estudante a aprender e a partilhar conhecimento">
         <div class="visitor-visual-ring visitor-visual-ring--one"></div>
         <div class="visitor-visual-ring visitor-visual-ring--two"></div>
-        <div class="visitor-visual-label visitor-visual-label--top">
-          <span data-visitor-copy="visualTop">Ideias que aproximam</span>
-        </div>
-        <img class="visitor-illustration" src="../assets/images/auth-learning.svg" alt="" />
-        <div class="visitor-visual-label visitor-visual-label--bottom">
-          <span class="visitor-label-dot"></span>
-          <span data-visitor-copy="visualBottom">Aprender. Partilhar. Avançar.</span>
-        </div>
+        <picture class="visitor-illustration-frame">
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/images/auth-learning.svg" />
+          <img class="visitor-illustration" src="../assets/images/auth-learning-animated.svg?v=1" alt="" />
+        </picture>
       </div>
     </section>
 
     <section class="visitor-features" id="como-funciona" aria-labelledby="visitor-features-title">
       <div class="visitor-section-heading">
-        <p class="visitor-section-kicker" data-visitor-copy="featuresKicker">Uma comunidade feita para aprender</p>
-        <h2 id="visitor-features-title" data-visitor-copy="featuresTitle">O conhecimento cresce quando é partilhado.</h2>
+        <p class="visitor-section-kicker" data-visitor-copy="featuresKicker">Como funciona</p>
+        <h2 id="visitor-features-title" data-visitor-copy="featuresTitle">Aprende em três passos simples.</h2>
       </div>
       <div class="visitor-feature-grid">
-        <article class="visitor-feature-card visitor-feature-card--highlight">
+        <article class="visitor-feature-card visitor-feature-card--highlight visitor-feature-card--question">
+          <div class="visitor-feature-media visitor-feature-media--question" aria-hidden="true">
+            <span class="visitor-art-spark visitor-art-spark--question">&#10022;</span>
+            <div class="visitor-art-panel visitor-art-panel--question">
+              <div class="visitor-art-toolbar"><i></i><i></i><i></i><span></span></div>
+              <div class="visitor-art-message"><span class="visitor-art-avatar visitor-art-avatar--question"></span><span class="visitor-art-lines"><i></i><i></i></span></div>
+              <div class="visitor-art-equation"><span>&#8721;</span><i></i><strong>?</strong></div>
+              <div class="visitor-art-answer"><b>&#10003;</b><span><i></i><i></i></span></div>
+            </div>
+            <span class="visitor-art-bubble visitor-art-bubble--question">?</span>
+          </div>
           <span class="visitor-feature-number">01</span>
-          <h3 data-visitor-copy="featureOneTitle">Tira dúvidas</h3>
-          <p data-visitor-copy="featureOneBody">Faz perguntas, explica o teu raciocínio e aprende com as respostas de quem está a estudar contigo.</p>
+          <h3 data-visitor-copy="featureOneTitle">Encontra ou faz uma pergunta</h3>
+          <p data-visitor-copy="featureOneBody">Pesquisa respostas existentes ou publica a tua dúvida para receber explicações de estudantes e docentes.</p>
+          <a class="visitor-feature-link" href="signup.html"><span class="visitor-feature-link-icon" aria-hidden="true">&#8250;</span><span data-visitor-copy="createAccount">Criar conta</span></a>
         </article>
-        <article class="visitor-feature-card">
+        <article class="visitor-feature-card visitor-feature-card--share">
+          <div class="visitor-feature-media visitor-feature-media--share" aria-hidden="true">
+            <span class="visitor-art-spark visitor-art-spark--share">&#10022;</span>
+            <div class="visitor-art-paper visitor-art-paper--back"></div>
+            <div class="visitor-art-paper visitor-art-paper--front">
+              <span class="visitor-art-document-mark">PDF</span>
+              <i class="visitor-art-paper-title"></i><i class="visitor-art-paper-line"></i><i class="visitor-art-paper-line visitor-art-paper-line--short"></i>
+              <div class="visitor-art-paper-diagram"><i></i><i></i><i></i><i></i></div>
+              <i class="visitor-art-paper-line"></i>
+            </div>
+            <span class="visitor-art-pencil"></span><span class="visitor-art-share-badge">&#8599;</span>
+          </div>
           <span class="visitor-feature-number">02</span>
-          <h3 data-visitor-copy="featureTwoTitle">Partilha o que sabes</h3>
-          <p data-visitor-copy="featureTwoBody">Apontamentos, ideias e experiências podem ajudar alguém a dar o próximo passo.</p>
+          <h3 data-visitor-copy="featureTwoTitle">Partilha materiais de estudo</h3>
+          <p data-visitor-copy="featureTwoBody">Publica apontamentos, explicações ou recursos que ajudem outros estudantes a aprender.</p>
+          <a class="visitor-feature-link" href="signup.html"><span class="visitor-feature-link-icon" aria-hidden="true">&#8250;</span><span data-visitor-copy="createAccount">Criar conta</span></a>
         </article>
-        <article class="visitor-feature-card">
+        <article class="visitor-feature-card visitor-feature-card--community">
+          <div class="visitor-feature-media visitor-feature-media--community" aria-hidden="true">
+            <span class="visitor-art-orbit visitor-art-orbit--one"></span><span class="visitor-art-orbit visitor-art-orbit--two"></span>
+            <span class="visitor-art-avatar visitor-art-avatar--one"></span><span class="visitor-art-avatar visitor-art-avatar--two"></span><span class="visitor-art-avatar visitor-art-avatar--three"></span>
+            <div class="visitor-art-community-card">
+              <div class="visitor-art-community-avatars"><i></i><i></i><i></i><b>+</b></div>
+              <span class="visitor-art-lines"><i></i><i></i></span>
+              <div class="visitor-art-community-dots"><i></i><i></i><i></i></div>
+            </div>
+            <span class="visitor-art-bubble visitor-art-bubble--community">•••</span>
+          </div>
           <span class="visitor-feature-number">03</span>
-          <h3 data-visitor-copy="featureThreeTitle">Encontra a tua comunidade</h3>
-          <p data-visitor-copy="featureThreeBody">Liga-te a pessoas com os mesmos interesses, cursos e objectivos de aprendizagem.</p>
+          <h3 data-visitor-copy="featureThreeTitle">Aprende com a tua comunidade</h3>
+          <p data-visitor-copy="featureThreeBody">Junta-te a uma comunidade do teu curso para trocar ideias e aprender com colegas que estudam os mesmos temas.</p>
+          <a class="visitor-feature-link" href="signup.html"><span class="visitor-feature-link-icon" aria-hidden="true">&#8250;</span><span data-visitor-copy="createAccount">Criar conta</span></a>
         </article>
+      </div>
+    </section>
+
+    <section class="visitor-testimonials" id="depoimentos" aria-labelledby="visitor-testimonials-title" hidden>
+      <div class="visitor-testimonials-inner">
+        <div class="visitor-section-heading">
+          <p class="visitor-section-kicker" data-visitor-copy="testimonialsKicker">Experiências reais</p>
+          <h2 id="visitor-testimonials-title" data-visitor-copy="testimonialsTitle">O que a comunidade diz</h2>
+          <p class="visitor-testimonials-intro" data-visitor-copy="testimonialsIntro">Experiências partilhadas por membros da comunidade Impactaao.</p>
+        </div>
+        <div class="visitor-testimonials-grid" data-visitor-testimonials-list aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="visitor-faq" id="perguntas-frequentes" aria-labelledby="visitor-faq-title">
+      <div class="visitor-faq-inner">
+        <div class="visitor-section-heading">
+          <p class="visitor-section-kicker" data-visitor-copy="faqKicker">FAQ</p>
+          <h2 id="visitor-faq-title" data-visitor-copy="faqTitle">Perguntas Frequentes</h2>
+          <p class="visitor-faq-intro" data-visitor-copy="faqIntro">Consulta as respostas às dúvidas mais comuns sobre a Impactaao.</p>
+        </div>
+        <div class="visitor-faq-filters" role="group" aria-label="Categorias de perguntas frequentes" data-visitor-aria="faqCategories" hidden>
+          <button class="visitor-faq-filter is-active" type="button" data-faq-filter="all" aria-pressed="true" data-visitor-copy="faqFilterAll">Todas</button>
+          <button class="visitor-faq-filter" type="button" data-faq-filter="general" aria-pressed="false" data-visitor-copy="faqFilterGeneral">Plataforma</button>
+          <button class="visitor-faq-filter" type="button" data-faq-filter="opportunities" aria-pressed="false" data-visitor-copy="faqFilterOpportunities">Oportunidades</button>
+          <button class="visitor-faq-filter" type="button" data-faq-filter="features" aria-pressed="false" data-visitor-copy="faqFilterFeatures">Funcionalidades</button>
+          <button class="visitor-faq-filter" type="button" data-faq-filter="account" aria-pressed="false" data-visitor-copy="faqFilterAccount">Conta e privacidade</button>
+        </div>
+        <div class="visitor-faq-list" id="visitor-faq-list">
+          <details class="visitor-faq-item" data-faq-category="general">
+            <summary><span class="visitor-faq-question-mark" aria-hidden="true">?</span><span class="visitor-faq-question" data-visitor-copy="faqQ1">O que é a Impactaao?</span><span class="visitor-faq-toggle" aria-hidden="true"></span></summary>
+            <div class="visitor-faq-answer"><p data-visitor-copy="faqA1">É uma plataforma educativa onde estudantes, docentes e criadores partilham conhecimento, encontram comunidades e descobrem oportunidades.</p></div>
+          </details>
+          <details class="visitor-faq-item" data-faq-category="general">
+            <summary><span class="visitor-faq-question-mark" aria-hidden="true">?</span><span class="visitor-faq-question" data-visitor-copy="faqQ2">Quem pode participar?</span><span class="visitor-faq-toggle" aria-hidden="true"></span></summary>
+            <div class="visitor-faq-answer"><p data-visitor-copy="faqA2">Estudantes, docentes e criadores que queiram aprender, partilhar ideias e participar numa comunidade.</p></div>
+          </details>
+          <details class="visitor-faq-item" data-faq-category="general">
+            <summary><span class="visitor-faq-question-mark" aria-hidden="true">?</span><span class="visitor-faq-question" data-visitor-copy="faqQ3">O que posso encontrar na plataforma?</span><span class="visitor-faq-toggle" aria-hidden="true"></span></summary>
+            <div class="visitor-faq-answer"><p data-visitor-copy="faqA3">Perguntas e materiais de estudo, comunidades, vídeos curtos, jogos educativos e oportunidades de emprego e estágio.</p></div>
+          </details>
+          <details class="visitor-faq-item" data-faq-category="opportunities">
+            <summary><span class="visitor-faq-question-mark" aria-hidden="true">?</span><span class="visitor-faq-question" data-visitor-copy="faqQ6">Posso encontrar emprego ou estágio na Impactaao?</span><span class="visitor-faq-toggle" aria-hidden="true"></span></summary>
+            <div class="visitor-faq-answer"><p data-visitor-copy="faqA6">Sim. A área de Vagas e estágios reúne oportunidades publicadas. Cada anúncio explica como candidatar-te; se for de outra entidade, usa o site ou email indicado.</p></div>
+          </details>
+          <details class="visitor-faq-item" data-faq-category="features">
+            <summary><span class="visitor-faq-question-mark" aria-hidden="true">?</span><span class="visitor-faq-question" data-visitor-copy="faqQ7">O que são os vídeos curtos?</span><span class="visitor-faq-toggle" aria-hidden="true"></span></summary>
+            <div class="visitor-faq-answer"><p data-visitor-copy="faqA7">São vídeos rápidos para partilhar explicações, ideias e descobertas com a comunidade.</p></div>
+          </details>
+          <details class="visitor-faq-item" data-faq-category="features">
+            <summary><span class="visitor-faq-question-mark" aria-hidden="true">?</span><span class="visitor-faq-question" data-visitor-copy="faqQ8">Como funcionam os jogos educativos?</span><span class="visitor-faq-toggle" aria-hidden="true"></span></summary>
+            <div class="visitor-faq-answer"><p data-visitor-copy="faqA8">São desafios para aprender enquanto jogas. A classificação geral é visível para todos e inclui quem conclui desafios e autoriza a participação.</p></div>
+          </details>
+          <details class="visitor-faq-item" data-faq-category="opportunities">
+            <summary><span class="visitor-faq-question-mark" aria-hidden="true">?</span><span class="visitor-faq-question" data-visitor-copy="faqQ4">Como me candidato a uma vaga?</span><span class="visitor-faq-toggle" aria-hidden="true"></span></summary>
+            <div class="visitor-faq-answer"><p data-visitor-copy="faqA4">Nas vagas de outras entidades, segue o site ou email indicado no anúncio. Só as vagas da própria Impactaao permitem candidatura dentro da plataforma.</p></div>
+          </details>
+          <details class="visitor-faq-item" data-faq-category="account">
+            <summary><span class="visitor-faq-question-mark" aria-hidden="true">?</span><span class="visitor-faq-question" data-visitor-copy="faqQ5">Como são tratados os meus dados?</span><span class="visitor-faq-toggle" aria-hidden="true"></span></summary>
+            <div class="visitor-faq-answer">
+              <p><span data-visitor-copy="faqA5">A política de privacidade explica como os dados são tratados e as opções disponíveis para a tua conta.</span> <a href="info.html?section=privacy" data-visitor-copy="faqPrivacyLink">Ler política de privacidade</a></p>
+            </div>
+          </details>
+        </div>
+        <button class="visitor-faq-show-all" type="button" data-visitor-copy="faqShowAll" hidden>Ver todas as perguntas</button>
       </div>
     </section>
 
@@ -95,20 +216,37 @@
       <div>
         <p class="visitor-section-kicker" data-visitor-copy="joinKicker">O teu lugar é aqui</p>
         <h2 data-visitor-copy="joinTitle">Cada ideia pode abrir um novo caminho.</h2>
-        <p data-visitor-copy="joinBody">Cria a tua conta e começa a aprender com pessoas de Angola e de outros lugares.</p>
+        <p data-visitor-copy="joinBody">Cria a tua conta e começa a aprender com outras pessoas.</p>
       </div>
       <a class="visitor-create visitor-create--light" href="signup.html"><span data-visitor-copy="createAccount">Criar conta</span><span aria-hidden="true">→</span></a>
     </section>
   </main>
 
   <footer class="visitor-footer">
-    <a class="visitor-footer-brand" href="index.html"><img src="../public/icons/impacta-mark.svg" alt="" /><span>Impacta</span></a>
-    <p data-visitor-copy="footerLine">Aprender em conjunto. Avançar em comunidade.</p>
-    <span class="visitor-copyright">© <span id="visitor-year"></span> Impacta</span>
+    <a class="visitor-footer-brand" href="index.html" aria-label="Impactaao"><img src="../public/icons/impactaao-logo.png?v=1.0.2" alt="Impactaao" /></a>
+    <p data-visitor-copy="footerLine">Aproximar pessoas, conhecimento e oportunidades.</p>
+    <nav class="visitor-footer-links" aria-label="Informações e apoio">
+      <a href="info.html?section=privacy">Privacidade</a>
+      <a href="info.html?section=terms">Termos</a>
+      <a href="info.html?section=cookies">Cookies</a>
+      <a href="info.html?section=help">Ajuda</a>
+    </nav>
+    <span class="visitor-copyright">© <span id="visitor-year"></span> Impactaao</span>
   </footer>
 
-  <script src="../assets/js/i18n.js?v=2.2.0"></script>
-  <script src="../assets/js/i18n-overrides.js?v=2.5.3"></script>
-  <script src="../assets/js/visitor-page.js?v=2.4.0"></script>
+  <script src="../assets/js/i18n.js?v=2.2.5"></script>
+  <script src="../assets/js/i18n-overrides.js?v=2.5.26"></script>
+  <script src="../assets/js/api-client.js?v=3.1.29"></script>
+  <div class="platform-announcements-dock" aria-label="Avisos da plataforma" hidden>
+    <button class="platform-announcements-trigger platform-announcements-dock__button" type="button"
+      data-platform-announcements-trigger aria-label="Sem avisos publicados" aria-expanded="false"
+      title="Sem avisos publicados" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5l-2 2H6z"/><path d="M8 10h8M8 13h5M9 19h6"/><path d="M4 15v2a2 2 0 0 0 2 2h1"/></svg>
+      <span data-announcements-trigger-label>Sem avisos publicados</span>
+      <span class="platform-announcements-count" data-platform-announcements-count hidden></span>
+    </button>
+  </div>
+  <script src="../assets/js/platform-announcements.js?v=1.0.7"></script>
+  <script src="../assets/js/visitor-page.js?v=2.4.10"></script>
 </body>
 </html>

@@ -1,0 +1,131 @@
+.impacta-sidebar-fill {
+  box-sizing: border-box !important;
+  min-height: calc(100vh - 64px) !important;
+  min-height: calc(100dvh - 64px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  padding-bottom: 112px !important;
+}
+.impacta-sidebar-profile {
+  position: absolute !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  margin: 0 !important;
+  z-index: 3 !important;
+}
+.sidebar-settings-inline {
+  position: absolute !important;
+  z-index: 5 !important;
+  top: 50%;
+  left: 62px;
+  display: inline-grid !important;
+  flex: 0 0 30px;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  transform: translateY(-50%);
+  border: 1px solid #e4dfff;
+  border-radius: 10px;
+  background: #f6f3ff;
+  color: #5b49df;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sidebar-settings-inline:hover { background: #ece8ff; }
+.sidebar-profile-name-block { box-sizing: border-box; padding-left: 37px !important; }
+.sidebar-logout-inline { display: none !important; }
+.sidebar-language-quick { display: none; }
+.impacta-sidebar-close,
+.impacta-sidebar-open-button { display: none; }
+.impacta-sidebar-closed { display: none !important; }
+@media (min-width: 900px) {
+  .impacta-sidebar-profile { bottom: 34px !important; }
+  .impacta-sidebar-profile .sidebar-profile-name-block {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .impacta-sidebar-profile .sidebar-settings-inline { display: none !important; }
+  .impacta-sidebar-profile .desktop-user-more-btn,
+  .impacta-sidebar-profile .impacta-account-actions-trigger { display: grid !important; }
+  .impacta-sidebar-profile .impacta-account-actions-menu { display: block; }
+  .impacta-sidebar-profile .impacta-account-actions-menu[hidden] { display: none !important; }
+  .impacta-sidebar-profile .user-context-menu { display: block; }
+  .sidebar-publish-desktop { display: none !important; }
+  .sidebar-language-quick {
+    display: none !important;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 66px;
+    margin: 8px 0 14px;
+    padding: 10px 17px;
+    border: 1px solid #e4dfff;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #f5f2ff, #fff);
+    color: #5142d4;
+    text-align: left;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .sidebar-language-quick:hover { transform: translateY(-1px); background: #efebff; }
+  .sidebar-language-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: #e9e5ff; font-size: 23px; }
+  .sidebar-language-copy { display: grid; gap: 2px; flex: 1; }
+  .sidebar-language-copy strong { font-size: .98rem; }
+  .sidebar-language-copy small { color: #85819f; font-size: .78rem; }
+  .sidebar-language-arrow { font-size: 1.25rem; }
+  .impacta-sidebar-close {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 48px;
+    margin: 0;
+  }
+  .impacta-sidebar-close__icon { font-size: 24px; font-weight: 600; line-height: 1; }
+  .desktop-nav-card:has(.impacta-account-actions-menu:not([hidden])) .impacta-sidebar-close,
+  .desktop-nav-card:has(.user-context-menu.open) .impacta-sidebar-close {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .impacta-sidebar-open-button:not([hidden]) {
+    position: fixed;
+    z-index: 12000;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 18px;
+    border: 1px solid #dfe5ef;
+    border-radius: 18px;
+    background: #f8fafc;
+    box-shadow: 0 8px 22px rgba(54, 41, 151, .14);
+    color: #4c5b72;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .impacta-sidebar-open-button:not([hidden]):hover { background: #f1efff; border-color: #d6d0ff; color: #5443d5; transform: translateY(-1px); }
+}
+@media (max-width: 899px) {
+  .impacta-sidebar-profile .desktop-user-more-btn,
+  .impacta-sidebar-profile .impacta-account-actions-trigger { display: none !important; }
+}
+@media (min-width: 900px) and (max-width: 1023px) {
+  .impacta-sidebar-close,
+  .impacta-sidebar-open-button { display: none !important; }
+}
+@media (max-height: 620px) {
+  .impacta-sidebar-fill { min-height: calc(100vh - 24px) !important; min-height: calc(100dvh - 24px) !important; padding-bottom: 100px !important; }
+}

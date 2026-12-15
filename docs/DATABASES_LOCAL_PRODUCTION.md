@@ -12,15 +12,17 @@ As duas bases usam as mesmas migrations versionadas. A base local é para desenv
 
 ## Variáveis locais e produção
 
-Use `backend/.env.example` como modelo local e `backend/.env.production.example` no gestor de segredos do alojamento. As duas configurações têm nomes de base, hosts e passwords separados. Nunca grave `.env` com valores reais no Git. Em produção, `MIGRATION_DB_SSL=true` é obrigatório para migrations.
+Use `backend/.env.example` como modelo local e `backend/.env.production.example` no gestor de segredos do alojamento. As duas configurações têm nomes de base, hosts e passwords separados. Nunca grave `.env` com valores reais no Git. Em produção, as ligações a uma base remota exigem TLS verificado; uma base no mesmo servidor pode usar `DB_HOST=127.0.0.1` e desligar TLS porque o tráfego fica no loopback.
 
 O ciclo recomendado é: migration local → validação local → revisão da alteração → backup da produção → mesma migration na produção. O runner recusa alterações a migrations já aplicadas e guarda o checksum de cada ficheiro.
 
 ## Administrador principal
 
-Depois de instalar o esquema e executar `grant-runtime.sql`, execute `npm run bootstrap:admin` dentro da pasta `backend`. O comando cria ou confirma a conta de Abel Dengue, associa o papel `admin`, activa o selo verificado e publica cinco mensagens iniciais. Na primeira criação, a palavra-passe é pedida no terminal sem aparecer no ecrã; o hash Argon2id é a única forma guardada na base de dados. Se a conta já existir, o comando mantém a palavra-passe actual.
+Antes de abrir o registo, defina `IMPACTA_ADMIN_EMAIL` para o email confirmado do proprietário. O nome reservado `abel.dengue` só pode ser registado com esse email. Depois de a pessoa confirmar o email e escolher a sua palavra-passe pelo link, execute `npm run bootstrap:admin` dentro da pasta `backend`; o comando confere o nome e o email antes de associar o papel `admin` e publicar cinco mensagens iniciais. O comando não cria palavras-passe nem altera a palavra-passe existente.
 
-Para produção, defina `NODE_ENV=production`, as credenciais de migração no gestor de segredos e `IMPACTA_BOOTSTRAP_CONFIRM=IMPACTA_PRODUCTION` antes de executar o comando. A operação não grava a palavra-passe em SQL, `.env.example` ou Git. Escolha uma palavra-passe nova: a que foi partilhada nesta conversa deve ser considerada exposta.
+Depois do bootstrap, o administrador usa a sessão e a palavra-passe normais da própria conta. O acesso é autorizado pelo papel `admin` activo na base de dados; não se pede uma segunda palavra-passe ou outro login. Em produção, a API exige MFA em todas as rotas administrativas. Não partilhe a conta administrativa.
+
+Para produção, defina `NODE_ENV=production`, o email administrativo confirmado, as credenciais de migração no gestor de segredos e `IMPACTA_BOOTSTRAP_CONFIRM=IMPACTA_PRODUCTION` antes de executar o comando. O email configurado é verificado ao registar a conta reservada e ao atribuir inicialmente o papel; o acesso diário depende do papel activo e do MFA. Nunca grave credenciais reais no Git.
 
 ## Se uma execução anterior falhou
 

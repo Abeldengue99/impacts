@@ -5,7 +5,7 @@
   "main": "app/server.js",
   "scripts": {
     "start": "node app/server.js",
-    "dev": "nodemon app/server.js",
+    "dev": "nodemon --watch app --watch config --ext js,mjs,cjs,json --delay 700ms app/server.js",
     "migrate": "node database/migrate.js",
     "bootstrap:admin": "node database/bootstrap-admin.js",
     "pgadmin:export": "node database/generate-pgadmin-schema.js"
@@ -26,6 +26,7 @@
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^10.5.0",
     "pg": "^8.11.5"
   },
   "devDependencies": {

@@ -1,266 +1,42 @@
 /* ============================================================
-   IMPACTA — Dados Académicos & Mock Data (Angola & Internacional)
+   IMPACTA — Estado de dados carregados a partir da API
    ============================================================ */
 
 const IMPACTA_DATA = {
-
-  currentUser: {
-    id: 'u0',
-    name: 'Lukau Manuel',
-    handle: '@lukau_m',
-    avatar: null,
-    initials: 'LM',
-    university: 'UAN - Universidade Agostinho Neto',
-    faculty: 'Faculdade de Engenharia & Ciências da Computação',
-    verified: true,
-    bio: '🇦🇴 Luanda | Engenharia Informática @ UAN | Criando impacto através da tecnologia e educação aberta | 💡 Focado em Algoritmos & IA',
-    followers: 8400,
-    following: 215,
-    posts: 42,
-    status: 'available', // available | studying | exams | teaching
-    role: 'student', // student | professor
-    title: 'Eng.',
-    teachingCourses: 'Algoritmos & Complexidade, Inteligência Artificial',
-    department: 'Departamento de Engenharia Informática',
-    officeHours: 'Terças e Quintas das 10h às 12h',
-    customSchool: '',
-    schoolProvince: 'Luanda',
-    academicYear: '3º Ano (Licenciatura)',
-    studentId: 'UAN-2023-8841',
-    preferredLang: 'pt-AO',
-    studyPrivacy: 'public',
-    socialLinks: {
-      linkedin: 'linkedin.com/in/lukau-manuel',
-      github: 'github.com/lukau-dev',
-      instagram: '@lukau.tech',
-      whatsapp: '+244 923 112 334'
-    }
-  },
-
-  users: [
-    { 
-      id: 'u1', 
-      name: 'Dr. Arnaldo Calado',  
-      handle: '@prof_arnaldo',    
-      initials: 'AC', 
-      uni: 'ISPTEC - Instituto Superior Politécnico de Tecnologias', 
-      verified: true,  
-      followers: '19.4K', 
-      mutual: 184, 
-      followed: false, 
-      role: 'professor',
-      status: 'teaching'
-    },
-    { 
-      id: 'u2', 
-      name: 'Kianda Sebastião',   
-      handle: '@kianda_s',    
-      initials: 'KS', 
-      uni: 'UCAN - Universidade Católica de Angola',    
-      verified: true, 
-      followers: '14.2K',  
-      mutual: 92, 
-      followed: true,  
-      role: 'student',
-      status: 'studying'
-    },
-    { 
-      id: 'u3', 
-      name: 'Manuel Domingos', 
-      handle: '@m_domingos',    
-      initials: 'MD', 
-      uni: 'ISUTIC - Instituto Sup. de Tecnologias de Informação',       
-      verified: false, 
-      followers: '7.8K',  
-      mutual: 67,  
-      followed: false,  
-      role: 'student',
-      status: 'available'
-    },
-    { 
-      id: 'u4', 
-      name: 'Engª. Esperança Ndala',  
-      handle: '@esperanca_eng',     
-      initials: 'EN', 
-      uni: 'Universidade Agostinho Neto (UAN)',
-      verified: true, 
-      followers: '11.5K',  
-      mutual: 110, 
-      followed: false, 
-      role: 'professor',
-      status: 'exams'
-    },
-    { 
-      id: 'u5', 
-      name: 'Afonso Kiala',    
-      handle: '@kiala_code',      
-      initials: 'AK', 
-      uni: 'Criador de Conteúdo EdTech Angola',         
-      verified: true,  
-      followers: '28.3K',  
-      mutual: 245,  
-      followed: true, 
-      role: 'creator',
-      status: 'available'
-    },
-    { 
-      id: 'u6', 
-      name: 'Dra. Luísa Bimbe',   
-      handle: '@luisa_med',      
-      initials: 'LB', 
-      uni: 'Faculdade de Medicina - UAN',        
-      verified: true, 
-      followers: '16.9K',  
-      mutual: 85,  
-      followed: false,  
-      role: 'professor',
-      status: 'teaching'
-    },
-    { 
-      id: 'u7', 
-      name: 'Nzinga Bengue', 
-      handle: '@nzinga_estudos',   
-      initials: 'NB', 
-      uni: 'Universidade Mandume ya Ndemufayo (Lubango)',   
-      verified: false, 
-      followers: '5.2K',  
-      mutual: 34,  
-      followed: false, 
-      role: 'student',
-      status: 'studying'
-    }
-  ],
-
+  currentUser: null,
+  users: [],
   posts: [],
-
-  reels: [
-    {
-      id: 'r1',
-      userId: 'u5',
-      userName: 'Afonso Kiala',
-      handle: '@kiala_code',
-      userInitials: 'AK',
-      verified: true,
-      category: '💡 Dicas Rápidas',
-      caption: 'Como passar a Cálculo sem perder noites em claro 🇦🇴 Método dos 3 blocos!',
-      hashtags: ['#Calculo', '#UAN', '#DicasDeEstudo', '#Angola'],
-      sound: 'Som Original - Afonso Kiala',
-      likes: '18.4K',
-      comments: '1.2K',
-      bookmarks: '5.6K',
-      shares: '2.8K',
-      bgColor: '#1A1040',
-      liked: false,
-      following: true,
-    },
-    {
-      id: 'r2',
-      userId: 'u1',
-      userName: 'Dr. Arnaldo Calado',
-      handle: '@prof_arnaldo',
-      userInitials: 'AC',
-      verified: true,
-      category: '💻 Programação',
-      caption: 'A diferença prática entre SQL e NoSQL em 60 segundos com exemplos claros.',
-      hashtags: ['#BancoDeDados', '#ISPTEC', '#Tecnologia'],
-      sound: 'Áudio Aula - Prof. Arnaldo',
-      likes: '12.9K',
-      comments: '640',
-      bookmarks: '4.1K',
-      shares: '1.5K',
-      bgColor: '#0D2A1A',
-      liked: false,
-      following: false,
-    },
-    {
-      id: 'r3',
-      userId: 'u6',
-      userName: 'Dra. Luísa Bimbe',
-      handle: '@luisa_med',
-      userInitials: 'LB',
-      verified: true,
-      category: '🩺 Medicina',
-      caption: 'Anatomia Humana: macete mnemónico para decorar os ossos do carpo num minuto! 🧠',
-      hashtags: ['#MedicinaUAN', '#Anatomia', '#SaudeAngola'],
-      sound: 'Ritmo Académico - Luísa',
-      likes: '24.1K',
-      comments: '1.8K',
-      bookmarks: '9.3K',
-      shares: '4.2K',
-      bgColor: '#1A0D2A',
-      liked: true,
-      following: false,
-    }
-  ],
-
-  communities: {
-    mine: [
-      { id: 'c1', name: 'UAN - Universidade Agostinho Neto', emoji: '🏛️', members: '142K', joined: true },
-      { id: 'c2', name: 'Engenharia & TI Angola', emoji: '💻', members: '88K', joined: true },
-      { id: 'c3', name: 'Preparação para Exames Nacionais', emoji: '📚', members: '65K', joined: true },
-    ],
-    popular: [
-      { id: 'c4', name: 'UCAN - Univ. Católica de Angola', emoji: '🎓', members: '94K', joined: false },
-      { id: 'c5', name: 'ISPTEC Politécnico', emoji: '⚙️', members: '76K', joined: false },
-      { id: 'c6', name: 'ISUTIC Tecnologias & Redes', emoji: '📡', members: '58K', joined: false },
-      { id: 'c7', name: 'Faculdade de Medicina - Luanda', emoji: '🩺', members: '62K', joined: false },
-      { id: 'c8', name: 'Direito & Jurisprudência AO', emoji: '⚖️', members: '49K', joined: false },
-      { id: 'c9', name: 'UMN - Mandume ya Ndemufayo (Sul)', emoji: '🌄', members: '41K', joined: false },
-    ],
-  },
-
-  inbox: {
-    messages: [
-      { id: 'm1', name: 'Kianda Sebastião', initials: 'KS', verified: true, preview: 'Excelente! Enviei-te o material de Economia em PDF.', time: '09:32', unread: 2, type: 'message' },
-      { id: 'm2', name: 'Grupo UAN - Algoritmos II', initials: '💻', verified: false, preview: 'Mateus: O prazo do projeto foi alargado para quinta-feira!', time: '08:45', unread: 5, type: 'group' },
-      { id: 'm3', name: 'Prof. Arnaldo Calado', initials: 'AC', verified: true, preview: 'Parabéns pela resolução do exercício anterior.', time: 'Ontem', unread: 0, type: 'message' },
-      { id: 'm4', name: 'Canal ISPTEC Avisos', initials: '📢', verified: false, preview: 'Calendário das avaliações do 2º semestre disponível.', time: 'Ontem', unread: 1, type: 'channel' },
-      { id: 'm5', name: 'Manuel Domingos', initials: 'MD', verified: false, preview: 'Consegues partilhar o material de estudo de redes?', time: '28 Out', unread: 0, type: 'message' },
-    ],
-    notifications: [
-      { id: 'n1', icon: '❤️', text: '<strong>Kianda Sebastião</strong> gostou da tua dúvida sobre Algoritmos.', time: 'Há 5 min', unread: true },
-      { id: 'n2', icon: '💬', text: '<strong>Afonso Kiala</strong> comentou: "Excelente raciocínio, continua assim! 🇦🇴"', time: 'Há 25 min', unread: true },
-      { id: 'n3', icon: '👤', text: '<strong>Dr. Arnaldo Calado</strong> começou a seguir o teu perfil académico.', time: 'Há 1h', unread: true },
-      { id: 'n4', icon: '📌', text: 'A tua publicação foi fixada na comunidade <strong>UAN Estudantes</strong>.', time: 'Há 4h', unread: false },
-    ],
-    mentions: [
-      { id: 'mn1', icon: '💬', text: '<strong>Manuel Domingos</strong> mencionou-te: "Pergunta ao <strong>@lukau_m</strong> sobre a aula prática de ontem!"', time: 'Há 2h', unread: true },
-    ],
-  },
-
-  discover: {
-    trending: [
-      { label: 'Exames UAN', emoji: '🏛️' },
-      { label: 'Cálculo I & II', emoji: '📐' },
-      { label: 'Materiais de estudo em PDF', emoji: '📄' },
-      { label: 'Programação', emoji: '💻' },
-      { label: 'Gestão & Negócios', emoji: '📊' },
-    ],
-    popularVideos: [
-      { id: 'v1', title: 'Como organizar os estudos para as provas da UAN e ISPTEC', author: 'Afonso Kiala', views: '24.5K visualizações', duration: '1:45', thumb: null },
-      { id: 'v2', title: 'Regra de L\'Hôpital sem complicações com exercícios resolvidos', author: 'Dr. Arnaldo Calado', views: '19.2K visualizações', duration: '2:30', thumb: null },
-      { id: 'v3', title: 'Top 5 dicas de redação para exames nacionais em Angola', author: 'Kianda Sebastião', views: '15.8K visualizações', duration: '3:10', thumb: null },
-    ],
-  },
-
-  searchResults: [
-    { type: 'video', title: 'Dicas de Exames de Admissão - Matemática UAN', author: 'Afonso Kiala', meta: '32K visualizações', saved: false },
-    { type: 'user', title: 'Kianda Sebastião', author: '@kianda_s', meta: 'UCAN - Economia & Finanças', followed: true },
-    { type: 'community', title: 'Matemática e Física Angola', meta: '45K Estudantes', joined: false },
-    { type: 'video', title: 'Resoluções de Integrais por Partes (Passo a Passo)', author: 'Prof. Arnaldo', meta: '58K visualizações', saved: true },
-    { type: 'community', title: 'ISPTEC Engenharia', meta: '36K Membros', joined: true },
-  ],
-
+  reels: [],
+  reelsHasMore: false,
+  communities: { mine: [], popular: [] },
+  inbox: { messages: [], notifications: [], mentions: [], unreadCounts: null },
+  discover: { trending: [], popularVideos: [], topEngagedPosts: [] },
+  searchResults: [],
+  comments: {}
 };
 
-// ── Utility: format count ──
+// Disponibiliza o mesmo objecto actualizado aos módulos que usam o espaço global window.
+window.IMPACTA_DATA = IMPACTA_DATA;
+
 function formatCount(n) {
   if (n >= 1000000) return (n / 1000000).toFixed(1).replace('.0', '') + 'M';
   if (n >= 1000) return (n / 1000).toFixed(1).replace('.0', '') + 'K';
   return String(n);
 }
 
-// ── SVG Icons ──
+// ── Ícones SVG ──
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
+function renderEmptyState(title, description) {
+  return `<div class="empty-state" role="status" style="padding:32px 20px;text-align:center;color:var(--color-text-secondary);">
+    <h3 style="margin:0 0 8px;color:var(--color-text-primary);">${escapeHTML(title)}</h3>
+    <p style="margin:0;line-height:1.6;">${escapeHTML(description)}</p>
+  </div>`;
+}
 const ICONS = {
   home: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
   homeFill: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`,
@@ -279,7 +55,7 @@ const ICONS = {
   share: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
   bookmark: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
   bookmarkFill: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>`,
-  verified: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`,
+  verified: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M12 1.1 14.5 3l3.1-.2 1.2 2.9 2.9 1.2-.2 3.1 1.9 2.5-1.9 2.5.2 3.1-2.9 1.2-1.2 2.9-3.1-.2-2.5 1.9-2.5-1.9-3.1.2-1.2-2.9-2.9-1.2.2-3.1L.6 12.5l1.9-2.5-.2-3.1 2.9-1.2 1.2-2.9 3.1.2L12 1.1Z"/><path d="m7.7 12.3 2.8 2.8 5.9-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   more: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>`,
   image: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
   video: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,

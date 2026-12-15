@@ -1,5 +1,5 @@
 -- IMPACTA: esquema inicial versionado.
--- PostgreSQL 14+.
+-- Requer PostgreSQL 14 ou superior.
 
 CREATE SCHEMA impacta AUTHORIZATION CURRENT_USER;
 REVOKE ALL ON SCHEMA impacta FROM PUBLIC;
@@ -166,7 +166,7 @@ CREATE TABLE auth_tokens (
 CREATE INDEX auth_tokens_user_purpose_idx ON auth_tokens(user_id, purpose, expires_at);
 CREATE INDEX auth_tokens_expiry_idx ON auth_tokens(expires_at);
 
--- Sessões por dispositivo. O refresh token é armazenado como hash.
+-- Sessões por dispositivo. O token de renovação é guardado como hash.
 CREATE TABLE user_sessions (
     id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id             UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -185,7 +185,7 @@ CREATE TABLE user_sessions (
 CREATE INDEX user_sessions_user_active_idx ON user_sessions(user_id, expires_at) WHERE revoked_at IS NULL;
 CREATE INDEX user_sessions_expiry_idx ON user_sessions(expires_at);
 
--- Ficheiros ficam em armazenamento privado. A BD guarda a chave, nunca URL pública.
+-- Os ficheiros ficam em armazenamento privado. A base de dados guarda a chave, nunca um endereço público.
 CREATE TABLE media_assets (
     id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     uploaded_by         UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
@@ -629,7 +629,7 @@ CREATE TRIGGER messages_lifecycle_timestamps
 BEFORE UPDATE OF body, deleted_at ON messages
 FOR EACH ROW EXECUTE FUNCTION maintain_message_timestamps();
 
--- Notificações contêm dados, não HTML para renderização directa.
+-- As notificações guardam dados, não código HTML para apresentação directa.
 CREATE TABLE notifications (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id         UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -649,7 +649,7 @@ CREATE INDEX notifications_user_feed_idx ON notifications(user_id, created_at DE
 CREATE INDEX notifications_user_unread_idx ON notifications(user_id, created_at DESC)
     WHERE read_at IS NULL;
 
--- Denúncias usam FKs tipadas em vez de um ID polimórfico sem integridade.
+-- As denúncias usam chaves estrangeiras tipadas em vez de um identificador genérico sem integridade.
 CREATE TABLE reports (
     id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     reporter_id         UUID REFERENCES users(id) ON DELETE SET NULL,
@@ -691,7 +691,7 @@ CREATE UNIQUE INDEX reports_pending_user_once_idx
 CREATE UNIQUE INDEX reports_pending_community_once_idx
     ON reports(reporter_id, community_id) WHERE community_id IS NOT NULL AND status IN ('pending','in_review');
 
--- Auditoria de moderação e administração. Deve ser append-only para a aplicação.
+-- Registo de auditoria da moderação e administração. A aplicação só pode acrescentar registos.
 CREATE TABLE administrative_audit_log (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     actor_user_id   UUID REFERENCES users(id) ON DELETE SET NULL,
@@ -710,7 +710,7 @@ CREATE TABLE administrative_audit_log (
 CREATE INDEX admin_audit_actor_idx ON administrative_audit_log(actor_user_id, created_at DESC);
 CREATE INDEX admin_audit_target_idx ON administrative_audit_log(target_type, target_id, created_at DESC);
 
--- Sondagens associadas a publicações do tipo poll.
+-- Sondagens associadas a publicações do tipo sondagem.
 CREATE TABLE polls (
     post_id             UUID PRIMARY KEY REFERENCES posts(id) ON DELETE CASCADE,
     question            VARCHAR(500) NOT NULL CHECK (length(btrim(question)) BETWEEN 1 AND 500),
@@ -815,7 +815,7 @@ BEFORE UPDATE OF status, post_type ON impacta.posts
 FOR EACH ROW EXECUTE FUNCTION validate_published_poll();
 
 -- Contexto do utilizador autenticado, definido apenas dentro de uma transacção.
--- O papel de runtime não é proprietário das tabelas e fica sujeito a RLS.
+-- O papel usado pela API não é proprietário das tabelas e fica sujeito às políticas RLS.
 CREATE FUNCTION current_request_user_id()
 RETURNS UUID
 LANGUAGE sql

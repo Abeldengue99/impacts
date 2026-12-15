@@ -1,6 +1,6 @@
 -- Executar no Query Tool do pgAdmin, ligado a `postgres`, como superutilizador.
--- Este ficheiro cria os papeis sem password para nao gravar segredos no SQL/historico.
--- Depois, definir uma password individual em Login/Group Roles > Properties > Definition.
+-- Este ficheiro cria os papéis sem palavra-passe para não gravar segredos no SQL ou no histórico.
+-- Depois, define uma palavra-passe individual em Login/Group Roles > Properties > Definition.
 DO $provision_roles$
 DECLARE
     role_name TEXT;

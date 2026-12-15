@@ -16,7 +16,7 @@ window.CommunitiesModule = {
   },
 
   afterRender(container) {
-    // Join toggle
+    // Alternar a adesão à comunidade.
     container.querySelectorAll('[data-action="join-community"]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -24,7 +24,7 @@ window.CommunitiesModule = {
       });
     });
 
-    // Grid cards join
+    // Botões de adesão nos cartões da grelha.
     container.querySelectorAll('[data-action="join-grid"]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -82,7 +82,7 @@ window.CommunitiesModule = {
         <a class="section-header__link" href="#" onclick="return false">${t('ui.seeAll')} ›</a>
       </div>
       <div style="padding: 0 var(--space-4) var(--space-4);">
-        <!-- Top 3 as horizontal cards -->
+        <!-- Apresenta as três primeiras comunidades em cartões horizontais. -->
         <div style="display: flex; gap: var(--space-3); margin-bottom: var(--space-3); overflow-x: auto; padding-bottom: var(--space-2); scrollbar-width: none;">
           ${communities.slice(0, 3).map(c => `
             <div style="flex-shrink:0; min-width:120px; background:var(--color-surface-solid); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--space-3); display:flex; flex-direction:column; align-items:center; gap:var(--space-2); text-align:center; cursor:pointer; transition: all var(--transition-base);">
@@ -94,7 +94,7 @@ window.CommunitiesModule = {
           `).join('')}
         </div>
 
-        <!-- Rest as list -->
+        <!-- Apresenta as restantes comunidades numa lista. -->
         ${communities.slice(3).map(c => `
           <div class="community-card" style="border-radius:var(--radius-md); border:1px solid var(--color-border); margin-bottom:var(--space-2);">
             <div class="community-icon">${c.emoji}</div>

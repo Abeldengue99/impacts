@@ -1,7 +1,7 @@
 'use strict';
 
-// Produz schema.sql com as mesmas migrations, permissões e dados institucionais
-// usados pelo runner. Não contém contas, passwords nem tokens.
+// Produz schema.sql com as mesmas migrações, permissões e dados institucionais
+// usados pelo executor. Não contém contas, palavras-passe nem tokens.
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');

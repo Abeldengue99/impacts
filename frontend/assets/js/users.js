@@ -75,7 +75,7 @@ window.UsersModule = {
             ${user.name}
             ${user.verified ? ICONS.verified : ''}
           </div>
-          <div class="user-card__uni">${user.uni}</div>
+          <div class="user-card__uni">${escapeHTML(user.uni || '')}</div>
           <div class="user-card__stats">${user.followers} ${t('ui.followers')} · ${user.mutual} ${t('ui.mutual')}</div>
         </div>
         <button class="btn btn--sm ${user.followed ? 'btn--joined' : 'btn--primary'} ${user.followed ? 'following' : ''}"

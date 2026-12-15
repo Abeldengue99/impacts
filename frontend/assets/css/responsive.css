@@ -1,15 +1,15 @@
 /* ============================================================
-   IMPACTA — Responsive Breakpoints & Desktop 3-Column Layout
+   IMPACTA — Pontos de adaptação e estrutura de três colunas
    Filosofia: Mobile-First para telefone / 3 Colunas Apple Glassmorphism no Desktop
    ============================================================ */
 
-/* ── BASE (Mobile: até 767px) ── */
+/* ── Telemóvel: até 767 px ── */
 .desktop-left-col,
 .desktop-right-col {
   display: none !important;
 }
 
-/* ── TABLET (768px a 1023px) ── */
+/* ── Tablet: de 768 px a 1023 px ── */
 @media (min-width: 768px) and (max-width: 1023px) {
   :root {
     --content-max-width: 640px;
@@ -26,7 +26,7 @@
   }
 }
 
-/* ── DESKTOP & LAPTOP (1024px ou superior) ── */
+/* ── Computador: 1024 px ou mais ── */
 @media (min-width: 1024px) {
   :root {
     --content-max-width: 680px;
@@ -44,19 +44,20 @@
     display: none !important;
   }
 
-  /* Ocultar barra superior simples do telemóvel quando no desktop */
+  /* Ocultar no computador a barra superior compacta do telemóvel. */
   .topbar {
     display: none !important;
   }
 
-  /* Container Geral em Grid de 3 Colunas */
+  /* Contentor principal organizado em três colunas. */
   .desktop-layout-wrapper {
     display: grid !important;
-    grid-template-columns: 280px minmax(560px, 680px) 340px;
-    gap: 32px;
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 24px 20px;
+    grid-template-columns: minmax(240px, 280px) minmax(0, 1fr) minmax(280px, 340px);
+    gap: clamp(18px, 2vw, 28px);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px clamp(16px, 2vw, 28px);
     align-items: start;
     min-height: 100dvh;
   }
@@ -192,7 +193,7 @@
   }
 
   /* ══════════════════════════════════════════
-     COLUNA CENTRAL (Feed & Conteúdo)
+     COLUNA CENTRAL (Feed e conteúdo)
      ══════════════════════════════════════════ */
   .app-shell {
     max-width: 100% !important;
@@ -228,7 +229,7 @@
   }
 
   /* ══════════════════════════════════════════
-     COLUNA DIREITA (Descoberta & Comunidades)
+     COLUNA DIREITA (Descoberta e comunidades)
      ══════════════════════════════════════════ */
   .desktop-right-col {
     display: flex !important;

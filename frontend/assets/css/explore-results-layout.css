@@ -1,0 +1,442 @@
+/* Remove a altura fixa antiga dos resultados e o rótulo introdutório da descoberta. */
+html body .impacta-search-results-layout {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: visible !important;
+  scrollbar-gutter: auto !important;
+}
+
+html body .impacta-search-carousel-eyebrow {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  html body .impacta-search-discovery-carousel {
+    margin-bottom: 14px !important;
+  }
+}
+
+.impacta-search-results-panel {
+  box-sizing: border-box;
+  padding-top: clamp(18px, 2.8vw, 30px) !important;
+  overflow: visible !important;
+}
+
+#page-search .search-results-header {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px clamp(18px, 2.5vw, 26px) 12px;
+}
+
+#page-search .impacta-results-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 12px;
+  min-width: 0;
+}
+
+#page-search .impacta-results-heading h1 {
+  margin: 0;
+  color: #29244f;
+  font-size: clamp(20px, 2.1vw, 25px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+#page-search .impacta-results-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  box-sizing: border-box;
+  padding: 4px 11px;
+  border: 1px solid #e2dcff;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f4f1ff, #ebe7ff);
+  color: #5a49d5;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#page-search .impacta-results-count[hidden] { display: none !important; }
+
+.impacta-search-results-title {
+  position: relative !important;
+  display: block !important;
+  min-height: 1.35em;
+  margin: 0 !important;
+  padding: 0 clamp(14px, 2vw, 24px) 8px !important;
+  overflow: visible !important;
+  color: #77738f;
+  font-size: clamp(15px, 1.45vw, 18px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  text-align: left;
+  text-indent: 0 !important;
+  transform: none !important;
+}
+
+.impacta-search-results-tabs {
+  position: relative !important;
+  display: flex !important;
+  align-items: stretch;
+  gap: clamp(8px, 1.5vw, 18px);
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 clamp(14px, 2.4vw, 26px) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+.impacta-search-discovery-carousel {
+  position: relative !important;
+  order: -1;
+  box-sizing: border-box;
+  width: calc(100% - clamp(28px, 5vw, 56px)) !important;
+  max-width: 1000px;
+  margin: 0 auto clamp(20px, 3vw, 32px) !important;
+  flex-shrink: 0;
+}
+
+.impacta-search-discovery-carousel h1,
+.impacta-search-discovery-carousel h2,
+.impacta-search-discovery-carousel h3,
+.impacta-search-discovery-carousel p {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+@media (max-width: 600px) {
+  .impacta-search-results-panel { padding-top: 18px !important; }
+  .impacta-search-results-title { padding-inline: 16px !important; }
+  .impacta-search-results-tabs { gap: 6px; padding-inline: 12px !important; }
+  .impacta-search-discovery-carousel { width: calc(100% - 24px) !important; margin-bottom: 20px !important; }
+}
+
+/* Mantém a pesquisa dentro do ecrã e reserva uma linha para cada secção. */
+.impacta-search-results-layout,
+.impacta-search-results-panel {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin-inline: 0 !important;
+  overflow: visible !important;
+  scrollbar-gutter: auto !important;
+}
+
+.impacta-search-discovery-carousel {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+  width: min(calc(100% - 40px), 1000px) !important;
+  max-width: 1000px !important;
+  min-width: 0 !important;
+  margin: 0 auto clamp(20px, 3vw, 30px) !important;
+  padding: clamp(18px, 3vw, 24px) !important;
+}
+
+.impacta-search-carousel-content {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.impacta-search-carousel-content p {
+  max-width: 62ch !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+.impacta-search-carousel-controls {
+  grid-column: 1 !important;
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.impacta-search-empty-title,
+.impacta-search-empty-copy {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-align: center !important;
+}
+
+.impacta-search-empty-title { padding-inline: 20px !important; }
+
+.impacta-search-empty-copy {
+  max-width: 620px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(16px, 4vw, 32px) !important;
+  line-height: 1.55 !important;
+}
+
+@media (max-width: 600px) {
+  .impacta-search-results-layout,
+  .impacta-search-results-panel { width: 100% !important; }
+  .impacta-search-discovery-carousel { width: calc(100% - 24px) !important; }
+  .impacta-search-empty-copy { padding-inline: 16px !important; }
+}
+
+/* Alinha o cartão de descoberta com a lista de tópicos e destaca o fim da lista. */
+.impacta-search-discovery-carousel {
+  width: calc(100% - 2px) !important;
+  max-width: none !important;
+  margin-right: 1px !important;
+  margin-left: 1px !important;
+}
+
+.search-topic-directory--footer {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  margin: clamp(32px, 4vw, 48px) 0 20px;
+  padding: clamp(20px, 3vw, 30px);
+  overflow: hidden;
+  border-color: #ddd6fa;
+  background: radial-gradient(circle at 100% 0%, rgba(126, 103, 239, .2), transparent 36%), linear-gradient(145deg, #fff 0%, #f7f4ff 55%, #eeeaff 100%);
+  box-shadow: 0 18px 42px rgba(62, 47, 153, .12);
+}
+
+.search-topic-directory--footer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #4938d0 0%, #7965ef 68%, #ffbd52 100%);
+  content: "";
+}
+
+.search-topic-directory--footer .search-topic-directory__header h2 {
+  font-size: clamp(20px, 2.3vw, 26px);
+  letter-spacing: -.03em;
+}
+
+.search-topic-directory--footer .search-topic-directory__header p {
+  max-width: 58ch;
+  line-height: 1.55;
+}
+
+.search-topic-directory--footer .desktop-trend-item {
+  min-height: 66px;
+  border-color: #e2dcfa;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 7px 18px rgba(54, 42, 134, .06);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.search-topic-directory--footer .desktop-trend-item:hover {
+  transform: translateY(-2px);
+  border-color: #b9adf4;
+  box-shadow: 0 12px 24px rgba(71, 54, 177, .12);
+}
+
+/* A pesquisa por tópico reutiliza os cartões do feed e oculta separadores sem relação. */
+.impacta-topic-search .search-results-header {
+  box-sizing: border-box;
+  margin: 18px 0 14px;
+  padding: 18px 22px;
+  border: 1px solid #e5e0fa;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff 0%, #f7f4ff 100%);
+  box-shadow: 0 10px 26px rgba(62, 47, 153, .07);
+}
+
+.impacta-topic-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.impacta-topic-results-heading h1 {
+  margin: 0;
+  color: #29244f;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.impacta-topic-results-heading p {
+  margin: 6px 0 0;
+  color: #77738f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.impacta-topic-results-heading > span {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #eeeaff;
+  color: #5745d8;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.impacta-topic-search .tabs[hidden] { display: none !important; }
+.impacta-topic-results-list { display: grid; gap: 14px; min-width: 0; }
+.impacta-search-result-list { display: grid; gap: 14px; min-width: 0; padding: 14px clamp(14px, 2vw, 22px) 22px; }
+.impacta-search-result-list > * { box-sizing: border-box; width: 100%; max-width: none; margin-inline: 0; }
+.impacta-topic-results-list > * { box-sizing: border-box; width: 100%; max-width: none; margin-inline: 0; }
+.impacta-topic-search #search-results > .empty-state {
+  margin-top: 14px;
+  border: 1px solid #e7e2f8;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .92);
+}
+.impacta-topic-load-more {
+  display: block;
+  width: 100%;
+  margin: 16px 0 24px;
+  padding: 13px 18px;
+  border: 1px solid #dcd5ff;
+  border-radius: 14px;
+  background: #f6f3ff;
+  color: #5845d8;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease;
+}
+.impacta-topic-load-more:hover { background: #eeeaff; transform: translateY(-1px); }
+.impacta-topic-load-more:disabled { cursor: wait; opacity: .7; transform: none; }
+
+@media (max-width: 600px) {
+  .impacta-topic-search .search-results-header { margin-top: 12px; padding: 16px; }
+  .impacta-topic-results-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .impacta-topic-results-heading > span { align-self: flex-start; }
+  .impacta-topic-results-list { gap: 11px; }
+}
+
+.app-shell.impacta-search-page-shell > .pages-container > #page-search.active {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.app-shell.impacta-search-page-shell .impacta-search-results-layout {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  scrollbar-gutter: auto !important;
+}
+
+.app-shell:not(.impacta-search-page-shell) > .impacta-search-discovery-carousel {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .impacta-search-discovery-carousel {
+    width: calc(100% - 4px) !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    margin-top: 30px !important;
+    padding-top: 30px !important;
+  }
+  .search-topic-directory--footer {
+    margin-top: 28px;
+    padding: 19px 14px 15px;
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-topic-directory--footer .desktop-trend-item { transition: none; }
+}
+
+/* Mantém a descoberta na mesma coluna central e no mesmo deslocamento do feed. */
+@media (min-width: 1024px) {
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell {
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    scrollbar-gutter: auto !important;
+  }
+
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell > .pages-container {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell > .pages-container > #page-search.active {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell .impacta-search-results-panel,
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell .impacta-search-results-layout {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    scrollbar-gutter: auto !important;
+  }
+
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell .page-content {
+    padding-top: 0 !important;
+  }
+
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell,
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell > .pages-container,
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell > .pages-container > #page-search.active,
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell > .pages-container > #page-search.active .page-content,
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell .impacta-search-results-layout {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    scrollbar-gutter: auto !important;
+  }
+
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell > .impacta-search-discovery-carousel,
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell > .pages-container > #page-search.active .impacta-search-results-panel {
+    box-sizing: border-box !important;
+    width: calc(100% - 30px) !important;
+    max-width: none !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+  }
+
+  .desktop-layout-wrapper > .app-shell.impacta-search-page-shell > .pages-container > #page-search.active .search-topic-directory--footer {
+    width: calc(100% + 2px) !important;
+    margin-right: -1px !important;
+    margin-left: -1px !important;
+  }
+}

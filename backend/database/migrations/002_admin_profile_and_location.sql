@@ -1,5 +1,5 @@
 -- Perfil público verificado e localização para expansão internacional.
--- Aplicado depois de 001_initial.sql; não alterar migrations já aplicadas.
+-- Aplicada depois de 001_initial.sql; não alterar migrações já executadas.
 
 ALTER TABLE impacta.users
     ADD COLUMN province VARCHAR(120),

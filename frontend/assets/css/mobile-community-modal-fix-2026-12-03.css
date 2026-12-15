@@ -1,0 +1,62 @@
+/* Ajusta a janela de criação de comunidades aos ecrãs estreitos dos telemóveis. */
+@media (max-width: 760px) {
+  .mobile-profile-logout-hidden {
+    display: none !important;
+  }
+
+  .modal-overlay:has(input[placeholder^="Ex.: Estudantes de Engenharia"]) {
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  .modal-overlay:has(input[placeholder^="Ex.: Estudantes de Engenharia"]) > .bottom-sheet {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 520px !important;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 8px) !important;
+    margin: auto 0 0 !important;
+    padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 24px 24px 0 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  .modal-overlay:has(input[placeholder^="Ex.: Estudantes de Engenharia"]) select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding-right: 30px !important;
+    font-size: 12px !important;
+    text-overflow: ellipsis;
+  }
+
+  .modal-overlay:has(input[placeholder^="Ex.: Estudantes de Engenharia"]) .bottom-sheet div:has(> button:nth-of-type(2)) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 8px !important;
+    padding: 8px 0 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .modal-overlay:has(input[placeholder^="Ex.: Estudantes de Engenharia"]) .bottom-sheet div:has(> button:nth-of-type(2)) > button {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    margin: 0 !important;
+    white-space: normal;
+  }
+
+  .modal-overlay:has(input[placeholder^="Ex.: Estudantes de Engenharia"]) .bottom-sheet textarea {
+    min-height: 96px !important;
+    max-height: 24dvh;
+    resize: vertical;
+  }
+}

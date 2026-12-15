@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f2ff">
+  <title>Impactaao &mdash; indisponibilidade tempor&aacute;ria</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Segoe UI", Arial, sans-serif; color: #20243a; background: #f4f2ff; }
+    * { box-sizing: border-box; }
+    html { width: 100%; min-height: 100%; background: #f4f2ff; }
+    body { width: 100%; min-height: 100vh; min-height: 100dvh; margin: 0; display: grid; place-items: center; padding: 28px 18px; background: #f4f2ff; }
+    main { width: min(760px, 100%); padding: clamp(26px, 5vw, 50px); border: 1px solid #e6e2f7; border-radius: 30px; background: #fff; box-shadow: 0 22px 60px rgba(41,32,103,.12); text-align: center; }
+    .mark { margin: 0; color: #5578ef; font-size: clamp(4.5rem, 15vw, 7rem); font-weight: 850; letter-spacing: -.08em; line-height: .95; }
+    h1 { max-width: 720px; margin: 24px auto 0; color: #20243a; font-size: clamp(2rem, 6.5vw, 3.65rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.08; }
+    .copy { max-width: 690px; margin: 25px auto 0; color: #747887; font-size: clamp(1.05rem, 3vw, 1.45rem); line-height: 1.55; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .actions a { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid #5b49d6; border-radius: 999px; color: #fff; background: #5b49d6; font-family: inherit; font-size: 1rem; font-weight: 750; line-height: 1.2; text-decoration: none; cursor: pointer; box-shadow: 0 5px 12px #17295b2b; transition: transform .16s ease, box-shadow .16s ease; }
+    .actions a:hover { transform: translateY(-1px); box-shadow: 0 8px 18px #17295b35; }
+    .actions a:focus-visible { outline: 3px solid #b8afff; outline-offset: 3px; }
+    .actions a.secondary { color: #5145bd; border-color: #e0dcf5; background: #fff; box-shadow: none; }
+    .actions a[aria-disabled="true"] { opacity: .72; pointer-events: none; }
+    .action-status { min-height: 1.5em; margin: 14px 0 0; color: #6255cc; font-size: .92rem; line-height: 1.5; }
+    .hint { margin: 22px 0 0; color: #85899a; font-size: .9rem; line-height: 1.6; }
+    .email { display: inline-block; margin-top: 7px; color: #5145bd; font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
+    @media (max-width: 520px) {
+      main { border-radius: 24px; }
+      .actions { flex-direction: column; align-items: stretch; max-width: 360px; margin-right: auto; margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="mark" aria-hidden="true">Ops!</p>
+    <h1>Estamos inst&aacute;veis neste momento&hellip;</h1>
+    <p class="copy">Provavelmente &eacute; uma falha tempor&aacute;ria. Estamos a trabalhar para restabelecer o servi&ccedil;o. Tenta novamente dentro de alguns instantes.</p>
+    <div class="actions">
+      <a id="retry-link" href="">Tentar novamente</a>
+      <a class="secondary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=impactaa2025%40gmail.com&amp;su=Indisponibilidade%20da%20Impactaao" target="_blank" rel="noopener noreferrer">Contactar o suporte</a>
+    </div>
+    <p id="retry-status" class="action-status" role="status" aria-live="polite"></p>
+    <p class="hint">Se preferires, escreve-nos directamente:</p>
+    <a class="email" href="mailto:impactaa2025@gmail.com">impactaa2025@gmail.com</a>
+    <p class="hint">Se o endere&ccedil;o do site n&atilde;o abrir e esta p&aacute;gina n&atilde;o aparecer, verifica a liga&ccedil;&atilde;o ou contacta o suporte do dom&iacute;nio.</p>
+  </main>
+  <script>
+    (() => {
+      const retryLink = document.getElementById('retry-link');
+      const status = document.getElementById('retry-status');
+      if (!retryLink || !status) return;
+      retryLink.addEventListener('click', async (event) => {
+        event.preventDefault();
+        retryLink.setAttribute('aria-disabled', 'true');
+        retryLink.textContent = 'A verificar...';
+        status.textContent = 'A verificar se a Impactaao j\u00e1 voltou.';
+        try {
+          const response = await fetch(window.location.href, {
+            method: 'GET',
+            cache: 'no-store',
+            headers: { 'Cache-Control': 'no-cache' }
+          });
+          if (response.ok) {
+            status.textContent = 'Servi\u00e7o restabelecido. A actualizar a p\u00e1gina...';
+            window.location.reload();
+            return;
+          }
+          status.textContent = 'O servi\u00e7o ainda est\u00e1 indispon\u00edvel. Tenta novamente dentro de alguns instantes.';
+        } catch (_) {
+          status.textContent = 'Ainda n\u00e3o foi poss\u00edvel ligar. Verifica a liga\u00e7\u00e3o e tenta novamente.';
+        }
+        retryLink.setAttribute('aria-disabled', 'false');
+        retryLink.textContent = 'Tentar novamente';
+      });
+    })();
+  </script>
+</body>
+</html>

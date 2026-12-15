@@ -1,0 +1,16 @@
+/* Mantém a página estável enquanto a confirmação de saída está aberta. */
+html {
+  scrollbar-gutter: stable;
+}
+
+#logout-modal.modal-overlay {
+  background: rgba(24, 20, 48, 0.46) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(0.9) !important;
+  backdrop-filter: blur(14px) saturate(0.9) !important;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  #logout-modal.modal-overlay {
+    background: rgba(24, 20, 48, 0.62) !important;
+  }
+}

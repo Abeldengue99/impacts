@@ -17,14 +17,14 @@ window.DiscoverModule = {
   },
 
   afterRender(container) {
-    // Search bar → go to search page
+    // A barra de pesquisa abre a página de pesquisa.
     const searchInput = container.querySelector('#discover-search-input');
     if (searchInput) {
       searchInput.addEventListener('focus', () => App._navigate('search'));
       searchInput.addEventListener('click', () => App._navigate('search'));
     }
 
-    // Chip tabs
+    // Separadores em formato de etiqueta.
     container.querySelectorAll('.chip').forEach(chip => {
       chip.addEventListener('click', () => {
         container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
@@ -32,16 +32,16 @@ window.DiscoverModule = {
       });
     });
 
-    // Filter btn
+    // Botão de filtros.
     const filterBtn = container.querySelector('.search-filter-btn');
     if (filterBtn) filterBtn.addEventListener('click', () => App.openFilterPanel());
 
-    // Trending items
+    // Tópicos em destaque.
     container.querySelectorAll('.trending-item').forEach(item => {
       item.addEventListener('click', () => App._navigate('search'));
     });
 
-    // Video cards
+    // Cartões de vídeo.
     container.querySelectorAll('.video-card').forEach(card => {
       card.addEventListener('click', (e) => {
         if (!e.target.closest('.video-card__bookmark')) {
@@ -50,7 +50,7 @@ window.DiscoverModule = {
       });
     });
 
-    // Bookmark toggle
+    // Alternar o estado de guardado.
     container.querySelectorAll('.video-card__bookmark').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();

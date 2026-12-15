@@ -29,7 +29,7 @@ O **IMPACTA** nasce com foco no ecossistema académico e estudantil de **Angola*
   - Esquema versionado e não destrutivo em `backend/database/migrations/`.
   - Credenciais, tokens e sessões isolados dos dados de perfil; pools separados para runtime, autenticação e migrações.
 - **Backend API:** **Node.js (Express) + PostgreSQL (`pg` pool)**
-  - Os pools e as migrações estão preparados; os endpoints da API ainda precisam de os utilizar.
+  - A API usa pools separados para runtime, autenticação e processamento de ficheiros, com migrações versionadas.
 
 ---
 
@@ -112,15 +112,17 @@ http://localhost/Impactaa/frontend/pages/index.html
 
 Se a instalação já tiver sido tentada numa base existente e falhado, segue primeiro [o diagnóstico do pgAdmin](docs/PGADMIN_SETUP.md#se-a-migração-directa-já-falhou). Não voltes a executar `schema.sql` nessa base sem confirmar o estado. Os dados de referência em `seeds.sql` são apenas instituições e comunidades; não criam contas nem palavras-passe.
 
-Os pools de runtime, autenticacao e analise de ficheiros estao preparados, mas os endpoints da API ainda nao os utilizam. O `npm run migrate` confirma a ligação à base; neste momento, `/api/health` confirma apenas que o servidor Node está activo.
+Os endpoints da API usam pools separados para runtime, autenticação e processamento de ficheiros. O `npm run migrate` aplica as alterações pendentes e `/api/health` confirma a ligação do servidor à base e o estado do processador de ficheiros.
 
-Depois de confirmar a ligação local, cria a conta principal e as cinco publicações iniciais com `npm run bootstrap:admin` dentro de `backend`. O comando pede a nova password no terminal; escolhe uma nova e não a envies por mensagem.
+Antes de criar a conta principal, define `IMPACTA_ADMIN_EMAIL` como o email que pertence ao proprietário da plataforma. O nome reservado `abel.dengue` só pode ser registado por esse email confirmado. Depois de confirmares o email e definires a palavra-passe no link recebido, executa `npm run bootstrap:admin` dentro de `backend` para atribuir o papel administrativo e criar as cinco publicações iniciais. O comando exige a correspondência entre o nome e o email configurados.
 
-O feed ainda lê publicações e perfis de demonstração de `frontend/assets/js/data.js`. Instalar a base não troca esses dados automaticamente. Para usar dados reais, falta ligar os endpoints da API à base e substituir no frontend as leituras de `IMPACTA_DATA` pelas respostas desses endpoints.
+Depois de atribuído, o papel `admin` permite usar o painel com a mesma sessão e os mesmos dados de acesso da conta; não existe uma palavra-passe administrativa separada. Em produção, todas as rotas administrativas também exigem autenticação em dois factores. Cada administrador deve usar a sua própria conta, sem partilhar credenciais.
 
-RLS protege perfis privados, comunidades, publicacoes, mensagens e dados de moderacao. Endpoints autenticados devem usar `withUserTransaction(userId, callback)` de `config/db.js` para definir o contexto da sessao; consultas sem contexto recebem apenas dados publicos. Os endpoints ainda nao estao ligados aos pools.
+O frontend carrega perfis, publicações e outros dados da comunidade através dos endpoints de bootstrap e das rotas específicas da API. `frontend/assets/js/data.js` fornece a estrutura inicial, substituída depois da resposta da API.
 
-O papel `impacta_media` le apenas ficheiros em quarentena e pode actualizar o resultado da analise e o escopo de acesso. O worker de inspeccao ainda nao foi implementado; sem ele, uploads permanecem em quarentena.
+RLS protege perfis privados, comunidades, publicações, mensagens e dados de moderação. Endpoints autenticados usam `withUserTransaction(userId, callback)` de `config/db.js` para definir o contexto da sessão; consultas sem contexto recebem apenas dados públicos.
+
+O papel `impacta_media` le apenas ficheiros em quarentena. O servidor inicia `backend/app/media-worker.js` quando `MEDIA_DB_USER` e `MEDIA_DB_PASSWORD` estao configurados; o worker valida formatos e conclui o estado dos uploads. Sem essas credenciais, `/api/media` responde 503 e `/api/health` indica o processador offline.
 
 ### 3. Iniciar o Backend Node.js
 ```bash

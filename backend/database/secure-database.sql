@@ -1,5 +1,5 @@
 -- Executar como administrador do PostgreSQL, ligado a cada base Impacta já criada.
--- O runner guarda o seu ledger no schema public; apenas o migrator pode cria-lo.
+-- O executor guarda o registo de migrações no esquema public; só o migrator pode criá-lo.
 DO $$
 BEGIN
     EXECUTE format('REVOKE CONNECT, TEMPORARY ON DATABASE %I FROM PUBLIC', current_database());

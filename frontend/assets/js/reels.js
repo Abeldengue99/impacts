@@ -18,7 +18,7 @@ window.ReelsModule = {
     const reelsEl = container.querySelector('#reels-container') || document.getElementById('reels-container');
     if (!reelsEl) return;
 
-    // Tabs interaction
+    // Interacção com os separadores.
     container.querySelectorAll('.reels-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         container.querySelectorAll('.reels-tab').forEach(t => t.classList.remove('active'));
@@ -26,7 +26,7 @@ window.ReelsModule = {
       });
     });
 
-    // Like / bookmark / follow
+    // Gostar, guardar ou seguir.
     reelsEl.addEventListener('click', (e) => {
       const likeBtn = e.target.closest('.reel-action--like');
       if (likeBtn) {
@@ -65,7 +65,7 @@ window.ReelsModule = {
   },
 
   _renderReel(reel, index) {
-    // Generate gradient bg based on reel bgColor
+    // Cria o fundo em gradiente a partir da cor definida para o vídeo.
     const gradients = [
       'linear-gradient(180deg, #1A1040 0%, #0D0820 100%)',
       'linear-gradient(180deg, #0D2A1A 0%, #051008 100%)',
@@ -74,25 +74,25 @@ window.ReelsModule = {
 
     return `
       <div class="reel-item" style="background: ${gradients[index % gradients.length]}">
-        <!-- Background gradient + person silhouette -->
+        <!-- Fundo em gradiente e silhueta da pessoa. -->
         <div class="reel-video-preview" style="background: ${gradients[index % gradients.length]}">
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.15;">
             <div style="font-size:180px;line-height:1;user-select:none;">👤</div>
           </div>
-          <!-- Gradient overlay -->
+          <!-- Sobreposição em gradiente. -->
           <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.3) 0%,transparent 35%,transparent 50%,rgba(0,0,0,0.7) 100%);"></div>
         </div>
 
-        <!-- Category tag -->
+        <!-- Etiqueta da categoria. -->
         <div class="reel-category-tag">${reel.category}</div>
 
-        <!-- Tabs overlay -->
+        <!-- Separadores sobre o conteúdo. -->
         <div class="reels-tabs">
             <div class="reels-tab ${index === 0 ? 'active' : ''}">${window.I18n?.t('tabs.forYou') || 'Para ti'}</div>
             <div class="reels-tab ${index !== 0 ? 'active' : ''}">${window.I18n?.t('tabs.following') || 'A seguir'}</div>
         </div>
 
-        <!-- Overlay bottom -->
+        <!-- Sobreposição inferior. -->
         <div class="reel-overlay">
           <div class="reel-info">
             <div class="reel-user-row">
@@ -118,7 +118,7 @@ window.ReelsModule = {
             </div>
           </div>
 
-          <!-- Sidebar actions -->
+          <!-- Acções laterais. -->
           <div class="reel-actions">
             <div class="reel-action reel-action--like" data-reel-idx="${index}" aria-label="${window.I18n?.t('ui.like') || 'Gostar'}">
               ${ICONS.heart}

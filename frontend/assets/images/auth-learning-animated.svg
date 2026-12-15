@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Três pessoas a aprender e partilhar conhecimento</title>
+  <desc id="desc">Uma docente, um estudante e uma criadora trocam de posição enquanto aprendem lado a lado.</desc>
+  <defs>
+    <linearGradient id="ground" x1="70" y1="80" x2="590" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#eeebff"/></linearGradient>
+    <linearGradient id="purple" x1="280" y1="270" x2="404" y2="465" gradientUnits="userSpaceOnUse"><stop stop-color="#796be8"/><stop offset="1" stop-color="#4539a8"/></linearGradient>
+  </defs>
+  <ellipse cx="342" cy="449" rx="258" ry="24" fill="#241e68" fill-opacity=".12"/>
+  <rect x="42" y="38" width="596" height="414" rx="38" fill="url(#ground)"/>
+  <circle cx="552" cy="104" r="38" fill="#ffc84f"/>
+  <path d="m552 82 7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2 7-14Z" fill="#fff"/>
+  <path d="M76 143h122v111H76z" rx="14" fill="#fff" stroke="#e3dfff" stroke-width="5"/>
+  <path d="M96 221c19-35 39-41 79-52" stroke="#f1b536" stroke-width="7" stroke-linecap="round"/>
+  <path d="M98 238h73" stroke="#bcb6e9" stroke-width="6" stroke-linecap="round"/>
+  <!-- Docente -->
+  <g id="person-teacher">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;82 -28;164 0;164 0;260.5 -28;357 0;357 0;357 0;357 0;357 0;260.5 12;164 0;164 0;82 -28;0 0;0 0;0 0;0 0;0 0"
+      keyTimes="0;0.06;0.12;0.16;0.22;0.28;0.32;0.38;0.44;0.48;0.54;0.60;0.64;0.70;0.76;0.80;0.88;0.96;1"
+      keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1"
+      calcMode="spline" dur="26.25s" repeatCount="indefinite"/>
+    <path d="M70 426c6-76 27-125 71-137l32 2c39 12 58 60 63 135H70Z" fill="#d47a62"/>
+    <path d="M117 292c-3 25 5 42 25 48 20-5 30-23 26-48l-2-14h-47l-2 14Z" fill="#75443e"/>
+    <ellipse cx="142" cy="216" rx="51" ry="62" fill="#8f523c"/>
+    <path d="M93 213c0-55 34-83 69-72 28 8 38 33 31 64-13-17-28-26-47-27-13 20-31 31-53 35Z" fill="#201c35"/>
+    <path d="M124 224c5 4 11 4 16 0m13 0c5 4 11 4 16 0" stroke="#2b2021" stroke-width="4" stroke-linecap="round"/>
+    <path d="M132 244c8 6 17 6 25 0" stroke="#5d302e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M178 315c22 9 35 28 43 53l-36 5-17-38" fill="#f5c34b"/>
+    <rect x="186" y="339" width="57" height="70" rx="7" transform="rotate(-8 186 339)" fill="#fffdf7" stroke="#c6bfe9" stroke-width="4"/>
+    <path d="m200 356 28-4m-26 17 31-5m-28 17 20-3" stroke="#8a80c9" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Estudante -->
+  <g id="person-student">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;-82 12;-164 0;-164 0;-164 0;-164 0;-164 0;-82 -28;0 0;0 0;96.5 -28;193 0;193 0;193 0;193 0;193 0;96.5 -28;0 0;0 0"
+      keyTimes="0;0.06;0.12;0.16;0.22;0.28;0.32;0.38;0.44;0.48;0.54;0.60;0.64;0.70;0.76;0.80;0.88;0.96;1"
+      keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1"
+      calcMode="spline" dur="26.25s" repeatCount="indefinite"/>
+    <path d="M214 446c8-98 34-152 95-163h45c57 13 83 66 91 163H214Z" fill="url(#purple)"/>
+    <path d="M275 287c-2 24 9 40 30 46 21-6 32-22 29-46l-3-19h-53l-3 19Z" fill="#58392e"/>
+    <ellipse cx="306" cy="207" rx="58" ry="68" fill="#a96548"/>
+    <path d="M250 204c-4-52 22-83 61-82 43 1 65 34 54 83-12-13-22-29-28-48-23 24-49 38-87 47Z" fill="#211d2c"/>
+    <path d="M282 217c5 4 11 4 16 0m18 0c5 4 11 4 16 0" stroke="#312323" stroke-width="4" stroke-linecap="round"/>
+    <path d="M291 239c9 7 19 7 29 0" stroke="#713e39" stroke-width="4" stroke-linecap="round"/>
+    <path d="M254 355c34 12 75 12 106 0l41 88H218l36-88Z" fill="#fff"/>
+    <path d="M257 359c33 17 72 17 103 0l-14 87h-79l-10-87Z" fill="#ffc74c"/>
+    <path d="M258 367c27 9 55 9 83 0v42c-28-12-55-12-83 0v-42Z" fill="#fffdf7" stroke="#dad4f5" stroke-width="4"/>
+    <path d="M299 368v42" stroke="#dad4f5" stroke-width="4"/>
+  </g>
+  <!-- Criadora -->
+  <g id="person-creator">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;0 0;0 0;0 0;-96.5 12;-193 0;-193 0;-275 12;-357 0;-357 0;-357 0;-357 0;-357 0;-275 12;-193 0;-193 0;-96.5 12;0 0;0 0"
+      keyTimes="0;0.06;0.12;0.16;0.22;0.28;0.32;0.38;0.44;0.48;0.54;0.60;0.64;0.70;0.76;0.80;0.88;0.96;1"
+      keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1"
+      calcMode="spline" dur="26.25s" repeatCount="indefinite"/>
+    <path d="M428 427c7-75 25-119 65-133h34c40 13 60 57 65 133H428Z" fill="#397a70"/>
+    <path d="M473 293c-1 23 8 38 25 43 19-5 28-20 26-43l-3-15h-46l-2 15Z" fill="#683e31"/>
+    <ellipse cx="499" cy="221" rx="48" ry="59" fill="#bb7955"/>
+    <path d="M454 222c-9-49 12-80 48-84 37-5 64 23 55 67-8-11-14-25-19-42-18 26-46 42-84 49Z" fill="#211c26"/>
+    <path d="M481 228c5 4 10 4 15 0m15 0c5 4 10 4 15 0" stroke="#322322" stroke-width="4" stroke-linecap="round"/>
+    <path d="M487 250c8 6 17 6 25 0" stroke="#80483d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M432 355c33 18 83 18 117 0l38 78H399l33-78Z" fill="#d9f1e7"/>
+    <rect x="439" y="337" width="107" height="72" rx="12" transform="rotate(-5 439 337)" fill="#282443"/>
+    <rect x="448" y="346" width="89" height="52" rx="5" transform="rotate(-5 448 346)" fill="#b9d9df"/>
+    <circle cx="489" cy="374" r="15" fill="#796be8"/>
+  </g>
+</svg>
