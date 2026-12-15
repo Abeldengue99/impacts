@@ -34,7 +34,7 @@ npm ci
 npm run migrate
 ```
 
-O runner liga como `impacta_migrator`. Em bases existentes, depois da migração, execute `database/grant-runtime.sql` e `database/seeds.sql` ligados à base de destino, também como `impacta_migrator`. Configure `IMPACTA_ADMIN_EMAIL` com o email confirmado do proprietário antes de registar a conta reservada `abel.dengue`; depois, use `npm run bootstrap:admin` para atribuir o papel administrativo conforme o guia local/produção.
+O runner liga como `impacta_migrator`. Em bases existentes, depois da migração, execute `database/grant-runtime.sql` e `database/seeds.sql` ligados à base de destino, também como `impacta_migrator`. Para validar os privilégios mínimos, execute também `database/check-privileges.sql`; a migration 063 garante que o papel da API não pode ler o estado interno da conta em `impacta.users.status`. Configure `IMPACTA_ADMIN_EMAIL` com o email confirmado do proprietário antes de registar a conta reservada `abel.dengue`; depois, use `npm run bootstrap:admin` para atribuir o papel administrativo conforme o guia local/produção.
 
 ## Se a migração directa já falhou
 

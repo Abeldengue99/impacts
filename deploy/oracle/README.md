@@ -22,7 +22,7 @@ Actualize o sistema e instale Apache/PHP, PostgreSQL, ffmpeg e ferramentas:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y apache2 libapache2-mod-php php-curl php-mbstring postgresql ffmpeg curl unzip ca-certificates
+sudo apt install -y apache2 libapache2-mod-php php-curl php-mbstring postgresql ffmpeg python3 python3-venv curl unzip ca-certificates
 sudo a2enmod rewrite headers
 sudo systemctl enable --now apache2 postgresql
 ```
@@ -68,6 +68,8 @@ Proteja o ficheiro e instale dependências:
 sudo chown impactaao:www-data /var/www/impactaao/backend/.env
 sudo chmod 640 /var/www/impactaao/backend/.env
 sudo -u impactaao -H bash -lc 'cd /var/www/impactaao/backend && npm ci --omit=dev'
+sudo -u impactaao -H python3 -m venv /var/lib/impactaao/venv
+sudo -u impactaao -H /var/lib/impactaao/venv/bin/pip install --no-cache-dir -r /var/www/impactaao/backend/requirements.txt
 sudo chown -R root:www-data /var/www/impactaao
 sudo find /var/www/impactaao -type d -exec chmod 750 {} +
 sudo find /var/www/impactaao -type f -exec chmod 640 {} +
@@ -111,7 +113,7 @@ ReadWritePaths=/var/lib/impactaao/media
 WantedBy=multi-user.target
 ```
 
-No `.env`, define `MEDIA_LOCAL_ROOT=/var/lib/impactaao/media`, `FFMPEG_PATH=ffmpeg` e `FFPROBE_PATH=ffprobe`. A API escuta apenas em `127.0.0.1:5000`; a base PostgreSQL também fica local.
+No `.env`, define `MEDIA_LOCAL_ROOT=/var/lib/impactaao/media`, `FFMPEG_PATH=ffmpeg`, `FFPROBE_PATH=ffprobe` e `PDF_PYTHON_PATH=/var/lib/impactaao/venv/bin/python`. O ambiente virtual instala a dependência `pypdf` declarada em `backend/requirements.txt`, necessária para aplicar a marca de água nos PDFs. A API escuta apenas em `127.0.0.1:5000`; a base PostgreSQL também fica local.
 
 Copie `deploy/oracle/site.htaccess` para `/var/www/impactaao/.htaccess`. Configure um VirtualHost Apache com `DocumentRoot /var/www/impactaao`, `<Directory /var/www/impactaao>` com `AllowOverride All` e `Require all granted`, e `SetEnv IMPACTA_API_UPSTREAM http://127.0.0.1:5000`. Apache precisa de PHP cURL, `mod_rewrite` e `mod_headers` activos. Não exponha `/backend`, `/uploads`, `.env` ou a porta 5000.
 

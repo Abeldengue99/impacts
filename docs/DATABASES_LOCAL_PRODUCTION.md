@@ -16,6 +16,10 @@ Use `backend/.env.example` como modelo local e `backend/.env.production.example`
 
 O ciclo recomendado é: migration local → validação local → revisão da alteração → backup da produção → mesma migration na produção. O runner recusa alterações a migrations já aplicadas e guarda o checksum de cada ficheiro.
 
+## Permissões do estado da conta
+
+A migration `063_revoke_app_user_status_read.sql` remove da ligação normal da API a leitura de `impacta.users.status`. O estado interno é consultado pelo pool de autenticação; a API usa as funções protegidas e as políticas RLS para filtrar perfis. Esta regra também está no `grant-runtime.sql` e no `schema.sql` gerado. Em bases existentes, aplica as migrations pendentes e volta a executar os grants antes de iniciar a aplicação.
+
 ## Administrador principal
 
 Antes de abrir o registo, defina `IMPACTA_ADMIN_EMAIL` para o email confirmado do proprietário. O nome reservado `abel.dengue` só pode ser registado com esse email. Depois de a pessoa confirmar o email e escolher a sua palavra-passe pelo link, execute `npm run bootstrap:admin` dentro da pasta `backend`; o comando confere o nome e o email antes de associar o papel `admin` e publicar cinco mensagens iniciais. O comando não cria palavras-passe nem altera a palavra-passe existente.
