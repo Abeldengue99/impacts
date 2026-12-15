@@ -27,8 +27,8 @@ REVOKE ALL ON FUNCTION impacta.current_request_user_id(),
     impacta.can_follow_user(UUID),
     impacta.can_view_community(UUID),
     impacta.can_view_post(UUID),
-    impacta.can_view_profile_social_links(UUID),
-    impacta.finalize_due_account_deletions(),
+    impacta.can_view_profile_social_links_v2(UUID),
+    impacta.finalize_due_account_deletions_v2(),
     impacta.get_media_storage_key(UUID),
     impacta.get_top_student_institutions(),
     impacta.get_poll_results(UUID)
@@ -110,8 +110,8 @@ GRANT UPDATE (
     avatar_media_id, cover_media_id
 ) ON impacta.users TO impacta_app;
 
-GRANT EXECUTE ON FUNCTION impacta.can_view_profile_social_links(UUID),
-    impacta.finalize_due_account_deletions()
+GRANT EXECUTE ON FUNCTION impacta.can_view_profile_social_links_v2(UUID),
+    impacta.finalize_due_account_deletions_v2()
     TO impacta_app;
 
 GRANT INSERT (user_id, email_notifications, push_notifications, show_social_links)
